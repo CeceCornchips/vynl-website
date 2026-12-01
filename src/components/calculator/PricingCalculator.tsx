@@ -1,6 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { track } from "@vercel/analytics";
 import { cn } from "@/lib/utils";
 import {
@@ -10,6 +19,7 @@ import {
   formatAUD,
   sanitizeInputs,
   type PricingInputs,
+  type PricingResult,
 } from "@/lib/pricing-calculator";
 import { LabelText } from "../ui/Typography";
 import { PrimaryButton } from "../ui/Buttons";
@@ -34,6 +44,11 @@ const whole = (n: number) => formatAUD(Math.round(n), { cents: false });
 
 // ── Fields ─────────────────────────────────────────────────────────────────
 
+interface HelpContext {
+  inputs: PricingInputs;
+  result: PricingResult;
+}
+
 interface FieldSpec {
   key: NumberKey;
   label: string;
@@ -42,6 +57,263 @@ interface FieldSpec {
   suffix?: string;
   step?: number;
   placeholder?: string;
+  /** In-depth explanation behind the ? beside the label. Gets the live numbers. */
+  help?: {
+    title: string;
+    render: (ctx: HelpContext) => ReactNode;
+  };
+}
+
+function HelpHeading({ children }: { children: ReactNode }) {
+  return <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne-light">{children}</p>;
+}
+
+/** The live example at the bottom of each bubble, worked out from what's typed in. */
+function LiveLine({ children }: { children: ReactNode }) {
+  return <p className="rounded-xl bg-white/10 px-3 py-2.5 text-vynl-champagne-light">{children}</p>;
+}
+
+function B({ children }: { children: ReactNode }) {
+  return <b className="font-medium text-white">{children}</b>;
+}
+
+const cents = (n: number) => formatAUD(n, { cents: true });
+const setsText = (result: PricingResult) => `${Math.round(result.setsPerMonth)} sets`;
+
+const productHelp: FieldSpec["help"] = {
+  title: "What counts as product?",
+  render: ({ inputs, result }) => (
+    <>
+      <p>
+        Everything one set uses up: tips, gel, primer, dehydrator, files, buffers, wipes, gloves and any art like
+        chrome, charms or gems. Leave out tools that last for years, like your lamp and e-file. Your profit pays
+        for those.
+      </p>
+      <HelpHeading>What to put in the box</HelpHeading>
+      <p>
+        Dollars per set. The easy way: add up what you spent on product last month and divide by the sets you did.
+        For example, <B>A$300 ÷ 30 sets = 10</B>. Not sure yet? Put 10.
+      </p>
+      <LiveLine>
+        At {formatAUD(inputs.productCost)} a set, product costs you about{" "}
+        {whole(inputs.productCost * result.setsPerMonth)} a month ({setsText(result)}).
+      </LiveLine>
+    </>
+  ),
+};
+
+const hoursHelp: FieldSpec["help"] = {
+  title: "How long is an appointment?",
+  render: ({ inputs, result }) => (
+    <>
+      <p>
+        The real time a set takes you: from the client sitting down to your station being clean and ready for the
+        next one. That includes the chat, prep, application, art, photos, payment and cleaning.
+      </p>
+      <HelpHeading>What to put in the box</HelpHeading>
+      <ul className="flex flex-col gap-1">
+        <li><B>1.5</B> for 1 hour 30 minutes</li>
+        <li><B>1.75</B> for 1 hour 45 minutes</li>
+        <li><B>2.25</B> for 2 hours 15 minutes</li>
+      </ul>
+      <p>Not sure? Time your next three sets and use the average.</p>
+      <LiveLine>
+        At {inputs.hoursPerSet} hours and {formatAUD(inputs.hourlyPay)} an hour, one set pays you{" "}
+        {whole(result.payPerSet)}.
+      </LiveLine>
+    </>
+  ),
+};
+
+const feesHelp: FieldSpec["help"] = {
+  title: "Where do I find my card fees?",
+  render: ({ inputs, result }) => (
+    <>
+      <p>
+        Your card reader or booking app keeps a small percentage of every payment. Look on its pricing or fees
+        page, or compare a payment with what landed in your bank.
+      </p>
+      <HelpHeading>What to put in the box</HelpHeading>
+      <p>
+        The percentage only. If a A$100 payment pays out A$98.40, the fee is <B>1.6</B>. If your booking app takes
+        a cut too, add it on. Cash only? Put 0.
+      </p>
+      <LiveLine>
+        At {inputs.feePct}%, fees take about {cents(result.breakdown.fees)} of each set at your price.
+      </LiveLine>
+    </>
+  ),
+};
+
+const rentHelp: FieldSpec["help"] = {
+  title: "What goes in rent?",
+  render: ({ inputs, result }) => (
+    <>
+      <p>
+        What you pay each month for your room, chair or studio. It gets shared across every set you do, so busy
+        months make each set cheaper to run.
+      </p>
+      <HelpHeading>What to put in the box</HelpHeading>
+      <ul className="flex flex-col gap-1">
+        <li>Rent paid weekly: times it by 52, then divide by 12. <B>A$150 a week = 650</B></li>
+        <li>Working from home: <B>0</B>, and add a share of power to Other costs</li>
+        <li>Paying a salon a percentage instead: roughly what it came to last month</li>
+      </ul>
+      <LiveLine>
+        Rent adds about {cents(inputs.monthlyRent / result.setsPerMonth)} to each set, shared across{" "}
+        {setsText(result)} a month.
+      </LiveLine>
+    </>
+  ),
+};
+
+const otherHelp: FieldSpec["help"] = {
+  title: "What are other costs?",
+  render: ({ result }) => (
+    <>
+      <p>
+        Every other bill the business pays in a month, apart from product and rent: insurance, booking software,
+        apps, ads, phone, internet, power, laundry, your accountant and courses.
+      </p>
+      <HelpHeading>What to put in the box</HelpHeading>
+      <p>
+        Dollars per month, all added together. Pay something yearly, like insurance? Divide it by 12. For example,
+        <B> A$600 a year = 50 a month</B>.
+      </p>
+      <LiveLine>
+        Rent and other costs together add {cents(result.overheadPerSet)} to each set.
+      </LiveLine>
+    </>
+  ),
+};
+
+const clientsHelp: FieldSpec["help"] = {
+  title: "How do I count clients per day?",
+  render: ({ inputs, result }) => (
+    <>
+      <p>
+        How many sets you do on a normal working day. Use an average, not your busiest day, so your price still
+        works in a quiet week.
+      </p>
+      <HelpHeading>What to put in the box</HelpHeading>
+      <p>
+        Count last month&rsquo;s sets and divide by the days you worked. For example, <B>48 sets ÷ 16 days = 3</B>.
+        Halves are fine, like 2.5.
+      </p>
+      <LiveLine>
+        {inputs.clientsPerDay} a day, {inputs.daysPerWeek} days a week comes to about {setsText(result)} a month.
+      </LiveLine>
+    </>
+  ),
+};
+
+const daysHelp: FieldSpec["help"] = {
+  title: "What counts as a working day?",
+  render: ({ inputs, result }) => (
+    <>
+      <p>
+        A day you do clients&rsquo; nails. Days spent only on admin, content or cleaning don&rsquo;t count here.
+      </p>
+      <HelpHeading>What to put in the box</HelpHeading>
+      <p>
+        Days a week, on a normal week. A half day counts as 0.5, so <B>four full days and a Saturday morning =
+        4.5</B>.
+      </p>
+      <LiveLine>
+        {inputs.daysPerWeek} days a week at {inputs.clientsPerDay} a day comes to about {setsText(result)} a month.
+      </LiveLine>
+    </>
+  ),
+};
+
+const payHelp: FieldSpec["help"] = {
+  title: "How much should I pay myself?",
+  render: ({ inputs, result }) => (
+    <>
+      <p>
+        Your wage for every hour you spend on a client. Tax comes out of this, and so does super if you pay
+        yourself any.
+      </p>
+      <HelpHeading>What to put in the box</HelpHeading>
+      <p>
+        Dollars per hour, before tax. Start with what you&rsquo;d want to earn working for someone else, then add a
+        bit. Working for yourself, you also cover your own sick days and holidays.
+      </p>
+      <LiveLine>
+        At {formatAUD(inputs.hourlyPay)} an hour, a {inputs.hoursPerSet}-hour set pays you {whole(result.payPerSet)}.
+        That&rsquo;s about {whole(result.monthly.pay)} a month before tax.
+      </LiveLine>
+    </>
+  ),
+};
+
+const profitHelp: FieldSpec["help"] = {
+  title: "What is profit on top?",
+  render: ({ result }) => (
+    <>
+      <p>
+        Your hourly pay is your wage. Profit is extra money the business keeps once everything is paid, for a new
+        lamp, courses, a slow January or a bigger studio. It&rsquo;s added as a percentage on top of your product,
+        rent share and pay for each set.
+      </p>
+      <HelpHeading>What to put in the box</HelpHeading>
+      <ul className="flex flex-col gap-1">
+        <li><B>10</B> if you&rsquo;re starting out or still filling your books</li>
+        <li><B>15 to 20</B> if you&rsquo;re booked out most weeks</li>
+        <li><B>20 or more</B> if you&rsquo;re saving for a studio or big equipment</li>
+      </ul>
+      <p>Type the number only. Avoid 0: it leaves the business nothing.</p>
+      <LiveLine>
+        With your numbers right now, about {whole(result.breakdown.profit)} of every set stays in the business.
+        That&rsquo;s about {whole(result.monthly.profit)} a month.
+      </LiveLine>
+    </>
+  ),
+};
+
+const currentHelp: FieldSpec["help"] = {
+  title: "What do I charge now?",
+  render: ({ result }) => (
+    <>
+      <p>
+        The price clients pay you today for the same set you&rsquo;ve described above. The calculator works out
+        what that price really pays you an hour once product, rent and fees come out.
+      </p>
+      <HelpHeading>What to put in the box</HelpHeading>
+      <p>
+        Dollars, the full price the client pays, including GST if you charge it. For example, <B>90</B>. Leave it
+        empty to skip.
+      </p>
+      <LiveLine>
+        {result.current
+          ? `At ${whole(result.current.price)} you're paying yourself about ${whole(result.current.hourlyPay)} an hour.`
+          : "Type your price to see what it really pays you an hour."}
+      </LiveLine>
+    </>
+  ),
+};
+
+function gstHelp({ inputs, result }: HelpContext) {
+  return (
+    <>
+      <p>
+        Say yes only if your ABN is registered for GST with the ATO. You must register once your turnover reaches{" "}
+        {formatAUD(GST_THRESHOLD)} a year.
+      </p>
+      <HelpHeading>What to choose</HelpHeading>
+      <p>
+        <B>Yes</B> adds 10% GST to your price. You keep none of it: it goes to the ATO. <B>No</B> if you
+        aren&rsquo;t registered.
+      </p>
+      <LiveLine>
+        {inputs.gstRegistered
+          ? `GST is about ${cents(result.breakdown.gst)} of each set at your price.`
+          : `At this price you'd take about ${whole(result.yearlyRevenue)} a year${
+              result.yearlyRevenue >= GST_THRESHOLD ? ", which means you'd need to register." : "."
+            }`}
+      </LiveLine>
+    </>
+  );
 }
 
 const GROUPS: Array<{ title: string; intro: string; fields: FieldSpec[] }> = [
@@ -52,23 +324,26 @@ const GROUPS: Array<{ title: string; intro: string; fields: FieldSpec[] }> = [
       {
         key: "productCost",
         label: "Product per set",
-        hint: "Tips, gel, primer, files, wipes and art supplies. Not sure? Start with A$10 and refine it later.",
+        hint: "Dollars of product one set uses: tips, gel, primer, files, wipes and art. Not sure? Put 10.",
         prefix: "A$",
         step: 1,
+        help: productHelp,
       },
       {
         key: "hoursPerSet",
         label: "Appointment length",
-        hint: "The real time, including prep, consultation and cleaning your station.",
+        hint: "From the client sitting down to your station being clean, in hours. 1.5 means 1 hour 30 minutes.",
         suffix: "hours",
         step: 0.25,
+        help: hoursHelp,
       },
       {
         key: "feePct",
         label: "Card and booking fees",
-        hint: "Check your card reader or booking app for its rate.",
+        hint: "The % your card reader or booking app keeps from each payment. Cash only? Put 0.",
         suffix: "%",
         step: 0.1,
+        help: feesHelp,
       },
     ],
   },
@@ -79,31 +354,35 @@ const GROUPS: Array<{ title: string; intro: string; fields: FieldSpec[] }> = [
       {
         key: "monthlyRent",
         label: "Rent",
-        hint: "Room or chair rent. Working from home? Put 0 and add a share of power below.",
+        hint: "Room or chair rent for one month. Working from home? Put 0.",
         prefix: "A$",
         suffix: "/ month",
         step: 50,
+        help: rentHelp,
       },
       {
         key: "monthlyOther",
         label: "Other costs",
-        hint: "Insurance, booking software, apps, marketing, phone, power and education.",
+        hint: "Every other monthly bill added together: insurance, apps, ads, phone, power, courses.",
         prefix: "A$",
         suffix: "/ month",
         step: 10,
+        help: otherHelp,
       },
       {
         key: "clientsPerDay",
         label: "Clients per day",
-        hint: "On an average working day, not your busiest.",
+        hint: "Sets on a normal working day, not your busiest. Halves are fine, like 2.5.",
         step: 0.5,
+        help: clientsHelp,
       },
       {
         key: "daysPerWeek",
         label: "Days you work",
-        hint: "Days in the chair each week.",
+        hint: "Days you do clients each week. A half day counts as 0.5.",
         suffix: "/ week",
         step: 0.5,
+        help: daysHelp,
       },
     ],
   },
@@ -114,43 +393,208 @@ const GROUPS: Array<{ title: string; intro: string; fields: FieldSpec[] }> = [
       {
         key: "hourlyPay",
         label: "Your hourly pay",
-        hint: "Before tax. Tax, and super if you pay yourself any, come out of this.",
+        hint: "The wage you want for every hour with a client, before tax.",
         prefix: "A$",
         suffix: "/ hour",
         step: 1,
+        help: payHelp,
       },
       {
         key: "profitPct",
         label: "Profit on top",
-        hint: "Kept in the business for new products, slow weeks and growth.",
+        hint: "The extra % added on top of your costs and your pay, kept by the business. Not sure? Put 10.",
         suffix: "%",
         step: 1,
+        help: profitHelp,
       },
       {
         key: "currentPrice",
         label: "What you charge now",
-        hint: "Optional. See what you are really paying yourself today.",
+        hint: "Optional. What clients pay you today for this same set. Leave it empty to skip.",
         prefix: "A$",
         step: 5,
         placeholder: "e.g. 90",
+        help: currentHelp,
       },
     ],
   },
 ];
 
+/**
+ * The ? beside a label. Mouse: opens on hover. Touch and keyboard: tap or
+ * press to open, tap outside or press Escape to close. The bubble is placed
+ * against the screen, so it stays readable and on screen at any width: below
+ * the ? when there's room, above it when there isn't.
+ */
+const BUBBLE_WIDTH = 320;
+const BUBBLE_WIDTH_LARGE = 400;
+const SCREEN_GAP = 16;
+
+function HelpTip({ id, field, title, children }: { id: string; field: string; title: string; children: ReactNode }) {
+  const [hovered, setHovered] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const [place, setPlace] = useState<CSSProperties | null>(null);
+  const wrapRef = useRef<HTMLSpanElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const bubbleRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const open = hovered || pinned;
+  const close = () => {
+    setPinned(false);
+    setHovered(false);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) close();
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  // Position the bubble from the button's place on screen, and keep it there
+  // while the page scrolls or resizes.
+  useLayoutEffect(() => {
+    if (!open) {
+      setPlace(null);
+      return;
+    }
+    const measure = () => {
+      const button = buttonRef.current;
+      if (!button) return;
+      const r = button.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth;
+      const vh = window.innerHeight;
+      const width = Math.min(vw >= 1024 ? BUBBLE_WIDTH_LARGE : BUBBLE_WIDTH, vw - SCREEN_GAP * 2);
+      // Start the bubble a little left of the ?, then pull it back on screen.
+      const left = Math.max(SCREEN_GAP, Math.min(r.left - 24, vw - width - SCREEN_GAP));
+      // Below the large-screen layout, the floating price bar covers the bottom of the screen.
+      const bottomReserve = vw < 1024 ? 96 : SCREEN_GAP;
+      const below = vh - r.bottom - 8 - bottomReserve;
+      const above = r.top - 8 - SCREEN_GAP;
+      // Measure the bubble at the width it will have.
+      const bubble = bubbleRef.current;
+      if (bubble) bubble.style.width = `${width}px`;
+      const needed = bubble?.scrollHeight ?? 0;
+      const placeBelow = { left, width, top: r.bottom + 8, maxHeight: below };
+      const placeAbove = { left, width, bottom: vh - r.top + 8, maxHeight: above };
+      if (needed <= below) setPlace(placeBelow);
+      else if (needed <= above) setPlace(placeAbove);
+      else if (vw < 640) {
+        // A phone with no room beside the ?: slide up from the bottom of the screen instead.
+        setPlace({ left: SCREEN_GAP, width: vw - SCREEN_GAP * 2, bottom: SCREEN_GAP, maxHeight: vh - SCREEN_GAP - 96 });
+      } else {
+        // Larger screens: beside the ?, centred on it and kept on screen.
+        const top = Math.max(96, Math.min(r.top + r.height / 2 - needed / 2, vh - needed - SCREEN_GAP));
+        const maxHeight = vh - top - SCREEN_GAP;
+        if (r.right + 12 + width <= vw - SCREEN_GAP) setPlace({ left: r.right + 12, width, top, maxHeight });
+        else if (r.left - 12 - width >= SCREEN_GAP) setPlace({ left: r.left - 12 - width, width, top, maxHeight });
+        else setPlace(below >= above ? placeBelow : placeAbove);
+      }
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", measure, true);
+    return () => {
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", measure, true);
+    };
+  }, [open]);
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  const onEnter = (e: ReactPointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(closeTimer.current);
+    setHovered(true);
+  };
+  const onLeave = (e: ReactPointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    // A short grace period lets the mouse cross the gap into the bubble.
+    closeTimer.current = window.setTimeout(() => setHovered(false), 150);
+  };
+
+  return (
+    <span ref={wrapRef} onPointerEnter={onEnter} onPointerLeave={onLeave} className="inline-flex">
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-label={title}
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => {
+          if (!pinned) track("pricing_calculator_help", { field });
+          setPinned((p) => !p);
+        }}
+        className={cn(
+          "-m-1.5 rounded-full p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vynl-champagne",
+          open ? "text-vynl-black" : "text-vynl-gray-500 hover:text-vynl-black"
+        )}
+      >
+        <span
+          aria-hidden
+          className="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-current text-[11px] font-semibold leading-none"
+        >
+          ?
+        </span>
+      </button>
+      <div
+        id={id}
+        ref={bubbleRef}
+        style={place ?? { top: 0, left: 0, width: BUBBLE_WIDTH, visibility: "hidden" }}
+        className={cn(
+          "fixed z-50 flex-col gap-2.5 [&>*]:shrink-0 overflow-y-auto overscroll-contain rounded-2xl bg-vynl-black p-4 text-xs leading-relaxed text-vynl-gray-200 shadow-2xl ring-1 ring-white/10",
+          open ? "flex" : "hidden"
+        )}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <p className="font-display text-lg leading-snug text-white">{title}</p>
+          <button
+            type="button"
+            onClick={close}
+            aria-label="Close"
+            className="-m-1.5 shrink-0 rounded-full p-1.5 text-vynl-gray-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vynl-champagne"
+          >
+            <svg aria-hidden width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+        {children}
+      </div>
+    </span>
+  );
+}
+
 function NumberField({
-  spec, value, onChange,
+  spec, value, onChange, helpContext,
 }: {
   spec: FieldSpec;
   value: string;
   onChange: (v: string) => void;
+  helpContext: HelpContext;
 }) {
   const id = `calc-${spec.key}`;
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-600">
-        {spec.label}
-      </label>
+      <div className="flex items-center gap-2">
+        <label htmlFor={id} className="text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-600">
+          {spec.label}
+        </label>
+        {spec.help && (
+          <HelpTip id={`${id}-help`} field={spec.key} title={spec.help.title}>
+            {spec.help.render(helpContext)}
+          </HelpTip>
+        )}
+      </div>
       <div className="flex items-center gap-2 border border-vynl-gray-200 rounded-xl bg-white px-4 focus-within:border-vynl-black transition-colors">
         {spec.prefix && <span className="text-sm text-vynl-gray-500" aria-hidden>{spec.prefix}</span>}
         <input
@@ -236,13 +680,24 @@ export function PricingCalculator() {
             <p className="text-sm text-vynl-gray-500 mb-6">{group.intro}</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
               {group.fields.map((spec) => (
-                <NumberField key={spec.key} spec={spec} value={raw[spec.key]} onChange={set(spec.key)} />
+                <NumberField
+                  key={spec.key}
+                  spec={spec}
+                  value={raw[spec.key]}
+                  onChange={set(spec.key)}
+                  helpContext={{ inputs, result }}
+                />
               ))}
               {group.title === "Your pay" && (
                 <div className="flex flex-col gap-2">
-                  <span id="calc-gst-label" className="text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-600">
-                    Registered for GST
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span id="calc-gst-label" className="text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-600">
+                      Registered for GST
+                    </span>
+                    <HelpTip id="calc-gst-help" field="gstRegistered" title="Should I say yes to GST?">
+                      {gstHelp({ inputs, result })}
+                    </HelpTip>
+                  </div>
                   <button
                     type="button"
                     role="switch"
