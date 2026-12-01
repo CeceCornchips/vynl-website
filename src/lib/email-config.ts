@@ -9,10 +9,13 @@ export const SUPPORT_EMAIL = "hello@vynlacademy.com";
 /**
  * Sender for everything sent through Resend.
  *
- * Resend only sends from a domain verified in the account, so this must stay
- * on the shared test address until vynlacademy.com is verified there. Once it
- * is, set EMAIL_FROM in Vercel to `Vynl <hello@vynlacademy.com>`. The test
- * address can only deliver to the Resend account owner's own inbox, so
- * customer emails will not arrive until that's done.
+ * Resend only sends from a domain verified in the account. The verified domain
+ * is mail.vynlacademy.com (verified 1 Dec 2026, records in Cloudflare), not the
+ * bare vynlacademy.com: that one carries Academia's own Resend records for the
+ * academy's student emails, and replacing them would break those.
+ *
+ * Replies go to SUPPORT_EMAIL through replyTo, since mail.vynlacademy.com has
+ * no inbox. This is deliberately not read from an environment variable: the
+ * old EMAIL_FROM in Vercel pointed at an unverified sender and is now unused.
  */
-export const EMAIL_FROM = process.env.EMAIL_FROM ?? "Vynl <onboarding@resend.dev>";
+export const EMAIL_FROM = "Vynl <hello@mail.vynlacademy.com>";
