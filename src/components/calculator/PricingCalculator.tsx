@@ -65,16 +65,16 @@ interface FieldSpec {
 }
 
 function HelpHeading({ children }: { children: ReactNode }) {
-  return <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne-light">{children}</p>;
+  return <p className="text-2xs font-medium tracking-widest uppercase text-vynl-gray-700">{children}</p>;
 }
 
 /** The live example at the bottom of each bubble, worked out from what's typed in. */
 function LiveLine({ children }: { children: ReactNode }) {
-  return <p className="rounded-xl bg-white/10 px-3 py-2.5 text-vynl-champagne-light">{children}</p>;
+  return <p className="rounded-xl bg-vynl-petal/60 px-3 py-2.5 text-vynl-gray-800">{children}</p>;
 }
 
 function B({ children }: { children: ReactNode }) {
-  return <b className="font-medium text-white">{children}</b>;
+  return <b className="font-medium text-vynl-black">{children}</b>;
 }
 
 const cents = (n: number) => formatAUD(n, { cents: true });
@@ -474,8 +474,11 @@ function HelpTip({ id, field, title, children }: { id: string; field: string; ti
       const vw = document.documentElement.clientWidth;
       const vh = window.innerHeight;
       const width = Math.min(vw >= 1024 ? BUBBLE_WIDTH_LARGE : BUBBLE_WIDTH, vw - SCREEN_GAP * 2);
-      // Start the bubble a little left of the ?, then pull it back on screen.
-      const left = Math.max(SCREEN_GAP, Math.min(r.left - 24, vw - width - SCREEN_GAP));
+      // Start the bubble a little left of the ?, then pull it back on screen. On large
+      // screens, keep it inside the inputs card so it doesn't sit over the black results card.
+      const card = button.closest("fieldset")?.getBoundingClientRect();
+      const rightLimit = vw >= 1024 && card ? card.right - 8 : vw - SCREEN_GAP;
+      const left = Math.max(SCREEN_GAP, Math.min(r.left - 24, rightLimit - width));
       // Below the large-screen layout, the floating price bar covers the bottom of the screen.
       const bottomReserve = vw < 1024 ? 96 : SCREEN_GAP;
       const below = vh - r.bottom - 8 - bottomReserve;
@@ -495,8 +498,9 @@ function HelpTip({ id, field, title, children }: { id: string; field: string; ti
         // Larger screens: beside the ?, centred on it and kept on screen.
         const top = Math.max(96, Math.min(r.top + r.height / 2 - needed / 2, vh - needed - SCREEN_GAP));
         const maxHeight = vh - top - SCREEN_GAP;
-        if (r.right + 12 + width <= vw - SCREEN_GAP) setPlace({ left: r.right + 12, width, top, maxHeight });
-        else if (r.left - 12 - width >= SCREEN_GAP) setPlace({ left: r.left - 12 - width, width, top, maxHeight });
+        // Left of the ? first, so the bubble sits over the light inputs, not the black results card.
+        if (r.left - 12 - width >= SCREEN_GAP) setPlace({ left: r.left - 12 - width, width, top, maxHeight });
+        else if (r.right + 12 + width <= vw - SCREEN_GAP) setPlace({ left: r.right + 12, width, top, maxHeight });
         else setPlace(below >= above ? placeBelow : placeAbove);
       }
     };
@@ -551,17 +555,19 @@ function HelpTip({ id, field, title, children }: { id: string; field: string; ti
         ref={bubbleRef}
         style={place ?? { top: 0, left: 0, width: BUBBLE_WIDTH, visibility: "hidden" }}
         className={cn(
-          "fixed z-50 flex-col gap-2.5 [&>*]:shrink-0 overflow-y-auto overscroll-contain rounded-2xl bg-vynl-black p-4 text-xs leading-relaxed text-vynl-gray-200 shadow-2xl ring-1 ring-white/10",
+          // Blush and slightly see-through, with only a light blur, so the page shows through softly.
+          "fixed z-50 flex-col gap-2.5 [&>*]:shrink-0 overflow-y-auto overscroll-contain rounded-2xl p-4 text-xs leading-relaxed",
+          "bg-vynl-smoke/[0.72] text-vynl-gray-700 ring-1 ring-vynl-petal backdrop-blur-[3px] shadow-[0_16px_48px_-16px_rgba(185,103,127,0.45)]",
           open ? "flex" : "hidden"
         )}
       >
         <div className="flex items-start justify-between gap-3">
-          <p className="font-display text-lg leading-snug text-white">{title}</p>
+          <p className="font-display text-lg leading-snug text-vynl-black">{title}</p>
           <button
             type="button"
             onClick={close}
             aria-label="Close"
-            className="-m-1.5 shrink-0 rounded-full p-1.5 text-vynl-gray-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vynl-champagne"
+            className="-m-1.5 shrink-0 rounded-full p-1.5 text-vynl-gray-500 hover:text-vynl-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vynl-champagne"
           >
             <svg aria-hidden width="14" height="14" viewBox="0 0 14 14" fill="none">
               <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
