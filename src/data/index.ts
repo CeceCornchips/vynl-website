@@ -25,6 +25,7 @@ export const navItems: NavItem[] = [
       { label: "About the Academy", href: "/academy" },
       { label: "What You'll Learn", href: "/academy#curriculum" },
       { label: "Join the Waitlist", href: "/academy#waitlist" },
+      { label: "Free Pricing Calculator", href: "/pricing-calculator" },
     ],
   },
   {
@@ -445,6 +446,47 @@ export const academyFAQs: FAQItem[] = [
   },
 ];
 
+// ── Pricing calculator ────────────────────────────────────────────────
+
+export const pricingCalculatorFAQs: FAQItem[] = [
+  {
+    id: "p1",
+    question: "How much should I charge for a Gel-X set in Australia?",
+    answer:
+      "There isn't one right number: it depends on your product costs, your rent, how long your sets take and the pay you want. That's why the calculator starts from your own numbers. For reference, Gel-X sets at Vynl in Western Sydney start from A$100, and our most detailed nail art sets are A$230 or more.",
+  },
+  {
+    id: "p2",
+    question: "Should my nail prices include GST?",
+    answer:
+      "If you're registered for GST, the prices you show clients must include it, and one-eleventh of every payment goes to the ATO. You must register once your GST turnover reaches A$75,000 a year. Turn on the GST switch to see a price that still pays you properly after GST.",
+  },
+  {
+    id: "p3",
+    question: "How do I price nail art?",
+    answer:
+      "Charge for the extra time. The calculator shows what an extra 30 minutes and an extra hour of art should cost at your hourly pay, so a set that takes an hour of hand-painting is priced for that hour, not given away.",
+  },
+  {
+    id: "p4",
+    question: "What hourly pay should I put in?",
+    answer:
+      "Start with what you'd want to earn in a salon job with your skills, then add a little for the risk, admin and quiet weeks you carry as your own boss. Tax comes out of this figure, and super if you pay yourself any.",
+  },
+  {
+    id: "p5",
+    question: "What if clients say my prices are too high?",
+    answer:
+      "Your price is built from real costs and fair pay, so dropping it means paying yourself less. Show the value instead: retention, careful prep, hygiene and the detail in your work. Vynl Academy teaches how to explain your prices and attract clients who are happy to pay them.",
+  },
+  {
+    id: "p6",
+    question: "Is the calculator free?",
+    answer:
+      "Yes, it's free from Vynl Academy and works without signing up. If you'd like your numbers emailed to you, add your email under the results.",
+  },
+];
+
 // ── Gallery ──────────────────────────────────────────────────────────────
 
 // Newest work first. The first 12 (the home-page teaser) are hand-picked
@@ -705,6 +747,7 @@ export const footerData: FooterData = {
         { label: "About the Academy", href: "/academy" },
         { label: "Curriculum", href: "/academy#curriculum" },
         { label: "Join Waitlist", href: "/academy#waitlist" },
+        { label: "Pricing Calculator", href: "/pricing-calculator" },
         { label: "Academy FAQ", href: "/academy#faq" },
       ],
     },

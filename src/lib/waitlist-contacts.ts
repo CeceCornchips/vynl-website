@@ -1,6 +1,6 @@
 import type { Resend } from "resend";
 
-export type WaitlistType = "academy" | "supply";
+export type WaitlistType = "academy" | "supply" | "pricing";
 
 /**
  * Each waitlist is a Resend segment, so the full list lives in the Resend
@@ -14,6 +14,9 @@ export type WaitlistType = "academy" | "supply";
 const SEGMENT_NAMES: Record<WaitlistType, string> = {
   academy: "Academy waitlist",
   supply: "Supply waitlist",
+  // People who emailed themselves their numbers from /pricing-calculator.
+  // They are also added to the Academy waitlist, so launch emails reach them.
+  pricing: "Pricing calculator",
 };
 
 // Warm serverless instances reuse this, saving a lookup per signup.
