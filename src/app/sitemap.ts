@@ -45,7 +45,6 @@ const routes: Array<{
   { path: "/academy", updated: "2026-10-10", changeFrequency: "weekly", priority: 0.8 },
   { path: "/contact", updated: "2026-10-10", changeFrequency: "monthly", priority: 0.8 },
   { path: "/supply", updated: "2026-10-10", changeFrequency: "monthly", priority: 0.5 },
-  { path: "/gel-x-guide", updated: "2026-10-10", changeFrequency: "monthly", priority: 0.5 },
   { path: "/pricing-calculator", updated: "2026-12-01", changeFrequency: "monthly", priority: 0.6 },
   { path: "/privacy-policy", updated: "2026-10-10", changeFrequency: "yearly", priority: 0.2 },
   { path: "/data-deletion", updated: "2026-11-26", changeFrequency: "yearly", priority: 0.1 },

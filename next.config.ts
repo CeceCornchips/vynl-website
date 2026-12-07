@@ -65,6 +65,16 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  // The 25-page Gel-X guide was retired on 7 Dec 2026: the free Gel-X
+  // Retention Mini-Course on Vynl Academy (videos) replaces it. Old links
+  // land on the Academy page instead of a 404.
+  async redirects() {
+    return [
+      { source: "/gel-x-guide", destination: "/academy", permanent: false },
+      { source: "/api/download-guide", destination: "/academy", permanent: false },
+    ];
+  },
+
   async headers() {
     return [
       {
