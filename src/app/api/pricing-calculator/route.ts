@@ -6,6 +6,7 @@ import { EMAIL_FROM, SUPPORT_EMAIL } from "@/lib/email-config";
 import { addWaitlistContact } from "@/lib/waitlist-contacts";
 import { buildPricingEmail } from "@/lib/pricing-email";
 import { calculatePricing, formatAUD, sanitizeInputs } from "@/lib/pricing-calculator";
+import { countSignups, sendSignupAlert } from "@/lib/signup-alert";
 
 /**
  * "Email me my numbers" on /pricing-calculator.
@@ -73,9 +74,13 @@ export async function POST(req: NextRequest) {
 
   const resend = new Resend(apiKey);
 
+  const price = formatAUD(calculatePricing(cleanInputs).price);
+
   // Database backup of the lead. A repeat visitor is fine: they still get
-  // their new numbers.
+  // their new numbers, but only a first sign-up alerts the studio. If the
+  // database is down we can't tell, so we alert anyway.
   let saved = false;
+  let isNew = true;
   try {
     await sql`
       CREATE TABLE IF NOT EXISTS waitlist (
@@ -89,11 +94,13 @@ export async function POST(req: NextRequest) {
         UNIQUE(email, type)
       )
     `;
-    await sql`
+    const inserted = await sql`
       INSERT INTO waitlist (name, email, type)
       VALUES (${cleanName}, ${cleanEmail}, 'pricing')
       ON CONFLICT (email, type) DO NOTHING
+      RETURNING id
     `;
+    isNew = inserted.length > 0;
     saved = true;
   } catch (err) {
     console.error("[pricing-calculator] DB insert error:", err);
@@ -117,7 +124,7 @@ export async function POST(req: NextRequest) {
       from: EMAIL_FROM,
       to: cleanEmail,
       replyTo: SUPPORT_EMAIL,
-      subject: `Your nail pricing: charge at least ${formatAUD(calculatePricing(cleanInputs).price)} a set`,
+      subject: `Your nail pricing: charge at least ${price} a set`,
       html: buildPricingEmail(cleanName, cleanInputs),
     });
     sendError = error;
@@ -139,8 +146,19 @@ export async function POST(req: NextRequest) {
         { status: 502 }
       );
     }
-    return NextResponse.json({ ok: true, emailed: false }, { status: 201 });
   }
 
-  return NextResponse.json({ ok: true, emailed: true }, { status: 201 });
+  // Let the studio know someone new grabbed the freebie.
+  if (isNew) {
+    await sendSignupAlert(resend, {
+      freebie: "pricing",
+      firstName: cleanName,
+      email: cleanEmail,
+      welcomeSent: !sendError,
+      count: await countSignups("pricing"),
+      details: [{ label: "Their price", value: `${price} a set` }],
+    });
+  }
+
+  return NextResponse.json({ ok: true, emailed: !sendError }, { status: 201 });
 }
