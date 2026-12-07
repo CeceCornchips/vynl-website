@@ -99,7 +99,7 @@ export default function GelXGuidePage() {
                     className="text-[6px] mt-1"
                     style={{ color: '#6B6864' }}
                   >
-                    2025 Edition
+                    2027 Edition
                   </p>
                 </div>
 
@@ -300,7 +300,7 @@ export default function GelXGuidePage() {
           className="text-xs"
           style={{ color: '#B0ADA8' }}
         >
-          © 2025 Vynl Academy. All rights reserved.
+          © 2026 Vynl Academy. All rights reserved.
         </span>
       </footer>
     </div>

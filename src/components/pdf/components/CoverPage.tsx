@@ -105,7 +105,7 @@ export function CoverPage() {
             fontFamily: 'Helvetica',
           }}
         >
-          2025 EDITION
+          2027 EDITION
         </Text>
       </View>
     </Page>
