@@ -26,6 +26,7 @@ export const navItems: NavItem[] = [
       { label: "What You'll Learn", href: "/academy#curriculum" },
       { label: "Join the Waitlist", href: "/academy#waitlist" },
       { label: "Free Pricing Calculator", href: "/pricing-calculator" },
+      { label: "Free Gel-X Mini-Course", href: "/gel-x-retention" },
     ],
   },
   {
@@ -748,6 +749,7 @@ export const footerData: FooterData = {
         { label: "Curriculum", href: "/academy#curriculum" },
         { label: "Join Waitlist", href: "/academy#waitlist" },
         { label: "Pricing Calculator", href: "/pricing-calculator" },
+        { label: "Gel-X Mini-Course", href: "/gel-x-retention" },
         { label: "Academy FAQ", href: "/academy#faq" },
       ],
     },
