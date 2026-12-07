@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { NavItem, CTALink } from "@/types";
@@ -110,7 +109,6 @@ interface NavbarProps {
 }
 
 export function Navbar({ logoText = "VYNL", items, cta }: NavbarProps) {
-  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -124,8 +122,6 @@ export function Navbar({ logoText = "VYNL", items, cta }: NavbarProps) {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
-
-  if (pathname === "/gel-x-guide") return null;
 
   return (
     <>
