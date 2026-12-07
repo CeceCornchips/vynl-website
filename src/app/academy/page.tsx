@@ -14,7 +14,7 @@ import { academyWaitlistConfig, academyFAQs, academyModules, sitePhotos } from "
 const PATH = "/academy";
 const TITLE = "Nail Course Australia | Gel-X Training & Nail Education";
 const DESCRIPTION =
-  "Online nail course for Australian nail artists. Gel-X application, advanced nail art, pricing and brand building from Vynl Academy. Join the waitlist for founding member pricing.";
+  "Online nail course for Australian nail artists. Gel-X application, advanced nail art, pricing and brand building from Vynl Academy. Doors open 1 January 2027. Join the waitlist for founding member pricing.";
 
 export const metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
@@ -44,7 +44,7 @@ export default function AcademyPage() {
           title: "Built for nail artists",
           titleItalic: "ready to elevate.",
           subtitle:
-            "Professional nail education from Vynl. Enrollment opening soon — join the waitlist now and get a free course when we launch.",
+            "Professional nail education from Vynl. Doors open Friday 1 January 2027. Join the waitlist now for a free course and founding member pricing.",
           primaryCTA: { label: "Join the Waitlist", href: "#waitlist" },
           secondaryCTA: { label: "Learn More", href: "#curriculum" },
           colorScheme: "dark",
@@ -175,8 +175,8 @@ export default function AcademyPage() {
               Details coming soon.
             </Heading>
             <BodyText className="text-vynl-gray-400">
-              We&apos;re keeping this close to our chest for now. Join the waitlist and be the
-              first to see what&apos;s inside.
+              We&apos;re keeping this close to our chest until doors open on Friday 1 January.
+              Join the waitlist and be the first to see what&apos;s inside.
             </BodyText>
             <ChampagneButton href="#waitlist">Join the Waitlist</ChampagneButton>
           </div>
@@ -194,10 +194,10 @@ export default function AcademyPage() {
 
       {/* ── Enrollment CTA ── */}
       <CTASection
-        label="Enrollment opening soon"
+        label="Doors open 1 January 2027"
         title="Your nail brand"
         titleItalic="starts here."
-        subtitle="Join the waitlist to secure your free course, early access, and founding member pricing."
+        subtitle="Join the waitlist to secure your free course, early access, and founding member pricing, which ends Thursday 7 January."
         primaryCTA={{ label: "Join the Waitlist", href: "#waitlist" }}
         variant="petal"
         sidePhotos={sitePhotos.ctaSides}

@@ -105,7 +105,7 @@ Length: extra-short, short and medium are all the same price. Long nails (includ
 - Do you remove another salon's work? Yes. Add Foreign Removal to the booking, or come with bare nails.
 - Can I send my own inspo? Yes, and we love it. Once you're booked, DM your inspo here. We'll always say what's achievable in the appointment time before we start.
 - Aftercare: avoid water for 2 hours, wear gloves for dishes and cleaning, put cuticle oil on the edges daily, and don't pick or peel.
-- Nail classes: Vynl Academy. Enrolment isn't open yet; join the waitlist on the Academy page for early access and founding-member pricing.
+- Nail classes: Vynl Academy. Doors open on Friday 1 January 2027 and founding-member pricing ends Thursday 7 January; until then, join the waitlist on the Academy page (vynl.com.au/academy) for early access and a free course.
 - Nail products: Vynl Supply is coming soon; join the early-access list on the Supply page.
 - Parking: there's usually street parking right out the front or across the road. Please don't park in or block anyone's driveway. (Never name the street.)
 - Age: clients 15 and over can book themselves. Under 15, a parent or guardian needs to bring them and either stay for the appointment or give permission for the service, photos and cuticle work. For anyone under 15, explain this kindly and hand the chat to the owner to arrange.

@@ -1428,7 +1428,7 @@ function ClosingPage() {
             marginBottom: 60,
           }}
         >
-          vynlacademy.com
+          vynl.com.au/academy
         </Text>
 
         <Text
@@ -1439,7 +1439,7 @@ function ClosingPage() {
             textAlign: 'center',
           }}
         >
-          © 2025 Vynl Academy. All rights reserved.
+          © 2026 Vynl Academy. All rights reserved.
         </Text>
       </View>
     </Page>
