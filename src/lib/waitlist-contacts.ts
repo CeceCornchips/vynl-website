@@ -1,6 +1,6 @@
 import type { Resend } from "resend";
 
-export type WaitlistType = "academy" | "supply" | "pricing";
+export type WaitlistType = "academy" | "supply" | "pricing" | "gelx";
 
 /**
  * Each waitlist is a Resend segment, so the full list lives in the Resend
@@ -17,6 +17,9 @@ const SEGMENT_NAMES: Record<WaitlistType, string> = {
   // People who emailed themselves their numbers from /pricing-calculator.
   // They are also added to the Academy waitlist, so launch emails reach them.
   pricing: "Pricing calculator",
+  // People who signed up for the free Gel-X Retention Mini-Course at
+  // /gel-x-retention. Also added to the Academy waitlist.
+  gelx: "Gel-X mini-course",
 };
 
 // Warm serverless instances reuse this, saving a lookup per signup.
@@ -46,13 +49,14 @@ async function getSegmentId(resend: Resend, type: WaitlistType): Promise<string>
 /** Adds (or re-adds) a signup to the matching Resend segment. */
 export async function addWaitlistContact(
   resend: Resend,
-  signup: { email: string; name: string | null; type: WaitlistType }
+  signup: { email: string; name: string | null; lastName?: string | null; type: WaitlistType }
 ): Promise<void> {
   const segmentId = await getSegmentId(resend, signup.type);
 
   const { error: createError } = await resend.contacts.create({
     email: signup.email,
     ...(signup.name ? { firstName: signup.name } : {}),
+    ...(signup.lastName ? { lastName: signup.lastName } : {}),
     unsubscribed: false,
     segments: [{ id: segmentId }],
   });
