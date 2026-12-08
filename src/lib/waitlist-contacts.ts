@@ -139,7 +139,8 @@ export async function addWaitlistContact(
     const properties: Record<string, string> = { ...freebieLabel };
     if (Object.keys(sourceLabel).length) {
       const { data: existing } = await resend.contacts.get({ email: signup.email });
-      if (!existing?.properties?.[CAME_FROM]) Object.assign(properties, sourceLabel);
+      // Resend returns every defined property, with value null when unset.
+      if (!existing?.properties?.[CAME_FROM]?.value) Object.assign(properties, sourceLabel);
     }
     if (Object.keys(properties).length) {
       const { error: updateError } = await resend.contacts.update({ email: signup.email, properties });
