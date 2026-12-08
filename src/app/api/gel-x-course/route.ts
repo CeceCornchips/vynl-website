@@ -5,6 +5,7 @@ import { sql } from "@/lib/db";
 import { EMAIL_FROM, SUPPORT_EMAIL } from "@/lib/email-config";
 import { addWaitlistContact } from "@/lib/waitlist-contacts";
 import { buildGelXEmail, GELX_EMAIL_SUBJECT } from "@/lib/gelx-email";
+import { countSignups, sendSignupAlert } from "@/lib/signup-alert";
 
 /**
  * Sign-up for the free Gel-X Retention Mini-Course on /gel-x-retention.
@@ -72,8 +73,11 @@ export async function POST(req: NextRequest) {
 
   const resend = new Resend(apiKey);
 
-  // Database backup of the lead. A repeat sign-up is fine: they still get in.
+  // Database backup of the lead. A repeat sign-up is fine: they still get in,
+  // but only a first sign-up alerts the studio. If the database is down we
+  // can't tell, so we alert anyway.
   let saved = false;
+  let isNew = true;
   try {
     await sql`
       CREATE TABLE IF NOT EXISTS waitlist (
@@ -87,11 +91,13 @@ export async function POST(req: NextRequest) {
         UNIQUE(email, type)
       )
     `;
-    await sql`
+    const inserted = await sql`
       INSERT INTO waitlist (name, email, type)
       VALUES (${`${first} ${last}`}, ${cleanEmail}, 'gelx')
       ON CONFLICT (email, type) DO NOTHING
+      RETURNING id
     `;
+    isNew = inserted.length > 0;
     saved = true;
   } catch (err) {
     console.error("[gel-x-course] DB insert error:", err);
@@ -136,8 +142,19 @@ export async function POST(req: NextRequest) {
     Sentry.captureException(new Error(`Gel-X course email failed: ${sendError.message}`), {
       tags: { gelxCourse: "email" },
     });
-    return NextResponse.json({ ok: true, emailed: false }, { status: 201 });
   }
 
-  return NextResponse.json({ ok: true, emailed: true }, { status: 201 });
+  // Let the studio know someone new grabbed the freebie.
+  if (isNew) {
+    await sendSignupAlert(resend, {
+      freebie: "gelx",
+      firstName: first,
+      lastName: last,
+      email: cleanEmail,
+      welcomeSent: !sendError,
+      count: await countSignups("gelx"),
+    });
+  }
+
+  return NextResponse.json({ ok: true, emailed: !sendError }, { status: 201 });
 }
