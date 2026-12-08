@@ -3,6 +3,7 @@ import { Playfair_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { VisitSourceTracker } from "@/components/analytics/VisitSourceTracker";
 import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
 import { MotionProvider } from "@/components/ui/MotionProvider";
@@ -99,6 +100,8 @@ export default function RootLayout({
             script requests 404 harmlessly and nothing is counted. */}
         <Analytics />
         <SpeedInsights />
+        {/* Remembers where a visitor came from so sign-ups can show it. */}
+        <VisitSourceTracker />
       </body>
     </html>
   );

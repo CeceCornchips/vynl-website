@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { EASE } from "@/lib/animations";
+import { getVisitSource } from "@/lib/visit-source";
 
 type Status = "idle" | "loading" | "success" | "duplicate" | "error" | "invalid";
 
@@ -21,7 +22,7 @@ export function SupplyNotifyForm() {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), type: "supply" }),
+        body: JSON.stringify({ email: email.trim(), type: "supply", source: getVisitSource() }),
       });
       if (res.status === 409) { setStatus("duplicate"); return; }
       if (!res.ok) { setStatus("error"); return; }
