@@ -86,6 +86,7 @@ const PAGES: Record<string, string> = {
   "/": "the home page",
   "/gel-x-retention": "the Gel-X course page",
   "/pricing-calculator": "the pricing calculator",
+  "/ai-starter-pack": "the AI Starter Pack page",
   "/academy": "the Academy page",
   "/book": "the booking page",
   "/booking": "the booking page",
