@@ -12,7 +12,7 @@ import { describeSource, ensureSourceColumns, sourceTally } from "@/lib/signup-s
  * Sign-up for the free Gel-X Retention Mini-Course on /gel-x-retention.
  *
  * Saves the person as a lead (database backup + Resend contact in the
- * "Gel-X mini-course" and "Academy waitlist" segments) and emails them a link
+ * "Academy waitlist" segment, labelled gelx_course + came_from) and emails them a link
  * that opens the course. The page unlocks the videos once this succeeds.
  */
 
@@ -107,15 +107,21 @@ export async function POST(req: NextRequest) {
     Sentry.captureException(err, { tags: { gelxCourse: "db" } });
   }
 
-  // The lists she works from in Resend.
-  for (const type of ["gelx", "academy"] as const) {
-    try {
-      await addWaitlistContact(resend, { email: cleanEmail, name: first, lastName: last, type });
-      saved = true;
-    } catch (err) {
-      console.error(`[gel-x-course] Resend contact (${type}) error:`, err);
-      Sentry.captureException(err, { tags: { gelxCourse: `resend-${type}` } });
-    }
+  // The list she works from in Resend: the Academy waitlist, labelled with
+  // the freebie and where they came from.
+  try {
+    await addWaitlistContact(
+      resend,
+      { email: cleanEmail, name: first, lastName: last, type: "academy", freebie: "gelx", source: from },
+      (err) => {
+        console.error("[gel-x-course] Resend label error:", err);
+        Sentry.captureException(err, { tags: { gelxCourse: "resend-labels" } });
+      }
+    );
+    saved = true;
+  } catch (err) {
+    console.error("[gel-x-course] Resend contact error:", err);
+    Sentry.captureException(err, { tags: { gelxCourse: "resend-academy" } });
   }
 
   if (!saved) {
