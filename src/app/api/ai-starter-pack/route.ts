@@ -16,8 +16,9 @@ import { describeSource, ensureSourceColumns, sourceTally } from "@/lib/signup-s
  * succeeds.
  *
  * The waitlist table (type 'ai') is the record of who took the pack. In Resend
- * they only go into the "Academy waitlist" segment: the Resend plan allows 3
- * segments and all 3 are used, so there is no per-freebie segment.
+ * they join the "Academy waitlist" segment, labelled with the ai_starter_pack
+ * contact property and where they came from (no per-freebie segments: the
+ * Resend plan allows 3).
  */
 
 export const runtime = "nodejs";
@@ -111,9 +112,17 @@ export async function POST(req: NextRequest) {
     Sentry.captureException(err, { tags: { aiPack: "db" } });
   }
 
-  // The list she emails from in Resend.
+  // The list she works from in Resend: the Academy waitlist, labelled with
+  // the freebie and where they came from.
   try {
-    await addWaitlistContact(resend, { email: cleanEmail, name: first, lastName: last, type: "academy" });
+    await addWaitlistContact(
+      resend,
+      { email: cleanEmail, name: first, lastName: last, type: "academy", freebie: "ai", source: from },
+      (err) => {
+        console.error("[ai-starter-pack] Resend label error:", err);
+        Sentry.captureException(err, { tags: { aiPack: "resend-labels" } });
+      }
+    );
     saved = true;
   } catch (err) {
     console.error("[ai-starter-pack] Resend contact (academy) error:", err);
