@@ -23,6 +23,7 @@ import {
 } from "@/lib/pricing-calculator";
 import { LabelText } from "../ui/Typography";
 import { PrimaryButton } from "../ui/Buttons";
+import { getVisitSource } from "@/lib/visit-source";
 
 type NumberKey = Exclude<keyof PricingInputs, "gstRegistered">;
 type RawInputs = Record<NumberKey, string>;
@@ -912,7 +913,7 @@ function EmailNumbersForm({ inputs, price }: { inputs: PricingInputs; price: num
       const res = await fetch("/api/pricing-calculator", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, company, inputs }),
+        body: JSON.stringify({ name, email, company, inputs, source: getVisitSource() }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string; emailed?: boolean };
       if (!res.ok) throw new Error(data.error ?? "Something went wrong. Please try again.");

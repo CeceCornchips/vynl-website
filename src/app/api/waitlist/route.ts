@@ -4,6 +4,7 @@ import { Resend } from "resend";
 import { sql } from "@/lib/db";
 import { EMAIL_FROM, SUPPORT_EMAIL } from "@/lib/email-config";
 import { addWaitlistContact, type WaitlistType } from "@/lib/waitlist-contacts";
+import { describeSource, ensureSourceColumns } from "@/lib/signup-source";
 
 export const runtime = "nodejs";
 
@@ -49,7 +50,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  const { name, email, type } = body as Record<string, unknown>;
+  const { name, email, type, source } = body as Record<string, unknown>;
 
   if (typeof email !== "string" || !email.includes("@")) {
     return NextResponse.json({ error: "A valid email is required." }, { status: 400 });
@@ -65,6 +66,7 @@ export async function POST(req: NextRequest) {
   const cleanEmail = email.trim().toLowerCase().slice(0, 500);
   const cleanType = type as WaitlistType;
   const label = cleanType === "academy" ? "Academy" : "Supply";
+  const from = describeSource(source);
 
   const resend = new Resend(apiKey);
 
@@ -75,9 +77,10 @@ export async function POST(req: NextRequest) {
   let savedToDb = false;
   try {
     await ensureTable();
+    await ensureSourceColumns();
     await sql`
-      INSERT INTO waitlist (name, email, type)
-      VALUES (${cleanName}, ${cleanEmail}, ${cleanType})
+      INSERT INTO waitlist (name, email, type, source, source_detail)
+      VALUES (${cleanName}, ${cleanEmail}, ${cleanType}, ${from?.channel ?? null}, ${from?.detail ?? null})
     `;
     savedToDb = true;
   } catch (err: unknown) {
@@ -128,6 +131,10 @@ export async function POST(req: NextRequest) {
     <tr>
       <td style="padding:8px 0;border-bottom:1px solid #eee;font-weight:600;">List</td>
       <td style="padding:8px 0;border-bottom:1px solid #eee;">Vynl ${escapeHtml(label)}</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 0;border-bottom:1px solid #eee;font-weight:600;">Came from</td>
+      <td style="padding:8px 0;border-bottom:1px solid #eee;">${from ? `${escapeHtml(from.channel)}${from.detail ? ` <span style="color:#888;">(${escapeHtml(from.detail)})</span>` : ""}` : "Not recorded"}</td>
     </tr>
     <tr>
       <td style="padding:8px 0;font-weight:600;">Signed up</td>

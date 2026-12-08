@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import type { WaitlistFormConfig } from "@/types";
 import { PrimaryButton } from "../ui/Buttons";
 import { Heading, Subheading, BodyText, LabelText } from "../ui/Typography";
+import { getVisitSource } from "@/lib/visit-source";
 
 // ── InputField ────────────────────────────────────────────────────────────
 
@@ -144,7 +145,7 @@ export function WaitlistForm({
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), type: type ?? context }),
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), type: type ?? context, source: getVisitSource() }),
       });
 
       if (res.status === 409) {

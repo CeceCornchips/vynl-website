@@ -7,6 +7,7 @@ import { addWaitlistContact } from "@/lib/waitlist-contacts";
 import { buildPricingEmail } from "@/lib/pricing-email";
 import { calculatePricing, formatAUD, sanitizeInputs } from "@/lib/pricing-calculator";
 import { countSignups, sendSignupAlert } from "@/lib/signup-alert";
+import { describeSource, ensureSourceColumns, sourceTally } from "@/lib/signup-source";
 
 /**
  * "Email me my numbers" on /pricing-calculator.
@@ -50,7 +51,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  const { name, email, company, inputs } = body as Record<string, unknown>;
+  const { name, email, company, inputs, source } = body as Record<string, unknown>;
 
   // Honeypot: bots fill every field. Pretend it worked and do nothing.
   if (typeof company === "string" && company.trim()) {
@@ -75,6 +76,7 @@ export async function POST(req: NextRequest) {
   const resend = new Resend(apiKey);
 
   const price = formatAUD(calculatePricing(cleanInputs).price);
+  const from = describeSource(source);
 
   // Database backup of the lead. A repeat visitor is fine: they still get
   // their new numbers, but only a first sign-up alerts the studio. If the
@@ -94,9 +96,10 @@ export async function POST(req: NextRequest) {
         UNIQUE(email, type)
       )
     `;
+    await ensureSourceColumns();
     const inserted = await sql`
-      INSERT INTO waitlist (name, email, type)
-      VALUES (${cleanName}, ${cleanEmail}, 'pricing')
+      INSERT INTO waitlist (name, email, type, source, source_detail)
+      VALUES (${cleanName}, ${cleanEmail}, 'pricing', ${from?.channel ?? null}, ${from?.detail ?? null})
       ON CONFLICT (email, type) DO NOTHING
       RETURNING id
     `;
@@ -157,6 +160,8 @@ export async function POST(req: NextRequest) {
       welcomeSent: !sendError,
       count: await countSignups("pricing"),
       details: [{ label: "Their price", value: `${price} a set` }],
+      source: from,
+      tally: await sourceTally(),
     });
   }
 

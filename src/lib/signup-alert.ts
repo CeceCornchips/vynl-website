@@ -2,6 +2,7 @@ import * as Sentry from "@sentry/nextjs";
 import type { Resend } from "resend";
 import { sql } from "@/lib/db";
 import { EMAIL_FROM, SUPPORT_EMAIL } from "@/lib/email-config";
+import type { SignupSource, SourceTally } from "@/lib/signup-source";
 
 /**
  * The "someone just grabbed a freebie" email sent to the studio inbox
@@ -36,6 +37,10 @@ export interface SignupAlert {
   count?: number | null;
   /** Extra rows, e.g. the price the calculator gave them. */
   details?: { label: string; value: string }[];
+  /** Where they came from (src/lib/signup-source.ts); null if not recorded. */
+  source?: SignupSource | null;
+  /** People per channel so far, for the "where sign-ups come from" box. */
+  tally?: SourceTally[] | null;
   at?: Date;
 }
 
@@ -87,6 +92,16 @@ export function buildSignupAlertEmail(a: SignupAlert): { subject: string; html: 
       value: `<a href="mailto:${escapeHtml(a.email)}" style="color:${BLACK};">${escapeHtml(a.email)}</a>`,
     },
     { label: "Freebie", value: escapeHtml(freebie.short) },
+    {
+      label: "Came from",
+      value: a.source
+        ? `<b>${escapeHtml(a.source.channel)}</b>${
+            a.source.detail
+              ? `<br /><span style="font-size:13px;color:${GREY};">${escapeHtml(a.source.detail)}</span>`
+              : ""
+          }`
+        : "Not recorded",
+    },
     ...(a.details ?? []).map((d) => ({ label: escapeHtml(d.label), value: escapeHtml(d.value) })),
     { label: "Signed up", value: `${escapeHtml(when)} (Sydney time)` },
     { label: "Welcome email", value: welcome },
@@ -106,6 +121,27 @@ export function buildSignupAlertEmail(a: SignupAlert): { subject: string; html: 
     a.count && a.count > 0
       ? `That&rsquo;s your <b>${ordinal(a.count)}</b> sign-up for this freebie.`
       : "";
+
+  const tally = (a.tally ?? []).filter((t) => t.n > 0);
+  const top = Math.max(1, ...tally.map((t) => t.n));
+  const tallyHtml = tally.length
+    ? `
+      <div style="margin:22px 0 4px;padding:16px 18px 12px;background:${SMOKE};border-radius:14px;">
+        <p style="margin:0 0 10px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:${GOLD_TEXT};">Where your sign-ups come from</p>
+        <table role="presentation" style="border-collapse:collapse;width:100%;">${tally
+          .map(
+            (t) => `
+          <tr>
+            <td style="padding:4px 10px 4px 0;font-size:14px;color:${BLACK};white-space:nowrap;">${escapeHtml(t.channel)}</td>
+            <td style="padding:4px 0;width:100%;"><div style="height:8px;border-radius:4px;background:${GOLD};width:${Math.max(4, Math.round((t.n / top) * 100))}%;"></div></td>
+            <td style="padding:4px 0 4px 10px;font-size:14px;font-weight:600;color:${BLACK};text-align:right;">${t.n}</td>
+          </tr>`
+          )
+          .join("")}
+        </table>
+        <p style="margin:8px 0 0;font-size:12px;color:${GREY};">People who signed up since tracking began, across your freebies and waitlist.</p>
+      </div>`
+    : "";
 
   const subject = `New sign-up: ${who} (${freebie.short})`;
 
@@ -128,7 +164,7 @@ export function buildSignupAlertEmail(a: SignupAlert): { subject: string; html: 
       <p style="margin:0 0 6px;font-size:16px;">${first || "Someone"} just signed up for your ${escapeHtml(freebie.name)}.</p>
       ${countLine ? `<p style="margin:0 0 18px;font-size:14px;color:${GREY};">${countLine}</p>` : `<div style="height:12px;"></div>`}
       <table role="presentation" style="border-collapse:collapse;width:100%;">${rowHtml}
-      </table>
+      </table>${tallyHtml}
       <p style="margin:24px 0 6px;">
         <a href="mailto:${escapeHtml(a.email)}" style="display:inline-block;background:${PETAL};color:${BLACK};text-decoration:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;">Email ${first || "them"}</a>
       </p>

@@ -7,6 +7,7 @@ import { track } from "@vercel/analytics";
 import { Lock, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PrimaryButton } from "../ui/Buttons";
+import { getVisitSource } from "@/lib/visit-source";
 
 /**
  * The free Gel-X Retention Mini-Course on /gel-x-retention.
@@ -79,7 +80,7 @@ export function GelXCourse() {
       const res = await fetch("/api/gel-x-course", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ firstName, lastName, email, company }),
+        body: JSON.stringify({ firstName, lastName, email, company, source: getVisitSource() }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string; emailed?: boolean };
       if (!res.ok) throw new Error(data.error ?? "Something went wrong. Please try again.");
