@@ -13,7 +13,7 @@ import { describeSource, ensureSourceColumns, sourceTally } from "@/lib/signup-s
  * "Email me my numbers" on /pricing-calculator.
  *
  * Saves the person as a lead (database backup + Resend contact in the
- * "Pricing calculator" and "Academy waitlist" segments) and emails them their
+ * "Academy waitlist" segment, labelled pricing_calculator + came_from) and emails them their
  * price and breakdown. The numbers are recalculated here from the inputs, so
  * the email never trusts figures sent by the browser.
  */
@@ -110,15 +110,21 @@ export async function POST(req: NextRequest) {
     Sentry.captureException(err, { tags: { pricingCalculator: "db" } });
   }
 
-  // The lists she works from in Resend.
-  for (const type of ["pricing", "academy"] as const) {
-    try {
-      await addWaitlistContact(resend, { email: cleanEmail, name: cleanName, type });
-      saved = true;
-    } catch (err) {
-      console.error(`[pricing-calculator] Resend contact (${type}) error:`, err);
-      Sentry.captureException(err, { tags: { pricingCalculator: `resend-${type}` } });
-    }
+  // The list she works from in Resend: the Academy waitlist, labelled with
+  // the freebie and where they came from.
+  try {
+    await addWaitlistContact(
+      resend,
+      { email: cleanEmail, name: cleanName, type: "academy", freebie: "pricing", source: from },
+      (err) => {
+        console.error("[pricing-calculator] Resend label error:", err);
+        Sentry.captureException(err, { tags: { pricingCalculator: "resend-labels" } });
+      }
+    );
+    saved = true;
+  } catch (err) {
+    console.error("[pricing-calculator] Resend contact error:", err);
+    Sentry.captureException(err, { tags: { pricingCalculator: "resend-academy" } });
   }
 
   let sendError: { message: string } | null = null;

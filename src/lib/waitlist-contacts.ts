@@ -1,29 +1,39 @@
 import type { Resend } from "resend";
+import type { SignupSource } from "@/lib/signup-source";
 
-export type WaitlistType = "academy" | "supply" | "pricing" | "gelx";
+export type WaitlistType = "academy" | "supply";
+export type FreebieKey = "gelx" | "pricing" | "ai";
 
 /**
- * Each waitlist is a Resend segment, so the full list lives in the Resend
- * dashboard (Audience → Contacts, filter by segment): searchable, exportable as
- * CSV, and ready to email with a Broadcast when the course or supply drop
- * launches, with unsubscribe handled by Resend.
+ * Sign-ups are Resend contacts, so the full list lives in the Resend
+ * dashboard (Audience → Contacts): searchable, exportable as CSV, and ready to
+ * email with a Broadcast, with unsubscribe handled by Resend.
  *
- * Segments are found by name and created on first use, so nothing needs
- * setting up by hand. Rename them in Resend and a new one will be created.
+ * Each waitlist is a Resend segment ("Academy waitlist", "Supply waitlist"),
+ * found by name and created on first use. The Resend plan allows only three
+ * segments, so freebies are NOT segments: everyone who takes a freebie joins
+ * the Academy waitlist, and the contact is labelled with contact properties
+ * instead (Audience → Properties): which freebie they took (the date they took
+ * it) and where they first came from.
  */
 const SEGMENT_NAMES: Record<WaitlistType, string> = {
   academy: "Academy waitlist",
   supply: "Supply waitlist",
-  // People who emailed themselves their numbers from /pricing-calculator.
-  // They are also added to the Academy waitlist, so launch emails reach them.
-  pricing: "Pricing calculator",
-  // People who signed up for the free Gel-X Retention Mini-Course at
-  // /gel-x-retention. Also added to the Academy waitlist.
-  gelx: "Gel-X mini-course",
 };
 
-// Warm serverless instances reuse this, saving a lookup per signup.
+/** Contact property per freebie; the value is the date they took it (YYYY-MM-DD). */
+const FREEBIE_PROPERTIES: Record<FreebieKey, string> = {
+  gelx: "gelx_course",
+  pricing: "pricing_calculator",
+  ai: "ai_starter_pack",
+};
+const CAME_FROM = "came_from";
+const CAME_FROM_DETAIL = "came_from_detail";
+const ALL_PROPERTIES = [...Object.values(FREEBIE_PROPERTIES), CAME_FROM, CAME_FROM_DETAIL];
+
+// Warm serverless instances reuse these, saving lookups per sign-up.
 const segmentIds = new Map<WaitlistType, string>();
+let propertiesReady: Promise<void> | null = null;
 
 async function getSegmentId(resend: Resend, type: WaitlistType): Promise<string> {
   const cached = segmentIds.get(type);
@@ -46,12 +56,66 @@ async function getSegmentId(resend: Resend, type: WaitlistType): Promise<string>
   return id;
 }
 
-/** Adds (or re-adds) a signup to the matching Resend segment. */
+/** Makes sure the label properties exist in Resend (created on first use). */
+function ensureProperties(resend: Resend): Promise<void> {
+  propertiesReady ??= (async () => {
+    const { data, error } = await resend.contactProperties.list();
+    if (error) throw new Error(`Listing Resend contact properties failed: ${error.message}`);
+    const existing = new Set((data?.data ?? []).map((p) => p.key));
+    for (const key of ALL_PROPERTIES) {
+      if (existing.has(key)) continue;
+      const { error: createError } = await resend.contactProperties.create({ key, type: "string" });
+      if (createError) throw new Error(`Creating Resend contact property "${key}" failed: ${createError.message}`);
+    }
+  })().catch((err) => {
+    propertiesReady = null;
+    throw err;
+  });
+  return propertiesReady;
+}
+
+function today(): string {
+  return new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" }); // YYYY-MM-DD
+}
+
+/**
+ * Adds (or re-adds) a sign-up to a waitlist segment, labelled with the
+ * freebie they took and where they came from. "Came from" is first-touch: it
+ * is only set on a contact that doesn't have one yet.
+ *
+ * If the labels can't be written (Resend down, plan limits), the person is
+ * still added to the list without them; the error is reported via `onLabelError`.
+ */
 export async function addWaitlistContact(
   resend: Resend,
-  signup: { email: string; name: string | null; lastName?: string | null; type: WaitlistType }
+  signup: {
+    email: string;
+    name: string | null;
+    lastName?: string | null;
+    type: WaitlistType;
+    freebie?: FreebieKey;
+    source?: SignupSource | null;
+  },
+  onLabelError?: (err: unknown) => void
 ): Promise<void> {
   const segmentId = await getSegmentId(resend, signup.type);
+
+  const freebieLabel: Record<string, string> = signup.freebie
+    ? { [FREEBIE_PROPERTIES[signup.freebie]]: today() }
+    : {};
+  const sourceLabel: Record<string, string> = signup.source
+    ? { [CAME_FROM]: signup.source.channel, ...(signup.source.detail ? { [CAME_FROM_DETAIL]: signup.source.detail } : {}) }
+    : {};
+
+  let labelsOk = Object.keys(freebieLabel).length + Object.keys(sourceLabel).length > 0;
+  if (labelsOk) {
+    try {
+      await ensureProperties(resend);
+    } catch (err) {
+      labelsOk = false;
+      onLabelError?.(err);
+    }
+  }
 
   const { error: createError } = await resend.contacts.create({
     email: signup.email,
@@ -59,13 +123,30 @@ export async function addWaitlistContact(
     ...(signup.lastName ? { lastName: signup.lastName } : {}),
     unsubscribed: false,
     segments: [{ id: segmentId }],
+    ...(labelsOk ? { properties: { ...freebieLabel, ...sourceLabel } } : {}),
   });
   if (!createError) return;
 
-  // Usually "contact already exists" (e.g. on both waitlists): add the existing
-  // contact to this segment instead.
+  // Usually "contact already exists" (e.g. took another freebie before): add the
+  // existing contact to this segment instead, then add the new labels.
   const { error: addError } = await resend.contacts.segments.add({ email: signup.email, segmentId });
   if (addError) {
     throw new Error(`Adding contact to Resend segment failed: ${createError.message} / ${addError.message}`);
+  }
+
+  if (!labelsOk) return;
+  try {
+    const properties: Record<string, string> = { ...freebieLabel };
+    if (Object.keys(sourceLabel).length) {
+      const { data: existing } = await resend.contacts.get({ email: signup.email });
+      // Resend returns every defined property, with value null when unset.
+      if (!existing?.properties?.[CAME_FROM]?.value) Object.assign(properties, sourceLabel);
+    }
+    if (Object.keys(properties).length) {
+      const { error: updateError } = await resend.contacts.update({ email: signup.email, properties });
+      if (updateError) throw new Error(`Labelling Resend contact failed: ${updateError.message}`);
+    }
+  } catch (err) {
+    onLabelError?.(err);
   }
 }

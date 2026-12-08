@@ -176,7 +176,7 @@ export function buildSignupAlertEmail(a: SignupAlert): { subject: string; html: 
       <p style="margin:0 0 22px;font-size:13px;color:${GREY};">Or just hit reply: it goes straight to ${first || "them"}.</p>
     </div>
     <div style="background:${SMOKE};padding:16px 26px;font-size:12px;color:${GREY};">
-      ${first ? `${first}&rsquo;s` : "They&rsquo;re"} also on your <b style="color:${GOLD_TEXT};">Academy waitlist</b>, so they&rsquo;ll get your launch emails. Everyone who signs up is in Resend under Audience &rarr; Contacts.
+      ${first ? `${first}&rsquo;s` : "They&rsquo;re"} also on your <b style="color:${GOLD_TEXT};">Academy waitlist</b>, so they&rsquo;ll get your launch emails. Everyone who signs up is in Resend under Audience &rarr; Contacts, labelled with their freebie and where they came from.
     </div>
   </div>
 </body>

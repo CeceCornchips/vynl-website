@@ -94,7 +94,14 @@ export async function POST(req: NextRequest) {
 
   let savedToResend = false;
   try {
-    await addWaitlistContact(resend, { email: cleanEmail, name: cleanName, type: cleanType });
+    await addWaitlistContact(
+      resend,
+      { email: cleanEmail, name: cleanName, type: cleanType, source: from },
+      (err) => {
+        console.error("[waitlist] Resend label error:", err);
+        Sentry.captureException(err, { tags: { waitlist: "resend-labels" } });
+      }
+    );
     savedToResend = true;
   } catch (err: unknown) {
     console.error("[waitlist] Resend contact error:", err);
