@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/seo";
+import { LIVE_TRAINING_URL } from "@/data/live-training";
 
 /** The welcome email sent when someone signs up at /gel-x-retention. */
 
@@ -38,7 +39,7 @@ export function buildGelXEmail(firstName: string): string {
     <li>Watch me do a full set from start to finish (12 minutes)</li>
   </ol>
   ${p("One thing to try on your very next set: after you buff, tilt the nail under your light. If you can see any shine at all, keep buffing until it’s completely matte.")}
-  ${p("Save the date: I’m running a free live training, <b>Your first $10K month in 2027</b>, on Wednesday 30 December at 7 pm (Sydney time). I’ll email you the link closer to the day.")}
+  ${p(`Save the date: I’m running a free live training, <b>Your first $10K month in 2027</b>, on Wednesday 30 December at 7 pm (Sydney time). <a href="${LIVE_TRAINING_URL}" style="color:#B9677F;">Save your free seat here</a> and I’ll send you the join link, plus a reminder before we start.`)}
   ${p("And hit reply and tell me: how long have you been doing nails, and what’s your biggest struggle right now? I read every reply.")}
   ${p("Talk soon,<br />Vynl Academy", "color:#111;")}
   ${p("P.S. Watch video 1 first. It only takes two minutes, and it’ll probably explain exactly why your last set lifted.", "color:#555;")}

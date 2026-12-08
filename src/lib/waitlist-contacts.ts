@@ -2,7 +2,7 @@ import type { Resend } from "resend";
 import type { SignupSource } from "@/lib/signup-source";
 
 export type WaitlistType = "academy" | "supply";
-export type FreebieKey = "gelx" | "pricing" | "ai";
+export type FreebieKey = "gelx" | "pricing" | "ai" | "training";
 
 /**
  * Sign-ups are Resend contacts, so the full list lives in the Resend
@@ -26,6 +26,7 @@ const FREEBIE_PROPERTIES: Record<FreebieKey, string> = {
   gelx: "gelx_course",
   pricing: "pricing_calculator",
   ai: "ai_starter_pack",
+  training: "live_training",
 };
 const CAME_FROM = "came_from";
 const CAME_FROM_DETAIL = "came_from_detail";
