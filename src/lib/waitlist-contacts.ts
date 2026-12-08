@@ -1,6 +1,6 @@
 import type { Resend } from "resend";
 
-export type WaitlistType = "academy" | "supply" | "pricing" | "gelx" | "ai";
+export type WaitlistType = "academy" | "supply" | "pricing" | "gelx";
 
 /**
  * Each waitlist is a Resend segment, so the full list lives in the Resend
@@ -20,9 +20,6 @@ const SEGMENT_NAMES: Record<WaitlistType, string> = {
   // People who signed up for the free Gel-X Retention Mini-Course at
   // /gel-x-retention. Also added to the Academy waitlist.
   gelx: "Gel-X mini-course",
-  // People who signed up for the free AI Starter Pack (10 Claude prompts) at
-  // /ai-starter-pack. Also added to the Academy waitlist.
-  ai: "AI Starter Pack",
 };
 
 // Warm serverless instances reuse this, saving a lookup per signup.

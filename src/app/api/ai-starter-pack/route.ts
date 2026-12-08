@@ -10,10 +10,13 @@ import { countSignups, sendSignupAlert } from "@/lib/signup-alert";
 /**
  * Sign-up for the free AI Starter Pack (10 Claude prompts) on /ai-starter-pack.
  *
- * Saves the person as a lead (database backup + Resend contact in the
- * "AI Starter Pack" and "Academy waitlist" segments) and emails them the pack
- * (a link that unlocks the prompts, plus the PDF). The page unlocks the prompts
- * and the PDF once this succeeds.
+ * Saves the person as a lead and emails them the pack (a link that unlocks the
+ * prompts, plus the PDF). The page unlocks the prompts and the PDF once this
+ * succeeds.
+ *
+ * The waitlist table (type 'ai') is the record of who took the pack. In Resend
+ * they only go into the "Academy waitlist" segment: the Resend plan allows 3
+ * segments and all 3 are used, so there is no per-freebie segment.
  */
 
 export const runtime = "nodejs";
@@ -105,15 +108,13 @@ export async function POST(req: NextRequest) {
     Sentry.captureException(err, { tags: { aiPack: "db" } });
   }
 
-  // The lists she works from in Resend.
-  for (const type of ["ai", "academy"] as const) {
-    try {
-      await addWaitlistContact(resend, { email: cleanEmail, name: first, lastName: last, type });
-      saved = true;
-    } catch (err) {
-      console.error(`[ai-starter-pack] Resend contact (${type}) error:`, err);
-      Sentry.captureException(err, { tags: { aiPack: `resend-${type}` } });
-    }
+  // The list she emails from in Resend.
+  try {
+    await addWaitlistContact(resend, { email: cleanEmail, name: first, lastName: last, type: "academy" });
+    saved = true;
+  } catch (err) {
+    console.error("[ai-starter-pack] Resend contact (academy) error:", err);
+    Sentry.captureException(err, { tags: { aiPack: "resend-academy" } });
   }
 
   if (!saved) {
