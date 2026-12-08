@@ -6,6 +6,7 @@ import { EMAIL_FROM, SUPPORT_EMAIL } from "@/lib/email-config";
 import { addWaitlistContact } from "@/lib/waitlist-contacts";
 import { buildAIPackEmail, AI_PACK_EMAIL_SUBJECT } from "@/lib/ai-pack-email";
 import { countSignups, sendSignupAlert } from "@/lib/signup-alert";
+import { describeSource, ensureSourceColumns, sourceTally } from "@/lib/signup-source";
 
 /**
  * Sign-up for the free AI Starter Pack (10 Claude prompts) on /ai-starter-pack.
@@ -53,7 +54,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  const { firstName, lastName, email, company } = body as Record<string, unknown>;
+  const { firstName, lastName, email, company, source } = body as Record<string, unknown>;
 
   // Honeypot: bots fill every field. Pretend it worked and do nothing.
   if (typeof company === "string" && company.trim()) {
@@ -76,6 +77,7 @@ export async function POST(req: NextRequest) {
   }
 
   const resend = new Resend(apiKey);
+  const from = describeSource(source);
 
   // Database backup of the lead. A repeat sign-up is fine: they still get in,
   // but only a first sign-up alerts the studio. If the database is down we
@@ -95,9 +97,10 @@ export async function POST(req: NextRequest) {
         UNIQUE(email, type)
       )
     `;
+    await ensureSourceColumns();
     const inserted = await sql`
-      INSERT INTO waitlist (name, email, type)
-      VALUES (${`${first} ${last}`}, ${cleanEmail}, 'ai')
+      INSERT INTO waitlist (name, email, type, source, source_detail)
+      VALUES (${`${first} ${last}`}, ${cleanEmail}, 'ai', ${from?.channel ?? null}, ${from?.detail ?? null})
       ON CONFLICT (email, type) DO NOTHING
       RETURNING id
     `;
@@ -155,6 +158,8 @@ export async function POST(req: NextRequest) {
       email: cleanEmail,
       welcomeSent: !sendError,
       count: await countSignups("ai"),
+      source: from,
+      tally: await sourceTally(),
     });
   }
 

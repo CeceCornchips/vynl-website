@@ -7,6 +7,7 @@ import { Check, Copy, Download, ExternalLink, Lock, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AI_PACK_PARTS, AI_PACK_STEPS, type AIPackPrompt } from "@/data/ai-starter-pack";
 import { PrimaryButton } from "../ui/Buttons";
+import { getVisitSource } from "@/lib/visit-source";
 
 /**
  * The free AI Starter Pack on /ai-starter-pack.
@@ -203,7 +204,7 @@ export function AIStarterPack() {
       const res = await fetch("/api/ai-starter-pack", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ firstName, lastName, email, company }),
+        body: JSON.stringify({ firstName, lastName, email, company, source: getVisitSource() }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string; emailed?: boolean };
       if (!res.ok) throw new Error(data.error ?? "Something went wrong. Please try again.");
