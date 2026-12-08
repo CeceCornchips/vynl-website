@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { WaitlistFormConfig } from "@/types";
 import { PrimaryButton } from "../ui/Buttons";
@@ -128,6 +128,12 @@ export function WaitlistForm({
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "duplicate" | "error">("idle");
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string }>({});
+  // Bot checks: a hidden field people never fill, and how long the form was
+  // open before it was sent (bots fill and send it instantly).
+  const [company, setCompany] = useState("");
+  const mountedAt = useRef(0);
+  const honeypotId = useId();
+  useEffect(() => { mountedAt.current = Date.now(); }, []);
 
   const isDark = colorScheme === "dark";
   const isSmoke = colorScheme === "smoke";
@@ -145,7 +151,14 @@ export function WaitlistForm({
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), type: type ?? context, source: getVisitSource() }),
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          type: type ?? context,
+          source: getVisitSource(),
+          company,
+          elapsedMs: mountedAt.current ? Date.now() - mountedAt.current : undefined,
+        }),
       });
 
       if (res.status === 409) {
@@ -245,6 +258,10 @@ export function WaitlistForm({
               {fieldErrors.email && (
                 <p className="text-xs text-red-400 font-sans -mt-1">{fieldErrors.email}</p>
               )}
+            </div>
+            <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
+              <label htmlFor={honeypotId}>Company</label>
+              <input id={honeypotId} type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
             </div>
 
             {status === "duplicate" && (

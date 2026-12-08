@@ -5,6 +5,7 @@ import { sql } from "@/lib/db";
 import { EMAIL_FROM, SUPPORT_EMAIL } from "@/lib/email-config";
 import { addWaitlistContact, type WaitlistType } from "@/lib/waitlist-contacts";
 import { describeSource, ensureSourceColumns } from "@/lib/signup-source";
+import { botReason, rateLimited } from "@/lib/spam-guard";
 
 export const runtime = "nodejs";
 
@@ -50,7 +51,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  const { name, email, type, source } = body as Record<string, unknown>;
+  const { name, email, type, source, company, elapsedMs } = body as Record<string, unknown>;
 
   if (typeof email !== "string" || !email.includes("@")) {
     return NextResponse.json({ error: "A valid email is required." }, { status: 400 });
@@ -60,6 +61,19 @@ export async function POST(req: NextRequest) {
       { error: `type must be one of: ${VALID_TYPES.join(", ")}.` },
       { status: 400 }
     );
+  }
+
+  // Bots get the normal "you're in" reply so they don't adapt, but nothing is
+  // saved and no email goes out.
+  const bot = botReason({ company, elapsedMs, email });
+  if (bot) {
+    console.info(`[waitlist] ignored a bot sign-up (${bot})`);
+    return NextResponse.json({ ok: true }, { status: 201 });
+  }
+
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  if (rateLimited(`waitlist:${ip}`)) {
+    return NextResponse.json({ error: "Too many requests. Please try again in a few minutes." }, { status: 429 });
   }
 
   const cleanName = typeof name === "string" && name.trim() ? name.trim().slice(0, 200) : null;
