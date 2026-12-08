@@ -83,6 +83,10 @@ function today(): string {
  * freebie they took and where they came from. "Came from" is first-touch: it
  * is only set on a contact that doesn't have one yet.
  *
+ * The contact is looked up first because Resend's "create" doesn't fail for an
+ * existing email: it quietly overwrites the contact, which would replace their
+ * first "came from" with the latest one.
+ *
  * If the labels can't be written (Resend down, plan limits), the person is
  * still added to the list without them; the error is reported via `onLabelError`.
  */
@@ -117,36 +121,43 @@ export async function addWaitlistContact(
     }
   }
 
-  const { error: createError } = await resend.contacts.create({
-    email: signup.email,
+  const names = {
     ...(signup.name ? { firstName: signup.name } : {}),
     ...(signup.lastName ? { lastName: signup.lastName } : {}),
-    unsubscribed: false,
-    segments: [{ id: segmentId }],
-    ...(labelsOk ? { properties: { ...freebieLabel, ...sourceLabel } } : {}),
-  });
-  if (!createError) return;
+  };
 
-  // Usually "contact already exists" (e.g. took another freebie before): add the
-  // existing contact to this segment instead, then add the new labels.
+  // Not found comes back as an error with no data; any other lookup failure
+  // also falls through to create, so the person is still added.
+  const { data: existing } = await resend.contacts.get({ email: signup.email });
+
+  if (!existing) {
+    const { error: createError } = await resend.contacts.create({
+      email: signup.email,
+      ...names,
+      unsubscribed: false,
+      segments: [{ id: segmentId }],
+      ...(labelsOk ? { properties: { ...freebieLabel, ...sourceLabel } } : {}),
+    });
+    if (createError) throw new Error(`Adding Resend contact failed: ${createError.message}`);
+    return;
+  }
+
+  // Already a contact (took another freebie, or signed up before): add them to
+  // this segment, then add the new labels without touching where they first
+  // came from. Signing up again re-subscribes someone who had unsubscribed.
   const { error: addError } = await resend.contacts.segments.add({ email: signup.email, segmentId });
-  if (addError) {
-    throw new Error(`Adding contact to Resend segment failed: ${createError.message} / ${addError.message}`);
-  }
+  if (addError) throw new Error(`Adding contact to Resend segment failed: ${addError.message}`);
 
-  if (!labelsOk) return;
-  try {
-    const properties: Record<string, string> = { ...freebieLabel };
-    if (Object.keys(sourceLabel).length) {
-      const { data: existing } = await resend.contacts.get({ email: signup.email });
-      // Resend returns every defined property, with value null when unset.
-      if (!existing?.properties?.[CAME_FROM]?.value) Object.assign(properties, sourceLabel);
-    }
-    if (Object.keys(properties).length) {
-      const { error: updateError } = await resend.contacts.update({ email: signup.email, properties });
-      if (updateError) throw new Error(`Labelling Resend contact failed: ${updateError.message}`);
-    }
-  } catch (err) {
-    onLabelError?.(err);
-  }
+  // Resend returns every defined property, with value null when unset.
+  const hasCameFrom = Boolean(existing.properties?.[CAME_FROM]?.value);
+  const properties: Record<string, string> = labelsOk
+    ? { ...freebieLabel, ...(hasCameFrom ? {} : sourceLabel) }
+    : {};
+  const { error: updateError } = await resend.contacts.update({
+    email: signup.email,
+    ...names,
+    unsubscribed: false,
+    ...(Object.keys(properties).length ? { properties } : {}),
+  });
+  if (updateError) onLabelError?.(new Error(`Updating Resend contact failed: ${updateError.message}`));
 }
