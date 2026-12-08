@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { EASE } from "@/lib/animations";
 import { getVisitSource } from "@/lib/visit-source";
@@ -10,6 +10,11 @@ type Status = "idle" | "loading" | "success" | "duplicate" | "error" | "invalid"
 export function SupplyNotifyForm() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  // Bot checks: a hidden field people never fill, and how long the form was
+  // open before it was sent (bots fill and send it instantly).
+  const [company, setCompany] = useState("");
+  const mountedAt = useRef(0);
+  useEffect(() => { mountedAt.current = Date.now(); }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -22,7 +27,13 @@ export function SupplyNotifyForm() {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), type: "supply", source: getVisitSource() }),
+        body: JSON.stringify({
+          email: email.trim(),
+          type: "supply",
+          source: getVisitSource(),
+          company,
+          elapsedMs: mountedAt.current ? Date.now() - mountedAt.current : undefined,
+        }),
       });
       if (res.status === 409) { setStatus("duplicate"); return; }
       if (!res.ok) { setStatus("error"); return; }
@@ -77,6 +88,10 @@ export function SupplyNotifyForm() {
               noValidate
               className="flex flex-col sm:flex-row gap-0 w-full"
             >
+              <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
+                <label htmlFor="supply-hp">Leave this empty</label>
+                <input id="supply-hp" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+              </div>
               <label htmlFor="supply-email" className="sr-only">
                 Email address
               </label>

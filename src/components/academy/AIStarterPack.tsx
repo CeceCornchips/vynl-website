@@ -377,8 +377,8 @@ export function AIStarterPack() {
               />
             </div>
             <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
-              <label htmlFor="ai-company">Company</label>
-              <input id="ai-company" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+              <label htmlFor="ai-hp">Leave this empty</label>
+              <input id="ai-hp" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
             </div>
             {error && <p className="text-sm text-red-300" role="alert">{error}</p>}
             <PrimaryButton

@@ -8,6 +8,7 @@ import { buildPricingEmail } from "@/lib/pricing-email";
 import { calculatePricing, formatAUD, sanitizeInputs } from "@/lib/pricing-calculator";
 import { countSignups, sendSignupAlert } from "@/lib/signup-alert";
 import { describeSource, ensureSourceColumns, sourceTally } from "@/lib/signup-source";
+import { looksLikeBotEmail } from "@/lib/spam-guard";
 
 /**
  * "Email me my numbers" on /pricing-calculator.
@@ -55,6 +56,11 @@ export async function POST(req: NextRequest) {
 
   // Honeypot: bots fill every field. Pretend it worked and do nothing.
   if (typeof company === "string" && company.trim()) {
+    return NextResponse.json({ ok: true }, { status: 201 });
+  }
+  // Gmail addresses stuffed with dots are a known bot pattern; same quiet reply.
+  if (typeof email === "string" && looksLikeBotEmail(email)) {
+    console.info("[pricing-calculator] ignored a bot sign-up (dotted-gmail)");
     return NextResponse.json({ ok: true }, { status: 201 });
   }
 
