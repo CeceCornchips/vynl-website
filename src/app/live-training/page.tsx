@@ -74,7 +74,7 @@ export default function LiveTrainingPage() {
           eyebrow: "Free live training for nail techs",
           title: "Your first $10K",
           titleItalic: "month in 2027.",
-          subtitle: `A free ${LIVE_TRAINING.length} live class on ${LIVE_TRAINING.dayLabel} at ${LIVE_TRAINING.timeLabel}. Pricing, Gel-X that lasts, and getting booked out, from my studio to yours.`,
+          subtitle: `A free, hour-long live class on ${LIVE_TRAINING.dayLabel} at ${LIVE_TRAINING.timeLabel}. Pricing, Gel-X that lasts, and getting booked out, from my studio to yours.`,
           primaryCTA: { label: "Save my free seat", href: "#register" },
           secondaryCTA: { label: "What you’ll learn", href: "#learn" },
           colorScheme: "dark",
