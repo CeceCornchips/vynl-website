@@ -260,7 +260,7 @@ export function WaitlistForm({
               )}
             </div>
             <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
-              <label htmlFor={honeypotId}>Company</label>
+              <label htmlFor={honeypotId}>Leave this empty</label>
               <input id={honeypotId} type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
             </div>
 

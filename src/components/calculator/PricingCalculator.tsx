@@ -981,8 +981,8 @@ function EmailNumbersForm({ inputs, price }: { inputs: PricingInputs; price: num
           />
         </div>
         <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
-          <label htmlFor="calc-company">Company</label>
-          <input id="calc-company" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+          <label htmlFor="calc-hp">Leave this empty</label>
+          <input id="calc-hp" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
         </div>
         {error && <p className="text-xs text-red-600" role="alert">{error}</p>}
         <PrimaryButton type="submit" fullWidth disabled={status === "loading"}>

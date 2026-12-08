@@ -242,8 +242,8 @@ export function GelXCourse() {
               />
             </div>
             <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
-              <label htmlFor="gelx-company">Company</label>
-              <input id="gelx-company" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+              <label htmlFor="gelx-hp">Leave this empty</label>
+              <input id="gelx-hp" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
             </div>
             {error && <p className="text-sm text-red-300" role="alert">{error}</p>}
             <PrimaryButton

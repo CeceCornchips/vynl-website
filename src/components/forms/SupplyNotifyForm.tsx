@@ -89,8 +89,8 @@ export function SupplyNotifyForm() {
               className="flex flex-col sm:flex-row gap-0 w-full"
             >
               <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
-                <label htmlFor="supply-company">Company</label>
-                <input id="supply-company" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+                <label htmlFor="supply-hp">Leave this empty</label>
+                <input id="supply-hp" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
               </div>
               <label htmlFor="supply-email" className="sr-only">
                 Email address
