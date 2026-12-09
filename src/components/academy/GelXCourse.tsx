@@ -193,6 +193,14 @@ export function GelXCourse() {
                 <p className="text-sm text-vynl-champagne-light underline underline-offset-4">Save your free seat →</p>
               </Link>
             )}
+            {/* The videos mention the Academy's weekly live calls, which only start once the doors open. */}
+            <div className="rounded-2xl bg-white/5 border border-white/10 p-5 flex flex-col gap-2">
+              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Weekly live calls</p>
+              <p className="text-sm leading-relaxed text-vynl-gray-300">
+                I mention our weekly live calls in the videos. They start when Vynl Academy opens, and you’re on the
+                waitlist, so you’ll be the first to know.
+              </p>
+            </div>
             <Link
               href="/academy"
               className="inline-flex items-center justify-center rounded-full bg-vynl-champagne-light px-6 py-3.5 text-sm font-medium text-vynl-black hover:bg-vynl-nude transition-colors"
