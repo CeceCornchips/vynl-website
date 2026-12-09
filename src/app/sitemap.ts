@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, absoluteUrl } from "@/lib/seo";
 import { galleryItems } from "@/data";
+import { LIVE_TRAINING } from "@/data/live-training";
 
 /**
  * Public, indexable routes only.
@@ -48,7 +49,9 @@ const routes: Array<{
   { path: "/pricing-calculator", updated: "2026-12-01", changeFrequency: "monthly", priority: 0.6 },
   { path: "/gel-x-retention", updated: "2026-12-07", changeFrequency: "monthly", priority: 0.6 },
   { path: "/ai-starter-pack", updated: "2026-12-08", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/live-training", updated: "2026-12-08", changeFrequency: "weekly", priority: 0.6 },
+  ...(LIVE_TRAINING.published
+    ? [{ path: "/live-training", updated: "2026-12-08", changeFrequency: "weekly" as const, priority: 0.6 }]
+    : []),
   { path: "/privacy-policy", updated: "2026-10-10", changeFrequency: "yearly", priority: 0.2 },
   { path: "/data-deletion", updated: "2026-11-26", changeFrequency: "yearly", priority: 0.1 },
   { path: "/terms", updated: "2026-10-10", changeFrequency: "yearly", priority: 0.2 },

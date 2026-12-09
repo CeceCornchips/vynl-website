@@ -12,6 +12,7 @@ import type {
   GalleryGridItem,
   MediaItem,
 } from "@/types";
+import { LIVE_TRAINING } from "./live-training";
 
 // ── Navigation ──────────────────────────────────────────────────────────
 
@@ -28,7 +29,7 @@ export const navItems: NavItem[] = [
       { label: "Free Pricing Calculator", href: "/pricing-calculator" },
       { label: "Free Gel-X Mini-Course", href: "/gel-x-retention" },
       { label: "Free AI Starter Pack", href: "/ai-starter-pack" },
-      { label: "Free Live Training", href: "/live-training" },
+      ...(LIVE_TRAINING.published ? [{ label: "Free Live Training", href: "/live-training" }] : []),
     ],
   },
   {
@@ -753,7 +754,7 @@ export const footerData: FooterData = {
         { label: "Pricing Calculator", href: "/pricing-calculator" },
         { label: "Gel-X Mini-Course", href: "/gel-x-retention" },
         { label: "AI Starter Pack", href: "/ai-starter-pack" },
-        { label: "Live Training", href: "/live-training" },
+        ...(LIVE_TRAINING.published ? [{ label: "Live Training", href: "/live-training" }] : []),
         { label: "Academy FAQ", href: "/academy#faq" },
       ],
     },

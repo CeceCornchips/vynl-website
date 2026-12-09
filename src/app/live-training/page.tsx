@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { LiveTrainingSignup } from "@/components/academy/LiveTrainingSignup";
@@ -10,9 +11,12 @@ import { LIVE_TRAINING, LIVE_TRAINING_LESSONS, LIVE_TRAINING_URL } from "@/data/
 const PATH = LIVE_TRAINING.path;
 const TITLE = "Free Live Training for Nail Techs | Your First $10K Month in 2027";
 const DESCRIPTION =
-  "A free 60-minute live training for nail techs on Wednesday 30 December at 7 pm Sydney time: pricing for profit, Gel-X that lasts 4 to 8 weeks, and getting booked out. From Vynl Academy.";
+  `A free 60-minute live training for nail techs on ${LIVE_TRAINING.dayLabel} at ${LIVE_TRAINING.timeLabel}: pricing for profit, Gel-X that lasts 4 to 8 weeks, and getting booked out. From Vynl Academy.`;
 
-export const metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
+// While the training is a draft, the not-found page carries no title, date or description of it.
+export const metadata = LIVE_TRAINING.published
+  ? pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
+  : { robots: { index: false, follow: false } };
 
 const DETAILS = [
   { label: "When", value: `${LIVE_TRAINING.dayLabel}, ${LIVE_TRAINING.timeLabel}` },
@@ -37,6 +41,7 @@ const ON_THE_NIGHT = [
 ];
 
 export default function LiveTrainingPage() {
+  if (!LIVE_TRAINING.published) notFound();
   return (
     <>
       <JsonLd

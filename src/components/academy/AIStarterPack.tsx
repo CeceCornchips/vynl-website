@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { AI_PACK_PARTS, AI_PACK_STEPS, type AIPackPrompt } from "@/data/ai-starter-pack";
 import { PrimaryButton } from "../ui/Buttons";
 import { getVisitSource } from "@/lib/visit-source";
+import { LIVE_TRAINING } from "@/data/live-training";
 
 /**
  * The free AI Starter Pack on /ai-starter-pack.
@@ -315,16 +316,18 @@ export function AIStarterPack() {
                 Open Claude <ExternalLink className="h-3.5 w-3.5" aria-hidden />
               </a>
             </div>
-            <Link
-              href="/live-training"
-              onClick={() => track("training_box_click", { from: "ai-pack" })}
-              className="rounded-2xl bg-white/5 border border-white/10 p-5 flex flex-col gap-2 hover:bg-white/10 transition-colors"
-            >
-              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Free live training</p>
-              <p className="font-display text-xl">Your first $10K month in 2027</p>
-              <p className="text-sm text-vynl-gray-300">Wednesday 30 December, 7 pm (Sydney time).</p>
-              <p className="text-sm text-vynl-champagne-light underline underline-offset-4">Save your free seat →</p>
-            </Link>
+            {LIVE_TRAINING.published && (
+              <Link
+                href="/live-training"
+                onClick={() => track("training_box_click", { from: "ai-pack" })}
+                className="rounded-2xl bg-white/5 border border-white/10 p-5 flex flex-col gap-2 hover:bg-white/10 transition-colors"
+              >
+                <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Free live training</p>
+                <p className="font-display text-xl">Your first $10K month in 2027</p>
+                <p className="text-sm text-vynl-gray-300">{LIVE_TRAINING.dayLabel}, {LIVE_TRAINING.timeLabel}.</p>
+                <p className="text-sm text-vynl-champagne-light underline underline-offset-4">Save your free seat →</p>
+              </Link>
+            )}
             <Link
               href="/academy"
               className="text-center text-sm text-vynl-gray-300 underline underline-offset-4 hover:text-vynl-white"

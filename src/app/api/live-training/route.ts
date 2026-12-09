@@ -78,6 +78,9 @@ export async function POST(req: NextRequest) {
 
   const { firstName, lastName, email, struggle, company, elapsedMs, source } = body as Record<string, unknown>;
 
+  if (!LIVE_TRAINING.published) {
+    return NextResponse.json({ error: "Sign-ups for this live training aren't open yet." }, { status: 404 });
+  }
   if (Date.now() > new Date(LIVE_TRAINING.endsAt).getTime()) {
     return NextResponse.json({ error: "This live training has finished." }, { status: 410 });
   }
