@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { SITE_URL } from "@/lib/seo";
+import { LIVE_TRAINING } from "@/data/live-training";
 
 /**
  * The join link in every live training email. Forwards to the live room
@@ -11,6 +12,7 @@ import { SITE_URL } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 export function GET() {
+  if (!LIVE_TRAINING.published) return new NextResponse("Not found", { status: 404 });
   const room = process.env.LIVE_TRAINING_URL?.trim();
   if (room && /^https:\/\//i.test(room)) {
     return NextResponse.redirect(room, 307);

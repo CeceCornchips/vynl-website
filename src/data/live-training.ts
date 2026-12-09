@@ -7,6 +7,14 @@ import { SITE_URL } from "@/lib/seo";
  */
 
 export const LIVE_TRAINING = {
+  /**
+   * The on/off switch. While false the training is a draft: /live-training,
+   * its join link and calendar file show "not found", sign-ups are refused,
+   * the "save your free seat" cards on the freebie pages are hidden, the
+   * "save the date" line is left out of the freebie welcome emails, and it's
+   * out of the sitemap. Check the date below, then set to true to go live.
+   */
+  published: false as boolean,
   title: "Your first $10K month in 2027",
   /** Sydney time (AEDT, +11:00). */
   startsAt: "2026-12-30T19:00:00+11:00",

@@ -8,6 +8,7 @@ import { Lock, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PrimaryButton } from "../ui/Buttons";
 import { getVisitSource } from "@/lib/visit-source";
+import { LIVE_TRAINING } from "@/data/live-training";
 
 /**
  * The free Gel-X Retention Mini-Course on /gel-x-retention.
@@ -180,16 +181,18 @@ export function GelXCourse() {
                   : "Start with video 1: it’s only two minutes, and it’ll probably explain exactly why your last set lifted."}
               </p>
             </div>
-            <Link
-              href="/live-training"
-              onClick={() => track("training_box_click", { from: "gelx" })}
-              className="rounded-2xl bg-white/5 border border-white/10 p-5 flex flex-col gap-2 hover:bg-white/10 transition-colors"
-            >
-              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Free live training</p>
-              <p className="font-display text-xl">Your first $10K month in 2027</p>
-              <p className="text-sm text-vynl-gray-300">Wednesday 30 December, 7 pm (Sydney time).</p>
-              <p className="text-sm text-vynl-champagne-light underline underline-offset-4">Save your free seat →</p>
-            </Link>
+            {LIVE_TRAINING.published && (
+              <Link
+                href="/live-training"
+                onClick={() => track("training_box_click", { from: "gelx" })}
+                className="rounded-2xl bg-white/5 border border-white/10 p-5 flex flex-col gap-2 hover:bg-white/10 transition-colors"
+              >
+                <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Free live training</p>
+                <p className="font-display text-xl">Your first $10K month in 2027</p>
+                <p className="text-sm text-vynl-gray-300">{LIVE_TRAINING.dayLabel}, {LIVE_TRAINING.timeLabel}.</p>
+                <p className="text-sm text-vynl-champagne-light underline underline-offset-4">Save your free seat →</p>
+              </Link>
+            )}
             <Link
               href="/academy"
               className="inline-flex items-center justify-center rounded-full bg-vynl-champagne-light px-6 py-3.5 text-sm font-medium text-vynl-black hover:bg-vynl-nude transition-colors"
