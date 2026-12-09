@@ -13,7 +13,10 @@ const TITLE = "Free Live Training for Nail Techs | Your First $10K Month in 2027
 const DESCRIPTION =
   `A free 60-minute live training for nail techs on ${LIVE_TRAINING.dayLabel} at ${LIVE_TRAINING.timeLabel}: pricing for profit, Gel-X that lasts 4 to 8 weeks, and getting booked out. From Vynl Academy.`;
 
-export const metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
+// While the training is a draft, the not-found page carries no title, date or description of it.
+export const metadata = LIVE_TRAINING.published
+  ? pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
+  : { robots: { index: false, follow: false } };
 
 const DETAILS = [
   { label: "When", value: `${LIVE_TRAINING.dayLabel}, ${LIVE_TRAINING.timeLabel}` },

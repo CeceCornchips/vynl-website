@@ -12,7 +12,7 @@ export const LIVE_TRAINING = {
    * its join link and calendar file show "not found", sign-ups are refused,
    * the "save your free seat" cards on the freebie pages are hidden, the
    * "save the date" line is left out of the freebie welcome emails, and it's
-   * out of the sitemap. Check the date below, then set to true to go live.
+   * out of the menu, the footer and the sitemap. Check the date below, then set to true to go live.
    */
   published: false as boolean,
   title: "Your first $10K month in 2027",
