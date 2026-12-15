@@ -3,14 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
-import { ArrowRight, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { PrimaryButton } from "../ui/Buttons";
 import { getVisitSource } from "@/lib/visit-source";
 
 /**
  * The free Starter Kit on /free, the Instagram bio link: one sign-up for all
  * three freebies, so a visitor makes one decision instead of three.
+ *
+ * Styled in the Vynl Academy house style (9 Dec 2026), the same look as the
+ * @vynlacademy feed: one font (Helvetica Neue), tight capitals, off-white page,
+ * black ink and hairline rules. The page stands alone, without the site's menu
+ * and footer (see STANDALONE_PAGES in the root layout).
  *
  * Visitors sign up with their first name, last name and email (saved as a lead
  * and added to the Academy waitlist by /api/starter-kit). Then the Gel-X
@@ -46,8 +49,13 @@ const TOOLS = [
   },
 ];
 
+/** The house font: one Swiss grotesk for everything on this page. */
+const SWISS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+
+const label = "text-[11px] font-medium uppercase tracking-[0.02em] text-[#7b7d7b]";
+const headline = "[font-family:inherit] font-medium uppercase tracking-[-0.06em] leading-[0.88]";
 const inputClass =
-  "w-full rounded-xl border bg-white px-4 py-3 text-base text-vynl-black placeholder:text-vynl-gray-400 focus:outline-none focus:border-vynl-black";
+  "w-full rounded-lg border bg-white px-4 py-3.5 text-base text-[#111] placeholder:text-[#9a9c9a] focus:outline-none focus:border-[#111]";
 
 function unlockAll() {
   try {
@@ -55,6 +63,16 @@ function unlockAll() {
   } catch {
     // Private browsing: the links below still carry ?access, so they open.
   }
+}
+
+/** The approved Vynl Academy lockup: VYNL over ACADEMY, tight and left aligned. */
+function Mark() {
+  return (
+    <p className="text-[19px] font-medium uppercase leading-none tracking-[-0.075em]" aria-label="Vynl Academy">
+      <span className="block">Vynl</span>
+      <span className="block mt-[-0.14em]">Academy</span>
+    </p>
+  );
 }
 
 export function StarterKit() {
@@ -112,6 +130,7 @@ export function StarterKit() {
       setStatus("done");
       setUnlocked(true);
       unlockAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
       track("starter_kit_signup", { emailed: data.emailed !== false });
     } catch (err) {
       setStatus("error");
@@ -120,136 +139,158 @@ export function StarterKit() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-xl flex flex-col gap-8">
-      <div className="flex flex-col gap-4">
-        <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Free for nail techs</p>
-        <h1 className="font-display text-5xl md:text-6xl leading-[1.05]">
-          Your free <span className="italic text-vynl-champagne-light">starter kit.</span>
-        </h1>
-        <p className="text-base md:text-lg leading-relaxed text-vynl-gray-300">
-          Three tools from my Gel-X studio to yours: know what to charge, make your sets last, and spend less time on
-          captions and DMs.
-        </p>
+    <div className="mx-auto w-full max-w-md flex flex-col min-h-[100svh] px-6 pt-8 pb-8" style={{ fontFamily: SWISS }}>
+      <div className="flex items-end justify-between">
+        <Mark />
+        <p className={label}>Free for nail techs</p>
       </div>
 
-      <div className="rounded-3xl bg-white/5 border border-white/10 p-6 md:p-8 flex flex-col gap-6">
-        {unlocked ? (
-          <>
-            <div className="flex flex-col gap-2">
-              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">
-                {status === "done" ? "You’re in" : "Welcome back"}
-              </p>
-              <h2 className="font-display text-3xl leading-tight">
-                {status === "done" ? `Start here, ${firstName.trim()}.` : "Your kit is ready."}
-              </h2>
-              <p className="text-sm leading-relaxed text-vynl-gray-300">
-                {status === "done"
-                  ? emailed
-                    ? `We’ve emailed all three to ${email.trim()} too. Pick the one you need most right now.`
-                    : "We couldn’t send your email just now, but you’re signed up, and this page will remember you on this device. Pick the one you need most right now."
-                  : "All three are unlocked. Pick the one you need most right now."}
-              </p>
-            </div>
-            <ul className="flex flex-col gap-3">
-              {TOOLS.map((tool) => (
-                <li key={tool.number}>
-                  <Link
-                    href={tool.href}
-                    onClick={() => track("starter_kit_open", { tool: tool.title })}
-                    className="group flex items-center gap-4 rounded-2xl bg-vynl-champagne-light text-vynl-black px-5 py-4 hover:bg-vynl-nude transition-colors"
-                  >
-                    <span className="font-display text-xl text-vynl-rose-deep w-7 shrink-0">{tool.number}</span>
-                    <span className="flex flex-col flex-1 min-w-0">
-                      <span className="text-base font-medium">{tool.cta}</span>
-                      <span className="text-xs text-vynl-gray-600">{tool.title}</span>
-                    </span>
-                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/academy"
-              className="text-center text-sm text-vynl-gray-300 underline underline-offset-4 hover:text-vynl-white"
-            >
-              See what’s inside Vynl Academy
-            </Link>
-          </>
-        ) : (
-          <>
-            <ul className="flex flex-col gap-4">
-              {TOOLS.map((tool) => (
-                <li key={tool.number} className="flex gap-3">
-                  <Check className="h-5 w-5 mt-0.5 shrink-0 text-vynl-champagne" aria-hidden />
-                  <span className="flex flex-col">
-                    <span className="text-base font-medium text-vynl-white">{tool.title}</span>
-                    <span className="text-sm text-vynl-gray-300">{tool.line}</span>
+      {unlocked ? (
+        <div className="flex flex-col flex-1 pt-10">
+          <p className={label}>{status === "done" ? "You’re in" : "Welcome back"}</p>
+          <h1 className={`${headline} mt-3 text-[48px] md:text-[60px]`}>
+            {status === "done" ? (
+              <>
+                Start here,
+                <br />
+                {firstName.trim()}.
+              </>
+            ) : (
+              <>
+                Your kit
+                <br />
+                is ready.
+              </>
+            )}
+          </h1>
+          <p className="mt-5 text-[15px] leading-[1.45] tracking-[-0.01em] text-[#555755]">
+            {status === "done"
+              ? emailed
+                ? `We’ve emailed all three to ${email.trim()} too. Pick the one you need most right now.`
+                : "We couldn’t send your email just now, but you’re signed up, and this page will remember you on this device. Pick the one you need most right now."
+              : "All three are unlocked. Pick the one you need most right now."}
+          </p>
+
+          <ul className="mt-9 border-t border-[#111]">
+            {TOOLS.map((tool) => (
+              <li key={tool.number} className="border-b border-[#111]/15">
+                <Link
+                  href={tool.href}
+                  onClick={() => track("starter_kit_open", { tool: tool.title })}
+                  className="group flex items-center gap-4 py-5"
+                >
+                  <span className="w-7 shrink-0 text-[13px] font-medium tracking-[-0.01em] text-[#7b7d7b]">
+                    {tool.number}
                   </span>
-                </li>
-              ))}
-            </ul>
-            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="sr-only" htmlFor="kit-first">First name</label>
-                  <input
-                    id="kit-first"
-                    type="text"
-                    autoComplete="given-name"
-                    placeholder="First name"
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    className={cn(inputClass, "border-transparent")}
-                  />
-                </div>
-                <div>
-                  <label className="sr-only" htmlFor="kit-last">Last name</label>
-                  <input
-                    id="kit-last"
-                    type="text"
-                    autoComplete="family-name"
-                    placeholder="Last name"
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    className={cn(inputClass, "border-transparent")}
-                  />
-                </div>
-              </div>
+                  <span className="flex flex-col flex-1 min-w-0">
+                    <span className="text-[20px] font-medium uppercase leading-none tracking-[-0.045em]">{tool.cta}</span>
+                    <span className="mt-1.5 text-[13px] tracking-[-0.01em] text-[#7b7d7b]">{tool.title}</span>
+                  </span>
+                  <span
+                    aria-hidden
+                    className="shrink-0 text-[20px] leading-none transition-transform group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <Link
+            href="/academy"
+            className="mt-8 self-start text-[13px] tracking-[-0.01em] text-[#555755] underline underline-offset-4 hover:text-[#111]"
+          >
+            See what’s inside Vynl Academy
+          </Link>
+        </div>
+      ) : (
+        <div className="flex flex-col flex-1 pt-10">
+          <h1 className={`${headline} text-[50px] md:text-[64px]`}>
+            Your free
+            <br />
+            starter kit.
+          </h1>
+          <p className="mt-4 text-[15px] leading-[1.45] tracking-[-0.01em] text-[#555755]">
+            Three tools from my Gel-X studio to yours. One sign-up, all three.
+          </p>
+
+          <ul className="mt-6 border-t border-[#111]">
+            {TOOLS.map((tool) => (
+              <li key={tool.number} className="flex gap-4 border-b border-[#111]/15 py-3">
+                <span className="w-7 shrink-0 text-[13px] font-medium tracking-[-0.01em] text-[#7b7d7b]">
+                  {tool.number}
+                </span>
+                <span className="flex flex-col">
+                  <span className="text-[15px] font-medium uppercase tracking-[-0.03em]">{tool.title}</span>
+                  <span className="mt-0.5 text-[13px] leading-[1.35] tracking-[-0.01em] text-[#7b7d7b]">{tool.line}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <form onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-3">
+            <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="sr-only" htmlFor="kit-email">Email address</label>
+                <label className="sr-only" htmlFor="kit-first">First name</label>
                 <input
-                  id="kit-email"
-                  type="email"
-                  autoComplete="email"
-                  inputMode="email"
-                  placeholder="Email address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className={cn(inputClass, error ? "border-red-400" : "border-transparent")}
+                  id="kit-first"
+                  type="text"
+                  autoComplete="given-name"
+                  placeholder="First name"
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
+                  className={cn(inputClass, "border-[#dcd9d2]")}
                 />
               </div>
-              <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
-                <label htmlFor="kit-hp">Leave this empty</label>
-                <input id="kit-hp" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+              <div>
+                <label className="sr-only" htmlFor="kit-last">Last name</label>
+                <input
+                  id="kit-last"
+                  type="text"
+                  autoComplete="family-name"
+                  placeholder="Last name"
+                  value={lastName}
+                  onChange={(e) => setLastName(e.target.value)}
+                  className={cn(inputClass, "border-[#dcd9d2]")}
+                />
               </div>
-              {error && <p className="text-sm text-red-300" role="alert">{error}</p>}
-              <PrimaryButton
-                type="submit"
-                fullWidth
-                disabled={status === "loading"}
-                className="mt-1 bg-vynl-champagne-light text-vynl-black hover:bg-vynl-nude border-none"
-              >
-                {status === "loading" ? "Unlocking…" : "Get all three free"}
-              </PrimaryButton>
-              <p className="text-xs leading-relaxed text-vynl-gray-400">
-                You’ll also join the Vynl Academy waitlist and hear about our launch on 29 January. Unsubscribe any
-                time. See our{" "}
-                <a href="/privacy-policy" className="underline underline-offset-2">privacy policy</a>.
-              </p>
-            </form>
-          </>
-        )}
-      </div>
+            </div>
+            <div>
+              <label className="sr-only" htmlFor="kit-email">Email address</label>
+              <input
+                id="kit-email"
+                type="email"
+                autoComplete="email"
+                inputMode="email"
+                placeholder="Email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className={cn(inputClass, error ? "border-red-500" : "border-[#dcd9d2]")}
+              />
+            </div>
+            <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
+              <label htmlFor="kit-hp">Leave this empty</label>
+              <input id="kit-hp" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+            </div>
+            {error && <p className="text-[13px] text-red-600" role="alert">{error}</p>}
+            <button
+              type="submit"
+              disabled={status === "loading"}
+              className="mt-1 w-full rounded-full bg-[#111] py-4 text-[14px] font-medium uppercase tracking-[-0.01em] text-white transition-opacity hover:opacity-85 disabled:opacity-60"
+            >
+              {status === "loading" ? "Unlocking…" : "Get all three free"}
+            </button>
+            <p className="text-[12px] leading-[1.45] tracking-[-0.005em] text-[#7b7d7b]">
+              You’ll also join the Vynl Academy waitlist and hear about our launch on 29 January. Unsubscribe any time.
+              See our{" "}
+              <a href="/privacy-policy" className="underline underline-offset-2">privacy policy</a>.
+            </p>
+          </form>
+        </div>
+      )}
+
+      <p className={cn(label, "mt-12 border-t border-[#111]/15 pt-4")}>Vynl Academy · Cranebrook, Sydney</p>
     </div>
   );
 }

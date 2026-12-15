@@ -1,11 +1,11 @@
 import { StarterKit } from "@/components/academy/StarterKit";
-import { Container } from "@/components/layout/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
 /**
  * The Instagram bio link (vynl.com.au/free): one sign-up for all three
- * freebies. Kept to a single screen so people make one decision.
+ * freebies. Kept to a single screen so people make one decision, in the
+ * Vynl Academy house style and without the site's menu and footer.
  */
 
 const PATH = "/free";
@@ -27,10 +27,8 @@ export default function FreeStarterKitPage() {
           ]),
         ]}
       />
-      <section className="bg-vynl-black text-vynl-white pt-32 md:pt-40 pb-20 md:pb-28">
-        <Container>
-          <StarterKit />
-        </Container>
+      <section className="bg-[#f2f0eb] text-[#111]">
+        <StarterKit />
       </section>
     </>
   );
