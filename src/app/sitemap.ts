@@ -49,6 +49,7 @@ const routes: Array<{
   { path: "/pricing-calculator", updated: "2026-12-01", changeFrequency: "monthly", priority: 0.6 },
   { path: "/gel-x-retention", updated: "2026-12-07", changeFrequency: "monthly", priority: 0.6 },
   { path: "/ai-starter-pack", updated: "2026-12-08", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/free", updated: "2026-12-15", changeFrequency: "monthly", priority: 0.6 },
   ...(LIVE_TRAINING.published
     ? [{ path: "/live-training", updated: "2026-12-08", changeFrequency: "weekly" as const, priority: 0.6 }]
     : []),

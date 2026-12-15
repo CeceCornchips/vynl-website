@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { VisitSourceTracker } from "@/components/analytics/VisitSourceTracker";
 import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
+import { HideOn } from "@/components/ui/HideOn";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -76,6 +77,9 @@ export const metadata: Metadata = {
   },
 };
 
+/** Pages shown without the menu and footer (the Instagram bio link page). */
+const STANDALONE_PAGES = ["/free"];
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -89,11 +93,15 @@ export default function RootLayout({
         className={`${playfair.variable} ${dmSans.variable} antialiased bg-vynl-white font-sans text-vynl-black`}
       >
         <MotionProvider>
-          <Navbar logoText="VYNL" items={navItems} cta={navCTA} />
+          <HideOn paths={STANDALONE_PAGES}>
+            <Navbar logoText="VYNL" items={navItems} cta={navCTA} />
+          </HideOn>
           <main>
             <PageTransition>{children}</PageTransition>
           </main>
-          <Footer data={footerData} />
+          <HideOn paths={STANDALONE_PAGES}>
+            <Footer data={footerData} />
+          </HideOn>
         </MotionProvider>
         {/* Vercel Web Analytics + Speed Insights (cookieless). Vercel serves their
             scripts once both are enabled in the project dashboard; locally the

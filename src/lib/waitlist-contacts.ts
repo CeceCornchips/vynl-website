@@ -99,15 +99,19 @@ export async function addWaitlistContact(
     lastName?: string | null;
     type: WaitlistType;
     freebie?: FreebieKey;
+    /** Several freebies at once (the starter kit), labelled like `freebie`. */
+    freebies?: FreebieKey[];
     source?: SignupSource | null;
   },
   onLabelError?: (err: unknown) => void
 ): Promise<void> {
   const segmentId = await getSegmentId(resend, signup.type);
 
-  const freebieLabel: Record<string, string> = signup.freebie
-    ? { [FREEBIE_PROPERTIES[signup.freebie]]: today() }
-    : {};
+  const freebieKeys = [...(signup.freebie ? [signup.freebie] : []), ...(signup.freebies ?? [])];
+  const takenOn = today();
+  const freebieLabel: Record<string, string> = Object.fromEntries(
+    freebieKeys.map((key) => [FREEBIE_PROPERTIES[key], takenOn])
+  );
   const sourceLabel: Record<string, string> = signup.source
     ? { [CAME_FROM]: signup.source.channel, ...(signup.source.detail ? { [CAME_FROM_DETAIL]: signup.source.detail } : {}) }
     : {};
