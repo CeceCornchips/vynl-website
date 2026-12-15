@@ -72,6 +72,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/gel-x-guide", destination: "/gel-x-retention", permanent: false },
       { source: "/api/download-guide", destination: "/gel-x-retention", permanent: false },
+      // Tidy bio links (the owner's ask, 16 Dec 2026). They open the free starter
+      // kit with the same ?src tag the long links used, so sign-ups still record
+      // where they came from.
+      { source: "/ig", destination: "/free?src=ig-bio", permanent: false },
+      { source: "/tiktok", destination: "/free?src=tiktok-bio", permanent: false },
     ];
   },
 
