@@ -23,8 +23,6 @@ export interface AIPackPart {
   title: string;
   titleItalic: string;
   intro: string;
-  /** The part's short video. Not filmed yet, so the page says "coming soon". */
-  video: { title: string; length: string };
   prompts: AIPackPrompt[];
 }
 
@@ -50,7 +48,6 @@ export const AI_PACK_PARTS: AIPackPart[] = [
     title: "Your business",
     titleItalic: "assistant.",
     intro: "Do this once. It teaches Claude your prices, your policies and how you talk.",
-    video: { title: "Set Claude up as your business assistant", length: "About 3 min" },
     prompts: [
       {
         number: "01",
@@ -69,7 +66,6 @@ export const AI_PACK_PARTS: AIPackPart[] = [
     title: "Captions and",
     titleItalic: "Reel ideas.",
     intro: "A month of content ideas in about ten minutes.",
-    video: { title: "A month of captions and Reel ideas in 10 minutes", length: "About 3 min" },
     prompts: [
       {
         number: "02",
@@ -96,7 +92,6 @@ export const AI_PACK_PARTS: AIPackPart[] = [
     title: "DMs, quotes and",
     titleItalic: "policies.",
     intro: "Replies that sound like you, written in seconds.",
-    video: { title: "DMs, quotes and policies that sound like you", length: "About 4 min" },
     prompts: [
       {
         number: "04",
@@ -139,7 +134,6 @@ export const AI_PACK_PARTS: AIPackPart[] = [
     title: "Slow weeks, prices and",
     titleItalic: "numbers.",
     intro: "Fill your book, charge what you’re worth and know where you stand.",
-    video: { title: "Fill slow weeks, raise prices, know your numbers", length: "About 3 min" },
     prompts: [
       {
         number: "08",
