@@ -6,17 +6,17 @@ import { track } from "@vercel/analytics";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PrimaryButton } from "../ui/Buttons";
-import { BodyText, Heading, LabelText, Rule } from "../ui/Typography";
+import { LabelText, Rule } from "../ui/Typography";
 import { getVisitSource } from "@/lib/visit-source";
 
 /**
  * The free Starter Kit on /free, the Instagram bio link: one sign-up for all
  * three freebies, so a visitor makes one decision instead of three.
  *
- * Styled exactly like the pricing calculator (her pick, 15 Dec 2026): the
- * site's serif headings with a rose italic, a gold rule and tracked label,
- * white cards with a petal border, the calculator's fields and the petal
- * "Start calculating" button, but with no black blocks.
+ * Styled exactly like the pricing calculator (her pick, 15 Dec 2026): its
+ * black top section with the blush glow (serif heading, petal italic, gold
+ * rule), then its blush section with a white petal-bordered card, the
+ * calculator's fields and the petal "Start calculating" button.
  *
  * Visitors sign up with their first name, last name and email (saved as a lead
  * and added to the Academy waitlist by /api/starter-kit). Then the Gel-X
@@ -131,82 +131,88 @@ export function StarterKit() {
     }
   }
 
-  return (
-    <div className="mx-auto w-full max-w-xl flex flex-col min-h-[100svh] px-6 pt-8 pb-10">
-      <p className="font-display text-xl tracking-ultra-wide text-vynl-black" aria-label="Vynl">
-        VYNL
-      </p>
+  const done = status === "done";
 
-      {unlocked ? (
-        <div className="flex flex-col flex-1 pt-12">
-          <div className="flex flex-col gap-4">
+  return (
+    <>
+      {/* The calculator's black top section with its blush glow on the right. */}
+      <section className="relative overflow-hidden bg-vynl-black">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_85%_at_92%_30%,rgba(232,162,180,0.26),transparent)]" />
+        <div className="relative mx-auto w-full max-w-xl px-6 pt-8 pb-12 md:pb-16">
+          <p className="font-display text-xl tracking-ultra-wide text-vynl-white" aria-label="Vynl">
+            VYNL
+          </p>
+          <div className="flex flex-col gap-6 pt-14">
             <div className="flex items-center gap-4">
-              <Rule />
-              <LabelText>{status === "done" ? "You’re in" : "Welcome back"}</LabelText>
+              <Rule className="w-8" />
+              <LabelText light>{unlocked ? (done ? "You’re in" : "Welcome back") : "Free for nail techs"}</LabelText>
             </div>
-            <Heading as="h1" size="xl">
-              {status === "done" ? (
-                <>
-                  Start here, <span className="italic text-vynl-rose-deep">{firstName.trim()}.</span>
-                </>
+            <h1 className="font-display font-medium text-vynl-white text-balance leading-[1.0] tracking-tighter text-4xl md:text-5xl">
+              {unlocked ? (
+                done ? (
+                  <>
+                    Start here, <span className="italic text-vynl-petal">{firstName.trim()}.</span>
+                  </>
+                ) : (
+                  <>
+                    Your kit is <span className="italic text-vynl-petal">ready.</span>
+                  </>
+                )
               ) : (
                 <>
-                  Your kit is <span className="italic text-vynl-rose-deep">ready.</span>
+                  Your free <span className="italic text-vynl-petal">starter kit.</span>
                 </>
               )}
-            </Heading>
-            <BodyText>
-              {status === "done"
-                ? emailed
-                  ? `We’ve emailed all three to ${email.trim()} too. Pick the one you need most right now.`
-                  : "We couldn’t send your email just now, but you’re signed up, and this page will remember you on this device. Pick the one you need most right now."
-                : "All three are unlocked. Pick the one you need most right now."}
-            </BodyText>
+            </h1>
+            <p className="text-base md:text-lg font-sans font-light text-vynl-gray-300 leading-relaxed">
+              {!unlocked
+                ? "Three tools from my Gel-X studio to yours. One sign-up, all three."
+                : done
+                  ? emailed
+                    ? `We’ve emailed all three to ${email.trim()} too. Pick the one you need most right now.`
+                    : "We couldn’t send your email just now, but you’re signed up, and this page will remember you on this device. Pick the one you need most right now."
+                  : "All three are unlocked. Pick the one you need most right now."}
+            </p>
           </div>
-
-          <ul className="mt-8 flex flex-col gap-3">
-            {TOOLS.map((tool) => (
-              <li key={tool.number}>
-                <Link
-                  href={tool.href}
-                  onClick={() => track("starter_kit_open", { tool: tool.title })}
-                  className="group flex items-center gap-4 bg-white rounded-3xl border border-vynl-petal px-6 py-5 hover:border-vynl-rose transition-colors"
-                >
-                  <span className="font-display text-2xl text-vynl-rose-deep shrink-0">{tool.number}</span>
-                  <span className="flex flex-col flex-1 min-w-0">
-                    <span className="font-display text-xl text-vynl-black">{tool.cta}</span>
-                    <span className="text-sm text-vynl-gray-500">{tool.title}</span>
-                  </span>
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 text-vynl-rose-deep transition-transform group-hover:translate-x-0.5"
-                    aria-hidden
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <Link
-            href="/academy"
-            className="mt-8 self-center text-sm text-vynl-gray-600 underline underline-offset-4 hover:text-vynl-black"
-          >
-            See what’s inside Vynl Academy
-          </Link>
         </div>
-      ) : (
-        <div className="flex flex-col flex-1 pt-12">
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-4">
-              <Rule />
-              <LabelText>Free for nail techs</LabelText>
-            </div>
-            <Heading as="h1" size="xl">
-              Your free <span className="italic text-vynl-rose-deep">starter kit.</span>
-            </Heading>
-            <BodyText>Three tools from my Gel-X studio to yours. One sign-up, all three.</BodyText>
-          </div>
+      </section>
 
-          <div className="mt-8 bg-white rounded-3xl border border-vynl-petal p-6 md:p-8 flex flex-col gap-6">
+      {/* The calculator's blush section, with its white card. */}
+      <section className="bg-vynl-smoke">
+        <div className="mx-auto w-full max-w-xl flex flex-col px-6 pt-8 pb-10">
+          {unlocked ? (
+            <div className="flex flex-col">
+            <ul className="flex flex-col gap-3">
+              {TOOLS.map((tool) => (
+                <li key={tool.number}>
+                  <Link
+                    href={tool.href}
+                    onClick={() => track("starter_kit_open", { tool: tool.title })}
+                    className="group flex items-center gap-4 bg-white rounded-3xl border border-vynl-petal px-6 py-5 hover:border-vynl-rose transition-colors"
+                  >
+                    <span className="font-display text-2xl text-vynl-rose-deep shrink-0">{tool.number}</span>
+                    <span className="flex flex-col flex-1 min-w-0">
+                      <span className="font-display text-xl text-vynl-black">{tool.cta}</span>
+                      <span className="text-sm text-vynl-gray-500">{tool.title}</span>
+                    </span>
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 text-vynl-rose-deep transition-transform group-hover:translate-x-0.5"
+                      aria-hidden
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <Link
+              href="/academy"
+              className="mt-8 self-center text-sm text-vynl-gray-600 underline underline-offset-4 hover:text-vynl-black"
+            >
+              See what’s inside Vynl Academy
+            </Link>
+            </div>
+          ) : (
+            <div className="bg-white rounded-3xl border border-vynl-petal p-6 md:p-8 flex flex-col gap-6">
             <ul className="flex flex-col divide-y divide-vynl-petal">
               {TOOLS.map((tool) => (
                 <li key={tool.number} className="flex items-baseline gap-3 py-3.5 first:pt-0">
@@ -270,13 +276,14 @@ export function StarterKit() {
                 <a href="/privacy-policy" className="underline underline-offset-2">privacy policy</a>.
               </p>
             </form>
-          </div>
-        </div>
-      )}
+            </div>
+          )}
 
-      <p className="mt-12 text-center text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-500">
-        Vynl Academy · Cranebrook, Sydney
-      </p>
-    </div>
+          <p className="mt-12 text-center text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-500">
+            Vynl Academy · Cranebrook, Sydney
+          </p>
+        </div>
+      </section>
+    </>
   );
 }
