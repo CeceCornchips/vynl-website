@@ -50,7 +50,6 @@ export function buildAIPackEmail(firstName: string): string {
   ${LIVE_TRAINING.published ? p(`Save the date: I’m running a free live training, <b>${LIVE_TRAINING.title}</b>, on ${LIVE_TRAINING.dayLabel} at ${LIVE_TRAINING.timeLabel}. <a href="${LIVE_TRAINING_URL}" style="color:#B9677F;">Save your free seat here</a> and I’ll send you the join link, plus a reminder before we start.`) : ""}
   ${p("And hit reply and tell me: how long have you been doing nails, and which admin job would you most love to hand over? I read every reply.")}
   ${p("Talk soon,<br />Vynl Academy", "color:#111;")}
-  ${p("P.S. Short videos for each part of the pack are on the way, where I use the prompts on my own business. I’ll email you when they’re up.", "color:#555;")}
   <hr style="border:none;border-top:1px solid #eee;margin:32px 0;" />
   <p style="font-size:11px;color:#999;">
     You’re getting this because you signed up for the free AI Starter Pack at vynl.com.au.

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
-import { Check, Copy, Download, ExternalLink, Lock, Play } from "lucide-react";
+import { Check, Copy, Download, ExternalLink, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AI_PACK_PARTS, AI_PACK_STEPS, type AIPackPrompt } from "@/data/ai-starter-pack";
 import { PrimaryButton } from "../ui/Buttons";
@@ -262,10 +262,6 @@ export function AIStarterPack() {
                   {part.title} <span className="italic text-vynl-rose-deep">{part.titleItalic}</span>
                 </h3>
                 <p className="text-sm md:text-base text-vynl-gray-600">{part.intro}</p>
-                <p className="mt-1 inline-flex items-center gap-2 self-start rounded-full bg-white border border-vynl-petal px-3.5 py-1.5 text-xs text-vynl-gray-600">
-                  <Play className="h-3 w-3 text-vynl-rose-deep" aria-hidden />
-                  Video lesson coming soon
-                </p>
               </div>
               <ol className="flex flex-col gap-5">
                 {part.prompts.map((prompt) => (
