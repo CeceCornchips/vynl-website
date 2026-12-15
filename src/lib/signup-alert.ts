@@ -10,7 +10,7 @@ import type { SignupSource, SourceTally } from "@/lib/signup-source";
  * signed up, so hitting reply writes straight to them.
  */
 
-export type Freebie = "gelx" | "pricing" | "ai" | "training";
+export type Freebie = "gelx" | "pricing" | "ai" | "training" | "kit";
 
 // `link` is what to send them by hand if their welcome email didn't go out.
 const FREEBIES: Record<Freebie, { name: string; short: string; link: string }> = {
@@ -28,6 +28,11 @@ const FREEBIES: Record<Freebie, { name: string; short: string; link: string }> =
     name: "free AI Starter Pack",
     short: "AI Starter Pack",
     link: "https://www.vynl.com.au/ai-starter-pack?access=ai",
+  },
+  kit: {
+    name: "free Starter Kit (all three freebies)",
+    short: "Starter kit",
+    link: "https://www.vynl.com.au/free?access=kit",
   },
   training: {
     name: "free live training (Wed 30 Dec, 7 pm)",
