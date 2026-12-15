@@ -92,7 +92,7 @@ export default function AIStarterPackPage() {
         label="Vynl Academy"
         title="Ready for"
         titleItalic="more?"
-        subtitle="This pack is the start. Inside Vynl Academy I show you, step by step, how I run my Gel-X studio, plus feedback on your own sets. Doors open Friday 1 January 2027."
+        subtitle="This pack is the start. Inside Vynl Academy I show you, step by step, how I run my Gel-X studio, plus feedback on your own sets. Doors open Friday 29 January 2027."
         primaryCTA={{ label: "Explore the Academy", href: "/academy" }}
         secondaryCTA={{ label: "Free Gel-X mini-course", href: "/gel-x-retention" }}
         variant="black"

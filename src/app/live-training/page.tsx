@@ -36,7 +36,7 @@ const ON_THE_NIGHT = [
   },
   {
     title: "Stay to the end",
-    body: "I’ll finish by showing you what’s coming on 1 January, when Vynl Academy opens.",
+    body: "I’ll finish by showing you what’s coming on 29 January, when Vynl Academy opens.",
   },
 ];
 
@@ -161,7 +161,7 @@ export default function LiveTrainingPage() {
       <CTASection
         label="Vynl Academy"
         title="Doors open"
-        titleItalic="1 January."
+        titleItalic="29 January."
         subtitle="The training is the start. Inside Vynl Academy I show you, step by step, how I run my Gel-X studio, plus feedback on your own sets."
         primaryCTA={{ label: "Explore the Academy", href: "/academy" }}
         secondaryCTA={{ label: "Free Gel-X mini-course", href: "/gel-x-retention" }}

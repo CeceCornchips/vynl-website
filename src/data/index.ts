@@ -422,7 +422,7 @@ export const academyFAQs: FAQItem[] = [
     id: "a1",
     question: "When does enrollment open?",
     answer:
-      "Doors open on Friday 1 January 2027. Founding member pricing runs until Thursday 7 January, and waitlist members hear about everything first.",
+      "Doors open on Friday 29 January 2027. Founding member pricing runs until Thursday 4 February, and waitlist members hear about everything first.",
   },
   {
     id: "a2",

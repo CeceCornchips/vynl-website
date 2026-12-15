@@ -111,7 +111,7 @@ export default function GelXRetentionPage() {
         label="Vynl Academy"
         title="Ready for the"
         titleItalic="full Masterclass?"
-        subtitle="Every step broken down properly: sizing, prep, how much gel, curing and fixing lifting, plus feedback on your own sets. Doors open Friday 1 January 2027."
+        subtitle="Every step broken down properly: sizing, prep, how much gel, curing and fixing lifting, plus feedback on your own sets. Doors open Friday 29 January 2027."
         primaryCTA={{ label: "Explore the Academy", href: "/academy" }}
         secondaryCTA={{ label: "Free pricing calculator", href: "/pricing-calculator" }}
         variant="black"

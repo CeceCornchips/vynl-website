@@ -102,7 +102,7 @@ export const LIVE_TRAINING_REMINDERS: LiveTrainingReminder[] = [
   ${button("Your link to join", LIVE_TRAINING_JOIN_URL)}
   ${calendarLinks()}
   ${bring}
-  ${p("Stay to the end: I’ll show you what’s coming on 1 January.")}
+  ${p("Stay to the end: I’ll show you what’s coming on 29 January.")}
   ${p("See you there,<br />Vynl Academy", "color:#111;")}`,
       }),
   },
