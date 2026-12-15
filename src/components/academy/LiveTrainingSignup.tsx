@@ -234,7 +234,7 @@ export function LiveTrainingSignup({ className }: { className?: string }) {
             {status === "loading" ? "Saving your seat…" : "Save my free seat"}
           </PrimaryButton>
           <p className="text-xs leading-relaxed text-vynl-gray-400">
-            You’ll also join the Vynl Academy waitlist and hear about our launch on 1 January. Unsubscribe any time.
+            You’ll also join the Vynl Academy waitlist and hear about our launch on 29 January. Unsubscribe any time.
             See our{" "}
             <a href="/privacy-policy" className="underline underline-offset-2">privacy policy</a>.
           </p>
