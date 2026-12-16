@@ -17,6 +17,7 @@ export default function robots(): MetadataRoute.Robots {
           "/book/success",
           "/monitoring",
           "/dm-inbox",
+          "/edit-photos",
         ],
       },
     ],

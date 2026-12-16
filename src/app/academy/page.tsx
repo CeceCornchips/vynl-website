@@ -6,6 +6,7 @@ import { WaitlistForm } from "@/components/forms/Forms";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, courseSchema, faqSchema, pageMetadata } from "@/lib/seo";
 import { academyWaitlistConfig, academyFAQs, sitePhotos } from "@/data";
+import { getSitePhotos } from "@/lib/site-photos";
 import { cn } from "@/lib/utils";
 
 /**
@@ -73,22 +74,6 @@ const COURSES = [
   },
 ];
 
-/** "Sets that speak for themselves": the owner's Academia gallery photos, same order. */
-const WORK_PHOTOS = [
-  { file: "work-01", alt: "Mismatched almond Gel-X set with zebra print, pearls, a 3D shell and painted flowers" },
-  { file: "work-02", alt: "Nude almond Gel-X nails with a soft gold chrome fade and gold studs" },
-  { file: "work-03", alt: "Sheer nude almond Gel-X nails with lilac chrome French tips, gold linework and 3D flowers" },
-  { file: "work-04", alt: "Stiletto Gel-X set with 3D lilies, gold swirls and pearl accents" },
-  { file: "work-05", alt: "Pink almond Gel-X nails with zebra, leopard and orange French tips" },
-  { file: "work-06", alt: "Sheer almond Gel-X nails with pink French tips, gold swirls and painted flowers" },
-  { file: "work-07", alt: "Square Gel-X nails with orange tiger stripe French tips and gold accents" },
-  { file: "work-08", alt: "Almond Gel-X set with bright airbrushed flames and white linework" },
-  { file: "work-09", alt: "Stiletto Gel-X nails with green ombré tips, gold linework and 3D flowers" },
-  { file: "work-10", alt: "Almond Gel-X nails with black star French tips and silver studs" },
-  { file: "work-11", alt: "Stiletto Gel-X set with 3D pink flowers, gold charms and zebra tips" },
-  { file: "work-12", alt: "Almond Gel-X set mixing gold 3D swirls, a painted hibiscus and green chrome" },
-].map(({ file, alt }) => ({ src: `/images/academy/work/${file}.jpg`, alt }));
-
 const CURRICULUM = [
   {
     title: "Foundations and hygiene",
@@ -145,7 +130,10 @@ const OUTCOMES = [
   "A brand, not just a service.",
 ];
 
-export default function AcademyPage() {
+export default async function AcademyPage() {
+  // Her newest photos, which she edits herself at /edit-photos.
+  const photos = await getSitePhotos();
+
   return (
     <>
       <JsonLd
@@ -328,7 +316,7 @@ export default function AcademyPage() {
           <div className="marquee-track flex w-max" style={{ ["--marquee-duration" as string]: "60s" }}>
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-3 pr-3">
-                {WORK_PHOTOS.map((photo) => (
+                {photos.map((photo) => (
                   <li key={photo.src} className="group relative h-72 w-56 sm:h-96 sm:w-72 shrink-0 overflow-hidden bg-white/5">
                     <Image
                       src={photo.src}
@@ -345,8 +333,8 @@ export default function AcademyPage() {
         </div>
       </section>
 
-      {/* ── The curriculum ── */}
-      <section className={cn("py-20 md:py-28", STONE)}>
+      {/* ── The curriculum (the menu's "What You'll Learn" links here) ── */}
+      <section id="curriculum" className={cn("scroll-mt-20 py-20 md:py-28", STONE)}>
         <Container>
           <div className="flex flex-col gap-5 mb-12">
             <Eyebrow>The curriculum</Eyebrow>

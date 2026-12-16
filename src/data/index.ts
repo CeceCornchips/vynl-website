@@ -633,6 +633,35 @@ export const galleryItems: GalleryGridItem[] = _rawGallery.map((item, i) => ({
   media: { src: `/images/${item.file}`, alt: item.alt },
 }));
 
+// ── Newest work ──────────────────────────────────────────────────────────
+// The owner's newest photos: the same 12, in the same order, as the gallery on
+// her Academia site (vynlacademy.com). These are the built-in starting list for
+// /nails and /academy; she edits the live list herself at /edit-photos (see
+// src/lib/site-photos.ts), which takes over once she first saves.
+
+const _rawWork: { file: string; alt: string; aspect: "portrait" | "landscape" }[] = [
+  { file: "work-01", alt: "Mismatched almond Gel-X set with zebra print, pearls, a 3D shell and painted flowers", aspect: "landscape" },
+  { file: "work-02", alt: "Nude almond Gel-X nails with a soft gold chrome fade and gold studs", aspect: "landscape" },
+  { file: "work-03", alt: "Sheer nude almond Gel-X nails with lilac chrome French tips, gold linework and 3D flowers", aspect: "portrait" },
+  { file: "work-04", alt: "Stiletto Gel-X set with 3D lilies, gold swirls and pearl accents", aspect: "portrait" },
+  { file: "work-05", alt: "Pink almond Gel-X nails with zebra, leopard and orange French tips", aspect: "landscape" },
+  { file: "work-06", alt: "Sheer almond Gel-X nails with pink French tips, gold swirls and painted flowers", aspect: "portrait" },
+  { file: "work-07", alt: "Square Gel-X nails with orange tiger stripe French tips and gold accents", aspect: "portrait" },
+  { file: "work-08", alt: "Almond Gel-X set with bright airbrushed flames and white linework", aspect: "landscape" },
+  { file: "work-09", alt: "Stiletto Gel-X nails with green ombré tips, gold linework and 3D flowers", aspect: "portrait" },
+  { file: "work-10", alt: "Almond Gel-X nails with black star French tips and silver studs", aspect: "landscape" },
+  { file: "work-11", alt: "Stiletto Gel-X set with 3D pink flowers, gold charms and zebra tips", aspect: "portrait" },
+  { file: "work-12", alt: "Almond Gel-X set mixing gold 3D swirls, a painted hibiscus and green chrome", aspect: "portrait" },
+];
+
+export const workPhotos: GalleryGridItem[] = _rawWork.map((item) => ({
+  id: item.file,
+  alt: item.alt,
+  aspect: item.aspect,
+  media: { src: `/images/academy/work/${item.file}.jpg`, alt: item.alt },
+}));
+
+
 // ── Site photos ──────────────────────────────────────────────────────────
 // Gallery photos reused around the site. Picked by filename so the alt text
 // stays in one place (the gallery list above); an unknown name fails the build.

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, absoluteUrl } from "@/lib/seo";
 import { galleryItems } from "@/data";
+import { getSitePhotos } from "@/lib/site-photos";
 import { LIVE_TRAINING } from "@/data/live-training";
 
 /**
@@ -17,6 +18,9 @@ import { LIVE_TRAINING } from "@/data/live-training";
  * by hand when you edit a page. Stamping every URL with the build time makes
  * Google stop trusting lastmod across the whole sitemap.
  */
+// Filled in with her current photos (edited at /edit-photos) when the sitemap is built.
+const WORK_PHOTOS = "work-photos";
+
 const routes: Array<{
   path: string;
   updated: string;
@@ -33,17 +37,23 @@ const routes: Array<{
   },
   {
     path: "/nails",
-    updated: "2026-10-10",
+    updated: "2026-12-16",
     changeFrequency: "weekly",
     priority: 0.9,
-    // Every gallery photo, including the ones behind "Load more" that aren't
-    // in the initial HTML.
+    // The photos the Nails page shows: its gallery is the newest work.
+    images: [WORK_PHOTOS],
+  },
+  {
+    path: "/academy",
+    updated: "2026-12-16",
+    changeFrequency: "weekly",
+    priority: 0.8,
     images: [
-      "/images/gallery/gel-x-nail-art-vynl-studio.jpg",
-      ...galleryItems.map((i) => i.media!.src),
+      "/images/academy/academia-hero.jpg",
+      "/images/academy/academy-banner.jpg",
+      WORK_PHOTOS,
     ],
   },
-  { path: "/academy", updated: "2026-10-10", changeFrequency: "weekly", priority: 0.8 },
   { path: "/contact", updated: "2026-10-10", changeFrequency: "monthly", priority: 0.8 },
   { path: "/supply", updated: "2026-10-10", changeFrequency: "monthly", priority: 0.5 },
   { path: "/pricing-calculator", updated: "2026-12-01", changeFrequency: "monthly", priority: 0.6 },
@@ -58,12 +68,13 @@ const routes: Array<{
   { path: "/terms", updated: "2026-10-10", changeFrequency: "yearly", priority: 0.2 },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const workPhotoSrcs = (await getSitePhotos()).map((p) => p.src);
   return routes.map(({ path, updated, changeFrequency, priority, images }) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date(`${updated}T00:00:00+11:00`),
     changeFrequency,
     priority,
-    ...(images ? { images: images.map(absoluteUrl) } : {}),
+    ...(images ? { images: images.flatMap((i) => (i === WORK_PHOTOS ? workPhotoSrcs : [i])).map(absoluteUrl) } : {}),
   }));
 }
