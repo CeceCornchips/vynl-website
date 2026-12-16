@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { Heading, LabelText, BodyText, Rule } from "@/components/ui/Typography";
+import type { MediaItem } from "@/types";
 
 const STATS = [
   { label: "No odour", sub: "Completely smell-free application" },
@@ -24,7 +25,13 @@ const fadeUp = {
   }),
 };
 
-export function NailsApproachSection() {
+const DEFAULT_PHOTO: MediaItem = {
+  src: "/images/academy/work/work-03.jpg",
+  alt: "Sheer nude almond Gel-X nails with lilac chrome French tips, gold linework and 3D flowers",
+};
+
+/** `photo` is the starred photo from /edit-photos (see src/lib/site-photos.ts). */
+export function NailsApproachSection({ photo = DEFAULT_PHOTO }: { photo?: MediaItem }) {
   const sectionRef = useRef<HTMLElement>(null);
 
   // Parallax: track the section as it moves through the viewport
@@ -59,7 +66,7 @@ export function NailsApproachSection() {
 
             <motion.div variants={fadeUp} custom={1}>
               <Heading as="h2" size="2xl">
-                The Gel-X difference.
+                The <span className="whitespace-nowrap">Gel-X</span> difference.
               </Heading>
             </motion.div>
 
@@ -106,14 +113,14 @@ export function NailsApproachSection() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: EASE }}
           >
-            <motion.div style={{ y: imageY }}>
+            {/* Cropped to 3:4 so any photo she picks fits the frame. */}
+            <motion.div style={{ y: imageY }} className="relative aspect-[3/4] overflow-hidden">
               <Image
-                src="/images/gallery/gel-x-nail-art-vynl-studio.jpg"
-                alt="Almond Gel-X set with white French tips, pink 3D flowers and gold charms at Vynl Studio"
-                width={1200}
-                height={1600}
+                src={photo.src}
+                alt={photo.alt}
+                fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="w-full h-auto"
+                className="object-cover"
                 priority
               />
             </motion.div>

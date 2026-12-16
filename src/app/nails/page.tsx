@@ -7,7 +7,8 @@ import { CTASection } from "@/components/sections/CTASection";
 import { NailsApproachSection } from "@/components/sections/NailsApproachSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema } from "@/lib/seo";
-import { galleryItems, testimonials, nailsFAQs, nailServices, nailAddOns, sitePhotos } from "@/data";
+import { testimonials, nailsFAQs, nailServices, nailAddOns } from "@/data";
+import { getSitePhotos, mainPhoto, sidePhotos, toGalleryItems } from "@/lib/site-photos";
 
 const PATH = "/nails";
 const TITLE = "Gel-X Nails Cranebrook & Penrith | Extensions & Nail Art";
@@ -16,7 +17,10 @@ const DESCRIPTION =
 
 export const metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
-export default function NailsPage() {
+export default async function NailsPage() {
+  // Her newest photos, which she edits herself at /edit-photos.
+  const photos = await getSitePhotos();
+
   return (
     <>
       <JsonLd
@@ -57,7 +61,7 @@ export default function NailsPage() {
       />
 
       {/* ── About / Gel-X explainer ── */}
-      <NailsApproachSection />
+      <NailsApproachSection photo={mainPhoto(photos)} />
 
       {/* ── Services ── */}
       <NailCatalogSection nailServices={nailServices} addOns={nailAddOns} />
@@ -71,10 +75,9 @@ export default function NailsPage() {
           subtitle: "Every set you see here is Gel-X. No exceptions.",
           colorScheme: "dark",
         }}
-        items={galleryItems}
+        items={toGalleryItems(photos)}
         columns={3}
         layout="masonry"
-        pageSize={24}
       />
 
       {/* ── Testimonials ── */}
@@ -95,7 +98,7 @@ export default function NailsPage() {
         subtitle="All services are by online booking only. Select your service, choose a time, and pay your deposit instantly via Square."
         primaryCTA={{ label: "Book an Appointment", href: "https://vynl.square.site/s/appointments", external: true }}
         variant="petal"
-        sidePhotos={sitePhotos.ctaSides}
+        sidePhotos={sidePhotos(photos)}
       />
 
       {/* ── FAQ ── */}

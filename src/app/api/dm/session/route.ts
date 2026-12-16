@@ -32,6 +32,12 @@ function inboxEmail(): string {
   return process.env.DM_INBOX_EMAIL?.trim() || SUPPORT_EMAIL;
 }
 
+/** Pages an emailed sign-in link may open afterwards. */
+const LINK_DESTINATIONS: Record<string, { subject: string; place: string; button: string }> = {
+  '/dm-inbox': { subject: 'Your Vynl DM inbox sign-in link', place: 'your Vynl DM inbox', button: 'Sign in to the DM inbox' },
+  '/edit-photos': { subject: 'Your Vynl website photos sign-in link', place: 'your website photos', button: 'Sign in to edit your photos' },
+};
+
 function maskEmail(email: string): string {
   const [name, domain] = email.split('@');
   return `${name.slice(0, 2)}…@${domain}`;
@@ -53,7 +59,7 @@ export async function POST(req: NextRequest) {
   if (!inboxLoginConfigured()) {
     return NextResponse.json({ ok: false, error: 'Inbox sign-in isn’t set up yet.' }, { status: 503 });
   }
-  const body = (await req.json().catch(() => null)) as { password?: unknown; method?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { password?: unknown; method?: unknown; next?: unknown } | null;
 
   if (body?.method === 'email') {
     const apiKey = process.env.RESEND_API_KEY;
@@ -63,14 +69,17 @@ export async function POST(req: NextRequest) {
     }
     lastLinkSentAt = Date.now();
     const base = process.env.CONCIERGE_SITE_URL?.trim() || new URL(req.url).origin || siteBaseUrl();
-    const link = `${base.replace(/\/$/, '')}/api/dm/session/link?t=${encodeURIComponent(newEmailLinkToken())}`;
+    const next = typeof body.next === 'string' && body.next in LINK_DESTINATIONS ? body.next : '/dm-inbox';
+    const dest = LINK_DESTINATIONS[next];
+    const nextParam = next === '/dm-inbox' ? '' : `&next=${encodeURIComponent(next)}`;
+    const link = `${base.replace(/\/$/, '')}/api/dm/session/link?t=${encodeURIComponent(newEmailLinkToken())}${nextParam}`;
     const { error } = await new Resend(apiKey).emails.send({
       from: EMAIL_FROM,
       to: inboxEmail(),
-      subject: 'Your Vynl DM inbox sign-in link',
+      subject: dest.subject,
       html: `<div style="font-family:system-ui,sans-serif;line-height:1.5;color:#111;max-width:480px">
-  <p>Tap to sign in to your Vynl DM inbox. The link works for 15 minutes.</p>
-  <p><a href="${link}" style="display:inline-block;padding:10px 16px;background:#111;color:#fff;border-radius:8px;text-decoration:none">Sign in to the DM inbox</a></p>
+  <p>Tap to sign in to ${dest.place}. The link works for 15 minutes.</p>
+  <p><a href="${link}" style="display:inline-block;padding:10px 16px;background:#111;color:#fff;border-radius:8px;text-decoration:none">${dest.button}</a></p>
   <p style="color:#666;font-size:13px">If you didn't ask for this, you can ignore it.</p>
 </div>`,
     });
