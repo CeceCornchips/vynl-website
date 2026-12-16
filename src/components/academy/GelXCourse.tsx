@@ -271,7 +271,7 @@ export function GelXCourse() {
               {status === "loading" ? "Unlocking…" : "Unlock the free course"}
             </PrimaryButton>
             <p className="text-xs leading-relaxed text-vynl-gray-400">
-              You’ll also join the Vynl Academy waitlist and hear about our launch on 29 January. Unsubscribe any time.
+              You’ll also join the Vynl Academy waitlist and be the first to hear when doors open. Unsubscribe any time.
               See our{" "}
               <a href="/privacy-policy" className="underline underline-offset-2">privacy policy</a>.
             </p>
