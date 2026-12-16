@@ -13,14 +13,15 @@ import { cn } from "@/lib/utils";
  * The Vynl Academy page. Styled to match the owner's Academia site
  * (vynlacademy.com), her ask on 16 Dec 2026: the studio photo hero with a
  * champagne italic, the VYNL ACADEMY banner, then alternating stone, white and
- * black sections. Until doors open on 29 January it collects waitlist
- * sign-ups instead of linking to the courses.
+ * black sections. Until doors open it collects waitlist sign-ups instead of
+ * linking to the courses. The owner asked on 16 Dec 2026 to keep the launch
+ * date off the site for now, so don't add one back until she announces it.
  */
 
 const PATH = "/academy";
 const TITLE = "Nail Course Australia | Gel-X Training & Nail Education";
 const DESCRIPTION =
-  "Online nail course for Australian nail artists. Gel-X application, advanced nail art, pricing and brand building from Vynl Academy. Doors open 29 January 2027. Join the waitlist for founding member pricing.";
+  "Online nail course for Australian nail artists. Gel-X application, advanced nail art, pricing and brand building from Vynl Academy. Doors open soon. Join the waitlist for founding member pricing.";
 
 export const metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
@@ -180,7 +181,7 @@ export default async function AcademyPage() {
             </h1>
             <p className="text-base md:text-lg font-sans font-light text-white/85 leading-relaxed max-w-2xl">
               Professional nail education from a specialist Gel-X studio. Learn the technique, the art and the
-              business behind a fully booked chair, at your own pace. Doors open Friday 29 January 2027.
+              business behind a fully booked chair, at your own pace. Doors open soon.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 pt-1">
               <Link href="#waitlist" className={champagneLight}>
@@ -443,8 +444,8 @@ export default async function AcademyPage() {
               Your nail brand starts <span className="italic text-vynl-champagne-light">here.</span>
             </h2>
             <p className="text-[15px] font-sans font-light leading-relaxed text-vynl-gray-400">
-              Doors open Friday 29 January 2027. Join the waitlist for a free course, early access and founding member
-              pricing, which ends Thursday 4 February.
+              Doors open soon. Join the waitlist to hear the date first, plus a free course, early access and
+              founding member pricing.
             </p>
           </div>
           <div className="max-w-lg mx-auto">
