@@ -683,6 +683,8 @@ export const sitePhotos = {
     galleryPhoto("almond-gel-x-set-3d-pink-hibiscus-gold"),
     galleryPhoto("long-stiletto-gel-x-set-3d-pink-flowers"),
   ],
+  /** The Academy page's "outcome" photo, beside the list of results. */
+  academyOutcome: galleryPhoto("long-glossy-milky-pink-almond-gel-x-extensions"),
   academyAudience: [
     galleryPhoto("natural-sheer-pink-almond-gel-x-extensions-glossy"),
     galleryPhoto("stiletto-gel-x-set-hand-painted-papaya-red-hibiscus"),
