@@ -1,6 +1,6 @@
 /**
  * Streams the free AI Starter Pack PDF from private Blob storage, the same way
- * /api/media/gelx/[video] streams the Gel-X course videos. Opens in the
+ * /api/media/salon-video streams the studio video. Opens in the
  * browser by default; ?download=1 saves it instead.
  *
  * To update the PDF, upload the new file over academy/ai/ai-starter-pack.pdf

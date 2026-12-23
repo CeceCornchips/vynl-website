@@ -21,6 +21,10 @@ import { LIVE_TRAINING } from "@/data/live-training";
 
 const STORAGE_KEY = "vynl-gelx-access";
 
+// The course videos live in the same Cloudflare R2 bucket as the homepage video:
+// R2 doesn't charge for downloads, so views can't use up a hosting allowance.
+const VIDEO_BASE = "https://pub-151c05ae818f49db8ab6faa898e4aa67.r2.dev/academy/gelx";
+
 const LESSONS = [
   {
     id: "intro",
@@ -28,6 +32,7 @@ const LESSONS = [
     title: "Welcome, and why your Gel-X lifts",
     length: "2½ min",
     body: "The three big reasons sets lift, don’t last or pop off: nail bed shape and size, oily nail beds, and a nail plate that isn’t properly clean.",
+    video: `${VIDEO_BASE}/gelx-intro.mp4`,
     poster: "/images/academy/gelx-intro-poster.jpg",
   },
   {
@@ -36,6 +41,7 @@ const LESSONS = [
     title: "Watch me do a full set",
     length: "12 min",
     body: "A full Gel-X set from start to finish, with the products I use in my studio. Pause whenever you need to.",
+    video: `${VIDEO_BASE}/gelx-tutorial.mp4`,
     poster: "/images/academy/gelx-tutorial-poster.jpg",
   },
 ] as const;
@@ -52,6 +58,7 @@ export function GelXCourse() {
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [emailed, setEmailed] = useState(true);
   const [error, setError] = useState("");
+  const [failed, setFailed] = useState<string[]>([]); // lessons whose video wouldn't load
 
   // Already signed up on this device, or arrived from the welcome email.
   useEffect(() => {
@@ -110,13 +117,14 @@ export function GelXCourse() {
               {unlocked ? (
                 <video
                   className="absolute inset-0 h-full w-full"
-                  src={`/api/media/gelx/${lesson.id}`}
+                  src={lesson.video}
                   poster={lesson.poster}
                   controls
                   playsInline
                   preload="none"
                   controlsList="nodownload"
                   onPlay={() => track("gelx_course_play", { video: lesson.id })}
+                  onError={() => setFailed((ids) => (ids.includes(lesson.id) ? ids : [...ids, lesson.id]))}
                 />
               ) : (
                 <>
@@ -153,6 +161,11 @@ export function GelXCourse() {
                   lesson.length
                 )}
               </p>
+              {failed.includes(lesson.id) && (
+                <p className="text-sm leading-relaxed text-vynl-rose-deep" role="alert">
+                  This video isn’t loading right now. Please refresh the page or try again a little later.
+                </p>
+              )}
               <p className="text-sm md:text-base leading-relaxed text-vynl-gray-600">{lesson.body}</p>
             </div>
           </li>
