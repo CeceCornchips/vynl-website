@@ -35,6 +35,11 @@ const cspHeader = isProd
 const csp = cspHeader.replace(/\n/g, " ").replace(/\s+/g, " ").trim();
 
 const nextConfig: NextConfig = {
+  // Files read from disk at runtime have to be bundled with their route.
+  outputFileTracingIncludes: {
+    "/api/media/ai-starter-pack": ["./src/assets/ai-starter-pack.pdf"],
+  },
+
   images: {
     remotePatterns: [
       {

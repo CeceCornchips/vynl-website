@@ -1,43 +1,39 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
 /**
- * Streams the free AI Starter Pack PDF from private Blob storage, the same way
- * /api/media/gelx/[video] streams the Gel-X course videos. Opens in the
- * browser by default; ?download=1 saves it instead.
+ * Serves the free AI Starter Pack PDF, which ships with the site so that it
+ * doesn't depend on outside storage. Opens in the browser by default;
+ * ?download=1 saves it instead.
  *
- * To update the PDF, upload the new file over academy/ai/ai-starter-pack.pdf
- * in the "vynlnails" Blob store. Edge caches hold it for up to an hour.
+ * To update the PDF, replace src/assets/ai-starter-pack.pdf and deploy.
+ * next.config.ts (outputFileTracingIncludes) bundles it with this route. Edge
+ * caches hold it for up to an hour.
  */
 
-const BLOB_URL =
-  "https://hwo7y8ihegdsnror.private.blob.vercel-storage.com/academy/ai/ai-starter-pack.pdf";
+export const runtime = "nodejs";
+
+const PDF_PATH = path.join(process.cwd(), "src/assets/ai-starter-pack.pdf");
 
 const FILENAME = "Vynl AI Starter Pack.pdf";
 
 export async function GET(request: Request) {
-  const token = process.env.BLOB_READ_WRITE_TOKEN;
-  if (!token) {
-    return new Response("Blob token not configured.", { status: 503 });
-  }
-
   const download = new URL(request.url).searchParams.get("download") === "1";
 
   try {
-    const upstream = await fetch(BLOB_URL, { headers: { Authorization: `Bearer ${token}` } });
-    if (!upstream.ok) {
-      return new Response("Failed to fetch the PDF from storage.", { status: upstream.status });
-    }
-
-    const headers: Record<string, string> = {
-      "Content-Type": "application/pdf",
-      "Content-Disposition": `${download ? "attachment" : "inline"}; filename="${FILENAME}"`,
-      "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
-      "X-Robots-Tag": "noindex",
-    };
-    const length = upstream.headers.get("content-length");
-    if (length) headers["Content-Length"] = length;
-
-    return new Response(upstream.body, { status: 200, headers });
+    const pdf = await readFile(PDF_PATH);
+    return new Response(new Uint8Array(pdf), {
+      status: 200,
+      headers: {
+        "Content-Type": "application/pdf",
+        "Content-Length": String(pdf.byteLength),
+        "Content-Disposition": `${download ? "attachment" : "inline"}; filename="${FILENAME}"`,
+        "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+        "X-Robots-Tag": "noindex",
+      },
+    });
   } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    return new Response(`Error streaming the PDF: ${message}`, { status: 500 });
+    console.error("[ai-starter-pack] couldn't read the PDF:", err);
+    return new Response("Sorry, the PDF isn't available right now.", { status: 500 });
   }
 }
