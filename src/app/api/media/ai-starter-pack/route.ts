@@ -1,22 +1,27 @@
 /**
- * Streams the free AI Starter Pack PDF from Cloudflare R2, where the course
- * videos live too. Opens in the browser by default; ?download=1 saves it
- * instead.
+ * Streams the free AI Starter Pack PDF from private Blob storage, the same way
+ * /api/media/salon-video streams the studio video. Opens in the
+ * browser by default; ?download=1 saves it instead.
  *
  * To update the PDF, upload the new file over academy/ai/ai-starter-pack.pdf
- * in the R2 bucket. Edge caches hold it for up to an hour.
+ * in the "vynlnails" Blob store. Edge caches hold it for up to an hour.
  */
 
-const PDF_URL =
-  "https://pub-151c05ae818f49db8ab6faa898e4aa67.r2.dev/academy/ai/ai-starter-pack.pdf";
+const BLOB_URL =
+  "https://hwo7y8ihegdsnror.private.blob.vercel-storage.com/academy/ai/ai-starter-pack.pdf";
 
 const FILENAME = "Vynl AI Starter Pack.pdf";
 
 export async function GET(request: Request) {
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  if (!token) {
+    return new Response("Blob token not configured.", { status: 503 });
+  }
+
   const download = new URL(request.url).searchParams.get("download") === "1";
 
   try {
-    const upstream = await fetch(PDF_URL);
+    const upstream = await fetch(BLOB_URL, { headers: { Authorization: `Bearer ${token}` } });
     if (!upstream.ok) {
       return new Response("Failed to fetch the PDF from storage.", { status: upstream.status });
     }
