@@ -23,7 +23,7 @@ const STORAGE_KEY = "vynl-gelx-access";
 
 // The course videos live in the "vynl-academy-videos" Cloudflare R2 bucket:
 // R2 doesn't charge for downloads, so views can't use up a hosting allowance.
-const VIDEO_BASE = "https://pub-d84d141f38ff486b87cca41d0db6296a.r2.dev";
+const VIDEO_BASE = "https://pub-d84d141f38ff486b87cca41d0db6296a.r2.dev/Gel-X%20videos%20for%20Cloudflare";
 
 const LESSONS = [
   {
