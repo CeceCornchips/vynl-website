@@ -50,7 +50,7 @@ export default async function NailsPage() {
         data={{
           eyebrow: "Gel-X Specialist",
           title: "Advanced nail art,",
-          titleItalic: "precisely applied.",
+          titleAccent: "precisely applied.",
           subtitle:
             "We specialise exclusively in Gel-X extensions and high-detail nail art. No acrylics. No compromise.",
           primaryCTA: { label: "Book Now", href: "https://vynl.square.site/s/appointments", external: true },
@@ -94,7 +94,7 @@ export default async function NailsPage() {
       <CTASection
         label="Book your set"
         title="Ready to wear"
-        titleItalic="your best nails?"
+        titleAccent="your best nails?"
         subtitle="All services are by online booking only. Select your service, choose a time, and pay your deposit instantly via Square."
         primaryCTA={{ label: "Book an Appointment", href: "https://vynl.square.site/s/appointments", external: true }}
         variant="petal"

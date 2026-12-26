@@ -32,16 +32,16 @@ export function PhotoMarquee({
   return (
     <section className={cn("relative py-14 md:py-20 bg-vynl-smoke overflow-hidden", className)}>
       <div className="flex flex-col items-center gap-2 mb-8 md:mb-10 px-4 text-center">
-        <p className="font-display italic text-2xl md:text-3xl text-vynl-rose-deep">
-          <span aria-hidden className="text-vynl-rose not-italic mr-2">✿</span>
+        <p className="font-display text-2xl md:text-3xl text-vynl-rose-deep">
+          <span aria-hidden className="text-vynl-rose mr-2">✿</span>
           {label}
-          <span aria-hidden className="text-vynl-rose not-italic ml-2">✿</span>
+          <span aria-hidden className="text-vynl-rose ml-2">✿</span>
         </p>
         <a
           href={BUSINESS.instagram}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-2xs font-sans font-medium tracking-ultra-wide uppercase text-vynl-gray-500 hover:text-vynl-rose-deep transition-colors"
+          className="text-xs font-sans font-semibold tracking-label uppercase text-vynl-gray-500 hover:text-vynl-rose-deep transition-colors"
         >
           More on Instagram · @au.vynl
         </a>
@@ -61,7 +61,7 @@ export function PhotoMarquee({
                 key={`${copy}-${photo.src}`}
                 aria-hidden={copy === 1 || undefined}
                 className={cn(
-                  "relative shrink-0 w-36 md:w-52 aspect-[3/4] overflow-hidden rounded-[1.75rem]",
+                  "relative shrink-0 w-36 md:w-52 aspect-[3/4] overflow-hidden rounded-3xl",
                   "ring-4 ring-white shadow-[0_12px_30px_-14px_rgba(185,103,127,0.45)]",
                   i % 2 === 0 ? "rotate-[-2deg]" : "rotate-[2deg] translate-y-3"
                 )}

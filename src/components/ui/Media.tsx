@@ -31,23 +31,20 @@ const aspectMap = {
 
 const moodGradient: Record<PlaceholderMood, string> = {
   dark: "from-vynl-gray-900 via-vynl-gray-800 to-vynl-black",
-  nude: "from-vynl-nude via-vynl-champagne-light to-vynl-gray-200",
-  smoke: "from-vynl-smoke via-vynl-gray-100 to-vynl-gray-200",
-  champagne: "from-vynl-champagne-light via-vynl-nude to-vynl-gray-200",
+  petal: "from-vynl-petal via-vynl-smoke to-vynl-petal",
+  smoke: "from-vynl-smoke via-vynl-smoke to-vynl-petal",
 };
 
 const moodText: Record<PlaceholderMood, string> = {
   dark: "text-vynl-gray-600",
-  nude: "text-vynl-gray-500",
-  smoke: "text-vynl-gray-400",
-  champagne: "text-vynl-gray-500",
+  petal: "text-vynl-gray-500",
+  smoke: "text-vynl-gray-500",
 };
 
 const moodLabel: Record<PlaceholderMood, string> = {
   dark: "text-vynl-gray-500",
-  nude: "text-vynl-gray-600",
+  petal: "text-vynl-gray-600",
   smoke: "text-vynl-gray-500",
-  champagne: "text-vynl-gray-600",
 };
 
 export function MediaPlaceholder({
@@ -70,10 +67,10 @@ export function MediaPlaceholder({
       {/* Corner crop marks */}
       {cropMarks && (
         <>
-          <span className="absolute top-4 left-4 w-5 h-5 border-t border-l border-vynl-champagne/30 pointer-events-none" />
-          <span className="absolute top-4 right-4 w-5 h-5 border-t border-r border-vynl-champagne/30 pointer-events-none" />
-          <span className="absolute bottom-4 left-4 w-5 h-5 border-b border-l border-vynl-champagne/30 pointer-events-none" />
-          <span className="absolute bottom-4 right-4 w-5 h-5 border-b border-r border-vynl-champagne/30 pointer-events-none" />
+          <span className="absolute top-4 left-4 w-5 h-5 border-t border-l border-vynl-rose/30 pointer-events-none" />
+          <span className="absolute top-4 right-4 w-5 h-5 border-t border-r border-vynl-rose/30 pointer-events-none" />
+          <span className="absolute bottom-4 left-4 w-5 h-5 border-b border-l border-vynl-rose/30 pointer-events-none" />
+          <span className="absolute bottom-4 right-4 w-5 h-5 border-b border-r border-vynl-rose/30 pointer-events-none" />
         </>
       )}
 
@@ -90,7 +87,7 @@ export function MediaPlaceholder({
         </div>
 
         {label && (
-          <p className={cn("text-2xs font-sans font-medium tracking-ultra-wide uppercase", moodLabel[mood])}>
+          <p className={cn("text-xs font-sans font-semibold tracking-label uppercase", moodLabel[mood])}>
             {label}
           </p>
         )}
@@ -102,7 +99,7 @@ export function MediaPlaceholder({
       </div>
 
       {/* Vynl watermark */}
-      <span className="absolute bottom-4 left-1/2 -translate-x-1/2 text-2xs font-display tracking-ultra-wide opacity-10 uppercase text-vynl-gray-400 select-none">
+      <span className="absolute bottom-4 left-1/2 -translate-x-1/2 text-2xs font-display tracking-ultra-wide opacity-10 uppercase text-vynl-gray-500 select-none">
         VYNL
       </span>
     </div>
@@ -227,7 +224,7 @@ export function GalleryGrid({ items, className, columns = 4, layout = "grid" }: 
           <MediaPlaceholder
             aspect={item.aspect === "portrait" ? "portrait" : item.aspect ?? "square"}
             label={item.alt}
-            mood="nude"
+            mood="petal"
             cropMarks={false}
             className="w-full h-full absolute inset-0"
           />
@@ -244,7 +241,7 @@ export function GalleryGrid({ items, className, columns = 4, layout = "grid" }: 
     );
     const shellLink = cn(
       shellBase,
-      "block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-vynl-champagne"
+      "block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-vynl-rose"
     );
 
     const shell = item.href ? (

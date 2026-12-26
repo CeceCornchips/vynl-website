@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { FAQItem, SectionMeta } from "@/types";
 import { Container } from "../layout/Container";
-import { Heading, Subheading, LabelText, BodyText, Rule } from "../ui/Typography";
+import { Heading, Subheading, LabelText, BodyText } from "../ui/Typography";
 import { EASE, VIEWPORT, staggerContainer, fadeUpVariants } from "@/lib/animations";
 
 interface FAQRowProps {
@@ -17,14 +17,14 @@ interface FAQRowProps {
 
 function FAQRow({ item, isOpen, onToggle, dark }: FAQRowProps) {
   return (
-    <div className={cn("border-b", dark ? "border-white/8" : "border-vynl-gray-100")}>
+    <div className={cn("border-b", dark ? "border-white/10" : "border-vynl-gray-100")}>
       <button
         onClick={onToggle}
         className="w-full flex items-center justify-between gap-8 py-6 text-left focus-visible:outline-none"
       >
         <span
           className={cn(
-            "text-sm font-sans font-light",
+            "text-base md:text-lg font-sans font-medium",
             dark ? "text-vynl-gray-200" : "text-vynl-black"
           )}
         >
@@ -36,9 +36,9 @@ function FAQRow({ item, isOpen, onToggle, dark }: FAQRowProps) {
           className={cn(
             "shrink-0 w-7 h-7 flex items-center justify-center border transition-colors duration-300",
             dark
-              ? "border-white/15 text-vynl-gray-400"
+              ? "border-white/15 text-vynl-gray-500"
               : "border-vynl-gray-200 text-vynl-gray-500",
-            isOpen && "border-vynl-champagne text-vynl-champagne"
+            isOpen && (dark ? "border-vynl-rose text-vynl-rose" : "border-vynl-rose-deep text-vynl-rose-deep")
           )}
         >
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -60,8 +60,7 @@ function FAQRow({ item, isOpen, onToggle, dark }: FAQRowProps) {
           >
             <div className="pb-6">
               <BodyText
-                size="sm"
-                className={dark ? "text-vynl-gray-400" : "text-vynl-gray-600"}
+                className={dark ? "text-vynl-gray-300" : "text-vynl-gray-600"}
               >
                 {item.answer}
               </BodyText>
@@ -85,8 +84,9 @@ export function FAQSection({ meta, items, className }: FAQSectionProps) {
 
   return (
     <section
+      id="faq"
       className={cn(
-        "py-24 md:py-32",
+        "scroll-mt-20 py-20 md:py-28",
         isDark ? "bg-vynl-black" : "bg-vynl-white",
         className
       )}
@@ -94,7 +94,7 @@ export function FAQSection({ meta, items, className }: FAQSectionProps) {
       <Container size="md">
         {/* Header */}
         <motion.div
-          className="mb-14 flex flex-col gap-5 items-center text-center"
+          className="mb-12 md:mb-14 flex flex-col gap-5 items-center text-center"
           variants={staggerContainer(0.1)}
           initial="hidden"
           whileInView="show"
@@ -102,15 +102,13 @@ export function FAQSection({ meta, items, className }: FAQSectionProps) {
         >
           {meta.label && (
             <motion.div className="flex items-center gap-4 justify-center" variants={fadeUpVariants}>
-              <Rule />
               <LabelText light={isDark}>{meta.label}</LabelText>
-              <Rule />
             </motion.div>
           )}
           <motion.div variants={fadeUpVariants}>
             <Heading
               as="h2"
-              size="xl"
+              size="section"
               className={cn(isDark && "text-vynl-white")}
             >
               {meta.title}
@@ -118,7 +116,7 @@ export function FAQSection({ meta, items, className }: FAQSectionProps) {
           </motion.div>
           {meta.subtitle && (
             <motion.div variants={fadeUpVariants}>
-              <Subheading className={cn(isDark && "text-vynl-gray-400")}>
+              <Subheading className={cn(isDark && "text-vynl-gray-300")}>
                 {meta.subtitle}
               </Subheading>
             </motion.div>
@@ -127,7 +125,7 @@ export function FAQSection({ meta, items, className }: FAQSectionProps) {
 
         {/* FAQ rows — staggered reveal */}
         <motion.div
-          className={cn("border-t", isDark ? "border-white/8" : "border-vynl-gray-100")}
+          className={cn("border-t", isDark ? "border-white/10" : "border-vynl-gray-100")}
           variants={staggerContainer(0.07)}
           initial="hidden"
           whileInView="show"

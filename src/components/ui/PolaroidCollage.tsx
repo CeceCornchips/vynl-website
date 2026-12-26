@@ -99,7 +99,7 @@ export function PolaroidCollage({
       ))}
       {/* Little sparkles */}
       <span aria-hidden className="absolute -top-4 left-[46%] z-40 text-2xl text-vynl-rose select-none">✦</span>
-      <span aria-hidden className="absolute bottom-[18%] -right-3 z-40 text-lg text-vynl-champagne-light select-none">✦</span>
+      <span aria-hidden className="absolute bottom-[18%] -right-3 z-40 text-lg text-vynl-petal select-none">✦</span>
       <span aria-hidden className="absolute bottom-[34%] -left-4 z-40 text-sm text-vynl-rose select-none">✦</span>
     </div>
   );

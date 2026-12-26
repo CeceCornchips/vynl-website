@@ -7,7 +7,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { WhyVynlSection } from "@/components/sections/WhyVynlSection";
 import { PhotoMarquee } from "@/components/sections/PhotoMarquee";
 import { Container } from "@/components/layout/Container";
-import { Heading, Subheading, LabelText, Rule } from "@/components/ui/Typography";
+import { Heading, Subheading, LabelText } from "@/components/ui/Typography";
 import { WaitlistForm } from "@/components/forms/Forms";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import {
@@ -36,14 +36,11 @@ export default function HomePage() {
         <Container size="md">
           <AnimatedSection variant="scale">
             <div className="flex flex-col items-center text-center gap-6">
-              <Rule />
-              <blockquote className="font-display italic text-2xl md:text-3xl lg:text-4xl text-vynl-black leading-snug max-w-2xl">
+              <blockquote className="font-display text-2xl md:text-3xl lg:text-4xl text-vynl-black leading-snug max-w-2xl">
                 &ldquo;Not a generalist salon. Not a beauty counter. A nail
                 specialist, where detail is the only standard.&rdquo;
               </blockquote>
-              <p className="text-2xs font-sans tracking-ultra-wide uppercase text-vynl-champagne">
-                Vynl Studio
-              </p>
+              <LabelText>Vynl Studio</LabelText>
             </div>
           </AnimatedSection>
         </Container>
@@ -96,18 +93,17 @@ export default function HomePage() {
       />
 
       {/* ── Academy teaser ── */}
-      <section className="py-24 md:py-32 bg-vynl-smoke">
+      <section className="py-20 md:py-28 bg-vynl-smoke">
         <Container>
           <AnimatedSection>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-              <div className="flex flex-col gap-7">
+              <div className="flex flex-col gap-5">
                 <div className="flex items-center gap-4">
-                  <Rule />
                   <LabelText>Vynl Academy</LabelText>
                 </div>
-                <Heading as="h2" size="2xl" className="max-w-lg">
+                <Heading as="h2" size="section" className="max-w-lg">
                   Built for nail artists ready to{" "}
-                  <span className="italic">elevate.</span>
+                  <span className="text-vynl-rose-deep">elevate.</span>
                 </Heading>
                 <Subheading className="max-w-md">
                   Gel-X mastery, nail art technique, content creation, pricing,
@@ -122,13 +118,13 @@ export default function HomePage() {
                     "Pricing, clients & business strategy",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-vynl-champagne text-xs mt-0.5">—</span>
-                      <span className="text-sm font-sans font-light text-vynl-gray-700">{item}</span>
+                      <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-vynl-rose-deep" />
+                      <span className="text-sm font-sans text-vynl-gray-700">{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <WaitlistForm {...academyWaitlistConfig} colorScheme="smoke" />
+              <WaitlistForm {...academyWaitlistConfig} colorScheme="light" />
             </div>
           </AnimatedSection>
         </Container>
@@ -138,7 +134,7 @@ export default function HomePage() {
       <CTASection
         label="Ready?"
         title="Your best nails"
-        titleItalic="start here."
+        titleAccent="start here."
         subtitle="Book a Gel-X appointment and experience what specialist means."
         primaryCTA={{ label: "Book an Appointment", href: "https://vynl.square.site/s/appointments", external: true }}
         secondaryCTA={{ label: "View Services", href: "/nails" }}

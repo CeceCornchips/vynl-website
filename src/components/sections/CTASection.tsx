@@ -5,38 +5,36 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type { CTALink, MediaItem } from "@/types";
 import { Container } from "../layout/Container";
-import { Heading, Subheading, LabelText, Rule } from "../ui/Typography";
+import { Heading, Subheading, LabelText } from "../ui/Typography";
 import { PrimaryButton, SecondaryButton, GhostButton } from "../ui/Buttons";
 import { EASE, VIEWPORT, staggerContainer, fadeUpVariants } from "@/lib/animations";
 
 interface CTASectionProps {
   label?: string;
   title: string;
-  titleItalic?: string;
+  titleAccent?: string;
   subtitle?: string;
   primaryCTA?: CTALink;
   secondaryCTA?: CTALink;
-  variant?: "black" | "champagne" | "smoke" | "white" | "petal";
+  variant?: "black" | "smoke" | "white" | "petal";
   /** Two photos tilted either side of the copy (xl screens up). */
   sidePhotos?: MediaItem[];
   className?: string;
 }
 
 export function CTASection({
-  label, title, titleItalic, subtitle,
+  label, title, titleAccent, subtitle,
   primaryCTA, secondaryCTA,
   variant = "black", sidePhotos, className,
 }: CTASectionProps) {
   const isDark = variant === "black";
-  const isChampagne = variant === "champagne";
   const isPetal = variant === "petal";
 
   return (
     <section
       className={cn(
-        "py-24 md:py-32 relative overflow-hidden",
+        "py-20 md:py-28 relative overflow-hidden",
         isDark && "bg-vynl-black",
-        isChampagne && "bg-vynl-champagne-light",
         variant === "smoke" && "bg-vynl-smoke",
         variant === "white" && "bg-vynl-white",
         isPetal && "bg-gradient-to-b from-vynl-smoke via-vynl-petal/70 to-vynl-smoke",
@@ -65,12 +63,12 @@ export function CTASection({
       ))}
       {/* Subtle texture overlay */}
       {isDark && (
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(201,169,110,0.08),transparent)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(232,162,180,0.14),transparent)] pointer-events-none" />
       )}
 
       <Container className="relative z-10">
         <motion.div
-          className="flex flex-col items-center text-center gap-8"
+          className="flex flex-col items-center text-center gap-6"
           variants={staggerContainer(0.1)}
           initial="hidden"
           whileInView="show"
@@ -81,9 +79,7 @@ export function CTASection({
               className="flex items-center gap-4 justify-center"
               variants={fadeUpVariants}
             >
-              <Rule className={isDark ? "bg-vynl-champagne/40" : undefined} />
               <LabelText light={isDark}>{label}</LabelText>
-              <Rule className={isDark ? "bg-vynl-champagne/40" : undefined} />
             </motion.div>
           )}
 
@@ -91,14 +87,14 @@ export function CTASection({
             variants={fadeUpVariants}
             className={cn(
               "font-display font-medium text-balance tracking-tight max-w-3xl",
-              "text-4xl md:text-5xl lg:text-6xl",
+              "text-4xl md:text-[3.25rem] leading-tight md:leading-[1.12]",
               isDark ? "text-vynl-white" : "text-vynl-black"
             )}
           >
             {title}{" "}
-            {titleItalic && (
-              <span className={cn("italic", isDark ? "text-vynl-petal" : isPetal ? "text-vynl-rose-deep" : "text-vynl-champagne-muted")}>
-                {titleItalic}
+            {titleAccent && (
+              <span className={isDark ? "text-vynl-petal" : "text-vynl-rose-deep"}>
+                {titleAccent}
               </span>
             )}
           </motion.h2>
@@ -108,7 +104,7 @@ export function CTASection({
               <Subheading
                 className={cn(
                   "max-w-xl",
-                  isDark ? "text-vynl-gray-400" : isChampagne ? "text-vynl-gray-700" : "text-vynl-gray-500"
+                  isDark && "text-vynl-gray-300"
                 )}
               >
                 {subtitle}
@@ -128,7 +124,7 @@ export function CTASection({
                   size="lg"
                   className={cn(
                     isDark && "bg-vynl-petal text-vynl-black hover:bg-vynl-rose border-none",
-                    (isChampagne || isPetal) && "bg-vynl-black text-vynl-white"
+                    isPetal && "bg-vynl-black text-vynl-white"
                   )}
                 >
                   {primaryCTA.label}

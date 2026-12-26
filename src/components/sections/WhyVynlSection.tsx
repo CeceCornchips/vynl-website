@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { PrimaryButton } from "@/components/ui/Buttons";
 import { Container } from "@/components/layout/Container";
-import { Heading, Subheading, LabelText, Rule } from "@/components/ui/Typography";
+import { Heading, Subheading, LabelText } from "@/components/ui/Typography";
 import { BUSINESS } from "@/lib/seo";
 import type { MediaItem } from "@/types";
 
@@ -39,13 +40,13 @@ const TILE_SHADOW = "shadow-[0_18px_40px_-24px_rgba(185,103,127,0.55)]";
 
 export function WhyVynlSection({ photos }: { photos?: MediaItem[] }) {
   return (
-    <section className="py-24 md:py-32 bg-vynl-white overflow-hidden">
+    <section className="py-20 md:py-28 bg-vynl-white overflow-hidden">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
 
           {/* ── Text column ── */}
           <motion.div
-            className="flex flex-col gap-8"
+            className="flex flex-col gap-6"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-80px" }}
@@ -55,14 +56,13 @@ export function WhyVynlSection({ photos }: { photos?: MediaItem[] }) {
             }}
           >
             <motion.div className="flex items-center gap-4" variants={fadeUp} custom={0}>
-              <Rule />
               <LabelText>Why Vynl</LabelText>
             </motion.div>
 
             <motion.div variants={fadeUp} custom={1}>
-              <Heading as="h2" size="2xl" className="max-w-lg">
+              <Heading as="h2" size="section" className="max-w-lg">
                 We do one thing.{" "}
-                <span className="italic text-vynl-rose-deep">Exceptionally well.</span>
+                <span className="text-vynl-rose-deep">Exceptionally well.</span>
               </Heading>
             </motion.div>
 
@@ -96,7 +96,7 @@ export function WhyVynlSection({ photos }: { photos?: MediaItem[] }) {
             {photos?.[0] && (
               <motion.figure
                 variants={tile}
-                className={`relative row-span-2 aspect-[3/4] overflow-hidden rounded-[2rem] bg-vynl-petal ${TILE_SHADOW}`}
+                className={`relative row-span-2 aspect-[3/4] overflow-hidden rounded-3xl bg-vynl-petal ${TILE_SHADOW}`}
               >
                 <Image
                   src={photos[0].src}
@@ -115,10 +115,10 @@ export function WhyVynlSection({ photos }: { photos?: MediaItem[] }) {
               <motion.div
                 key={value}
                 variants={tile}
-                className="flex flex-col justify-end rounded-[2rem] bg-vynl-smoke p-5 sm:p-6 md:p-7"
+                className="flex flex-col justify-end rounded-3xl bg-vynl-smoke p-5 sm:p-6 md:p-7"
               >
                 <div className="flex flex-col gap-2">
-                  <span className="font-display italic text-3xl sm:text-4xl md:text-5xl text-vynl-rose-deep leading-none">
+                  <span className="font-display text-3xl sm:text-4xl md:text-5xl text-vynl-rose-deep leading-none">
                     {value}
                   </span>
                   <span className="text-sm font-sans text-vynl-gray-600 leading-snug">{label}</span>
@@ -128,10 +128,10 @@ export function WhyVynlSection({ photos }: { photos?: MediaItem[] }) {
 
             <motion.div
               variants={tile}
-              className="col-span-2 flex flex-col gap-6 rounded-[2rem] bg-gradient-to-br from-vynl-petal to-vynl-smoke p-6 md:p-8"
+              className="col-span-2 flex flex-col gap-6 rounded-3xl bg-gradient-to-br from-vynl-petal to-vynl-smoke p-6 md:p-8"
             >
               <div className="flex items-center gap-5">
-                <span className="shrink-0 font-display italic text-5xl md:text-6xl text-vynl-rose-deep leading-none">100%</span>
+                <span className="shrink-0 font-display text-5xl md:text-6xl text-vynl-rose-deep leading-none">100%</span>
                 <div className="flex flex-col gap-1">
                   <span className="font-display text-xl text-vynl-black leading-tight">By appointment</span>
                   <span className="text-sm font-sans text-vynl-gray-600 leading-snug">
@@ -150,15 +150,9 @@ export function WhyVynlSection({ photos }: { photos?: MediaItem[] }) {
                     ))}
                   </div>
                 )}
-                <a
-                  href={BUSINESS.bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full bg-vynl-black px-5 py-2.5 text-xs font-sans font-medium tracking-widest uppercase text-vynl-white hover:bg-vynl-rose-deep transition-colors"
-                >
+                <PrimaryButton href={BUSINESS.bookingUrl} external size="sm">
                   Book your set
-                  <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-                </a>
+                </PrimaryButton>
               </div>
             </motion.div>
           </motion.div>

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import type { NavItem, CTALink } from "@/types";
 import { PrimaryButton } from "./Buttons";
@@ -32,7 +33,7 @@ function MobileMenu({ items, cta, isOpen, onClose }: MobileMenuProps) {
         )}
       >
         <div className="flex items-center justify-between px-8 py-7 border-b border-white/10">
-          <span className="font-display text-lg tracking-ultra-wide text-vynl-champagne">
+          <span className="font-display text-lg tracking-ultra-wide text-vynl-rose">
             VYNL
           </span>
           <button
@@ -52,7 +53,7 @@ function MobileMenu({ items, cta, isOpen, onClose }: MobileMenuProps) {
               <Link
                 href={item.href}
                 onClick={onClose}
-                className="block py-4 text-sm font-sans font-light tracking-widest uppercase text-vynl-gray-200 hover:text-vynl-champagne transition-colors border-b border-white/5"
+                className="block py-4 text-sm font-sans tracking-widest uppercase text-vynl-gray-200 hover:text-vynl-rose transition-colors border-b border-white/5"
               >
                 {item.label}
               </Link>
@@ -62,7 +63,7 @@ function MobileMenu({ items, cta, isOpen, onClose }: MobileMenuProps) {
                     child.disabled ? (
                       <span
                         key={child.label}
-                        className="block py-2.5 text-xs font-sans text-vynl-gray-600 italic tracking-widest uppercase cursor-not-allowed select-none"
+                        className="block py-2.5 text-xs font-sans text-vynl-gray-300 tracking-widest uppercase cursor-not-allowed select-none"
                         aria-disabled="true"
                       >
                         {child.label}
@@ -72,7 +73,7 @@ function MobileMenu({ items, cta, isOpen, onClose }: MobileMenuProps) {
                         key={child.label}
                         href={child.href}
                         onClick={onClose}
-                        className="block py-2.5 text-xs font-sans text-vynl-gray-400 hover:text-vynl-champagne transition-colors tracking-widest uppercase"
+                        className="block py-2.5 text-xs font-sans text-vynl-gray-300 hover:text-vynl-rose transition-colors tracking-widest uppercase"
                       >
                         {child.label}
                       </Link>
@@ -111,9 +112,12 @@ interface NavbarProps {
 export function Navbar({ logoText = "VYNL", items, cta }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // The booking pages open on white, so the white logo needs the black bar.
+  const onWhitePage = usePathname().startsWith("/book");
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 30);
+    handler();
     window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);
   }, []);
@@ -129,28 +133,28 @@ export function Navbar({ logoText = "VYNL", items, cta }: NavbarProps) {
         className={cn(
           "fixed top-0 inset-x-0 z-30 transition-all duration-500",
           scrolled
-            ? "bg-vynl-black/96 backdrop-blur-md py-4 border-b border-white/5"
-            : "bg-transparent py-6"
+            ? "bg-vynl-black/95 backdrop-blur-md py-4"
+            : onWhitePage ? "bg-vynl-black py-6" : "bg-transparent py-6"
         )}
       >
         <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16 flex items-center justify-between">
           <Link
             href="/"
-            className="font-display text-xl tracking-ultra-wide text-vynl-white hover:text-vynl-champagne transition-colors"
+            className="font-display text-xl tracking-ultra-wide text-vynl-white hover:text-vynl-rose transition-colors"
           >
             {logoText}
           </Link>
 
           <nav className="hidden md:flex items-center gap-10">
             {items.map((item) => (
-              <div key={item.label} className="relative group pb-4">
+              <div key={item.label} className="relative group py-3">
                 <Link
                   href={item.href}
-                  className="relative text-2xs font-sans font-medium tracking-ultra-wide uppercase text-vynl-gray-300 hover:text-vynl-white transition-colors duration-300 group/link"
+                  className="relative text-2xs font-sans font-medium tracking-label uppercase text-vynl-gray-300 hover:text-vynl-white transition-colors duration-300 group/link"
                 >
                   {item.label}
                   {/* Sliding underline */}
-                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-vynl-champagne/70 transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-full" />
+                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-vynl-rose/70 transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-full" />
                 </Link>
                 {item.children && (
                   <div className="absolute top-full left-1/2 -translate-x-1/2 w-52 bg-vynl-black border border-white/10 shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-300 translate-y-2 group-hover:translate-y-0">
@@ -158,7 +162,7 @@ export function Navbar({ logoText = "VYNL", items, cta }: NavbarProps) {
                       child.disabled ? (
                         <span
                           key={child.label}
-                          className="block px-6 py-3.5 text-2xs font-sans tracking-widest uppercase text-vynl-gray-600 italic cursor-not-allowed select-none"
+                          className="block px-6 py-3.5 text-2xs font-sans tracking-widest uppercase text-vynl-gray-300 cursor-not-allowed select-none"
                           aria-disabled="true"
                         >
                           {child.label}
@@ -167,7 +171,7 @@ export function Navbar({ logoText = "VYNL", items, cta }: NavbarProps) {
                         <Link
                           key={child.label}
                           href={child.href}
-                          className="block px-6 py-3.5 text-2xs font-sans tracking-widest uppercase text-vynl-gray-300 hover:text-vynl-champagne hover:bg-white/5 transition-colors"
+                          className="block px-6 py-3.5 text-2xs font-sans tracking-widest uppercase text-vynl-gray-300 hover:text-vynl-rose hover:bg-white/5 transition-colors"
                         >
                           {child.label}
                         </Link>
@@ -193,7 +197,7 @@ export function Navbar({ logoText = "VYNL", items, cta }: NavbarProps) {
             <button
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
-              className="md:hidden text-vynl-white hover:text-vynl-champagne transition-colors p-1"
+              className="md:hidden text-vynl-white hover:text-vynl-rose transition-colors p-1"
             >
               <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" strokeWidth="1">
                 <path d="M0 1h22M0 7h22M0 13h22" />

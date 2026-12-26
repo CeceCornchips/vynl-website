@@ -2,7 +2,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { AIStarterPack } from "@/components/academy/AIStarterPack";
 import { Container } from "@/components/layout/Container";
-import { Heading, LabelText, BodyText, Rule } from "@/components/ui/Typography";
+import { Heading, LabelText, BodyText, Subheading } from "@/components/ui/Typography";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { AI_PACK_RULES } from "@/data/ai-starter-pack";
@@ -31,7 +31,7 @@ export default function AIStarterPackPage() {
         data={{
           eyebrow: "Free guide for nail techs",
           title: "The AI",
-          titleItalic: "starter pack.",
+          titleAccent: "starter pack.",
           subtitle:
             "10 copy-and-paste prompts for your captions, DMs and admin, from my studio to yours. No tech skills needed.",
           primaryCTA: { label: "Get it free", href: "#pack" },
@@ -42,20 +42,19 @@ export default function AIStarterPackPage() {
       />
 
       {/* ── The pack ── */}
-      <section id="pack" className="py-16 md:py-24 bg-vynl-smoke scroll-mt-20">
-        <Container size="xl">
-          <div className="flex flex-col gap-4 mb-10 md:mb-12 max-w-2xl">
+      <section id="pack" className="py-20 md:py-28 bg-vynl-smoke scroll-mt-20">
+        <Container>
+          <div className="flex flex-col gap-5 mb-12 md:mb-14 max-w-2xl">
             <div className="flex items-center gap-4">
-              <Rule />
               <LabelText>AI Starter Pack</LabelText>
             </div>
-            <Heading as="h2" size="xl">
-              10 prompts, <span className="italic text-vynl-rose-deep">less admin.</span>
+            <Heading as="h2" size="section">
+              10 prompts, <span className="text-vynl-rose-deep">less admin.</span>
             </Heading>
-            <BodyText className="text-vynl-gray-600">
+            <Subheading>
               These are the prompts I use to run the admin side of my studio. Copy one, fill in the parts in [square
               brackets] with your own details, and paste it into Claude, a free AI assistant.
-            </BodyText>
+            </Subheading>
           </div>
           <AIStarterPack />
         </Container>
@@ -63,19 +62,17 @@ export default function AIStarterPackPage() {
 
       {/* ── Keep it safe ── */}
       <section id="rules" className="py-20 md:py-28 bg-vynl-white scroll-mt-20">
-        <Container size="xl">
-          <div className="flex flex-col items-center text-center gap-5 mb-14">
+        <Container>
+          <div className="flex flex-col items-center text-center gap-5 mb-12 md:mb-14">
             <div className="flex items-center gap-4 justify-center">
-              <Rule />
               <LabelText>Keep it safe</LabelText>
-              <Rule />
             </div>
-            <Heading as="h2" size="xl" className="max-w-2xl">
-              The <span className="italic text-vynl-rose-deep">rules.</span>
+            <Heading as="h2" size="section" className="max-w-2xl">
+              The <span className="text-vynl-rose-deep">rules.</span>
             </Heading>
-            <BodyText className="max-w-xl text-vynl-gray-600">
+            <Subheading className="max-w-xl">
               AI is your assistant. You’re still the one in charge.
-            </BodyText>
+            </Subheading>
           </div>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
             {AI_PACK_RULES.map((rule, i) => (
@@ -91,7 +88,7 @@ export default function AIStarterPackPage() {
       <CTASection
         label="Vynl Academy"
         title="Ready for"
-        titleItalic="more?"
+        titleAccent="more?"
         subtitle="This pack is the start. Inside Vynl Academy I show you, step by step, how I run my Gel-X studio, plus feedback on your own sets. Doors open soon."
         primaryCTA={{ label: "Explore the Academy", href: "/academy" }}
         secondaryCTA={{ label: "Free Gel-X mini-course", href: "/gel-x-retention" }}

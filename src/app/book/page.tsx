@@ -18,14 +18,14 @@ export default function BookPage() {
       <Container>
         <div className="max-w-xl mx-auto">
           <div className="mb-10">
-            <p className="text-2xs font-sans font-medium tracking-widest uppercase text-vynl-champagne mb-3">
+            <p className="text-2xs font-sans font-medium tracking-widest uppercase text-vynl-rose-deep mb-3">
               Book Online
             </p>
             <h1 className="font-display font-medium text-vynl-black text-3xl md:text-4xl leading-tight tracking-tight">
               Book an{" "}
-              <span className="italic text-vynl-champagne">appointment.</span>
+              <span className="text-vynl-rose-deep">appointment.</span>
             </h1>
-            <p className="mt-3 text-sm font-sans font-light text-vynl-gray-500 leading-relaxed">
+            <p className="mt-3 text-sm font-sans text-vynl-gray-500 leading-relaxed">
               Select your service, choose a time, and pay your deposit to confirm your booking.
             </p>
           </div>

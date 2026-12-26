@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import type { ServiceCardData } from "@/types";
 import { Container } from "../layout/Container";
-import { Heading, LabelText, Rule } from "../ui/Typography";
+import { Heading, LabelText, Subheading } from "../ui/Typography";
 
 // ── Clock Icon ────────────────────────────────────────────────────────────
 
@@ -30,33 +30,33 @@ function CatalogCard({ card }: { card: ServiceCardData }) {
   return (
     <div
       className={cn(
-        "group flex flex-col gap-0 rounded-xl border border-vynl-gray-100 bg-vynl-white",
+        "group flex flex-col gap-0 overflow-hidden rounded-3xl border border-vynl-petal bg-vynl-white",
         "transition-shadow duration-300 hover:shadow-[0_8px_32px_rgba(0,0,0,0.08)]"
       )}
     >
       {/* Level badge strip */}
       {card.level && (
-        <div className="px-6 py-2.5 border-b border-vynl-gray-100 rounded-t-xl bg-vynl-smoke/60">
-          <LabelText className="text-vynl-champagne/80 text-2xs">{card.level}</LabelText>
+        <div className="px-6 py-2.5 border-b border-vynl-petal bg-vynl-smoke/60">
+          <LabelText>{card.level}</LabelText>
         </div>
       )}
 
       <div className="flex flex-col gap-4 p-6 flex-1">
         {/* Title */}
-        <h3 className="font-display text-base font-semibold text-vynl-black leading-snug">
+        <Heading as="h3" size="xs">
           {card.title}
-        </h3>
+        </Heading>
 
         {/* Description */}
         {card.description && (
-          <p className="text-sm font-sans text-vynl-gray-500 leading-relaxed">
+          <p className="text-sm font-sans text-vynl-gray-600 leading-relaxed">
             {card.description}
           </p>
         )}
 
         {/* Price */}
         {card.price && (
-          <p className="font-sans font-bold text-sm text-vynl-black tracking-wide">
+          <p className="font-sans font-semibold text-base text-vynl-black">
             {card.price}
           </p>
         )}
@@ -64,9 +64,9 @@ function CatalogCard({ card }: { card: ServiceCardData }) {
         {/* Footer: duration only */}
         {card.duration && (
           <div className="mt-auto pt-4 border-t border-vynl-gray-100">
-            <span className="flex items-center gap-1.5 text-vynl-gray-400">
+            <span className="flex items-center gap-1.5 text-vynl-gray-500">
               <ClockIcon />
-              <span className="text-2xs font-sans tracking-widest uppercase">
+              <span className="text-xs font-sans">
                 {card.duration}
               </span>
             </span>
@@ -93,7 +93,6 @@ function CategoryGroup({
       <div className="flex flex-col gap-3">
         {label && (
           <div className="flex items-center gap-4">
-            <Rule />
             <LabelText>{label}</LabelText>
           </div>
         )}
@@ -126,22 +125,21 @@ export function NailCatalogSection({
   return (
     <section
       id="services"
-      className={cn("py-24 md:py-32 bg-vynl-smoke", className)}
+      className={cn("py-20 md:py-28 bg-vynl-smoke", className)}
     >
       <Container>
         {/* Section header */}
         <div className="mb-14 flex flex-col gap-4">
           <div className="flex items-center gap-4">
-            <Rule />
             <LabelText>Services &amp; Pricing</LabelText>
           </div>
-          <Heading as="h2" size="2xl" className="max-w-xl">
+          <Heading as="h2" size="section" className="max-w-xl">
             What we offer.
           </Heading>
-          <p className="text-sm font-sans text-vynl-gray-500 max-w-lg leading-relaxed">
+          <Subheading className="max-w-lg">
             Choose your service below and add any extras to personalise your
             appointment.
-          </p>
+          </Subheading>
         </div>
 
         {/* Categories */}

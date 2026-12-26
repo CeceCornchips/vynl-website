@@ -1,5 +1,6 @@
+import { HeroSection } from "@/components/sections/HeroSection";
 import { Container } from "@/components/layout/Container";
-import { LabelText, BodyText, Rule } from "@/components/ui/Typography";
+import { LabelText, BodyText } from "@/components/ui/Typography";
 import { SUPPORT_EMAIL } from "@/lib/email-config";
 import { pageMetadata } from "@/lib/seo";
 
@@ -19,28 +20,22 @@ const LAST_UPDATED = "26 November 2026";
 export default function DataDeletionPage() {
   return (
     <>
-      <section className="pt-40 pb-16 bg-vynl-black">
-        <Container>
-          <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-4">
-              <Rule />
-              <LabelText light>Legal</LabelText>
-            </div>
-            <h1 className="font-display font-medium text-vynl-white text-4xl md:text-6xl leading-tight tracking-tight max-w-2xl">
-              Data{" "}
-              <span className="italic text-vynl-champagne-light">Deletion.</span>
-            </h1>
-            <p className="text-sm font-sans font-light text-vynl-gray-400">Last updated: {LAST_UPDATED}</p>
-          </div>
-        </Container>
-      </section>
+      <HeroSection
+        data={{
+          eyebrow: "Legal",
+          title: "Data",
+          titleAccent: "Deletion.",
+          subtitle: `Last updated: ${LAST_UPDATED}`,
+          colorScheme: "dark",
+        }}
+        variant="compact"
+      />
 
       <section className="py-20 md:py-28 bg-vynl-white">
         <Container>
           <div className="flex max-w-2xl flex-col gap-10">
             <div className="flex flex-col gap-5">
               <LabelText>What we keep</LabelText>
-              <div className="w-8 h-px bg-vynl-gray-200" />
               <BodyText className="text-vynl-gray-600 leading-relaxed">
                 When you message @au.vynl on Instagram, we keep a copy of the conversation (your
                 messages, any photos you send, and our replies) so we can answer your questions and
@@ -51,7 +46,6 @@ export default function DataDeletionPage() {
 
             <div className="flex flex-col gap-5">
               <LabelText>How to ask us to delete it</LabelText>
-              <div className="w-8 h-px bg-vynl-gray-200" />
               <BodyText className="text-vynl-gray-600 leading-relaxed">
                 Email{" "}
                 <a href={`mailto:${SUPPORT_EMAIL}?subject=Data%20deletion%20request`} className="underline">
@@ -69,7 +63,6 @@ export default function DataDeletionPage() {
 
             <div className="flex flex-col gap-5">
               <LabelText>More information</LabelText>
-              <div className="w-8 h-px bg-vynl-gray-200" />
               <BodyText className="text-vynl-gray-600 leading-relaxed">
                 Our{" "}
                 <a href="/privacy-policy" className="underline">

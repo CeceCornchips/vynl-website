@@ -72,7 +72,7 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-vynl-champagne ring-offset-2;
+    @apply outline-none ring-2 ring-vynl-rose ring-offset-2;
   }
 }
 
@@ -83,11 +83,6 @@
 
   .text-pretty {
     text-wrap: pretty;
-  }
-
-  /* Thin rule separator */
-  .rule {
-    @apply w-16 h-px bg-vynl-champagne;
   }
 
   /* No scrollbar */
@@ -108,11 +103,6 @@
     transform: translateX(350%) skewX(-12deg);
     opacity: 0;
   }
-}
-
-@keyframes scroll-pulse {
-  0%, 100% { transform: scaleY(1); opacity: 0.6; }
-  50%       { transform: scaleY(0.35); opacity: 0.15; }
 }
 
 /* ── CTA shimmer sweep ─────────────────────────────────────────────────
@@ -196,10 +186,6 @@
 
   .btn-shimmer::after {
     animation: none;
-  }
-
-  .scroll-pulse-line {
-    animation: none !important;
   }
 
   .supply-blob-1,

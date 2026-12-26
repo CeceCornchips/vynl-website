@@ -1,5 +1,6 @@
+import { HeroSection } from "@/components/sections/HeroSection";
 import { Container } from "@/components/layout/Container";
-import { Heading, LabelText, BodyText, Rule } from "@/components/ui/Typography";
+import { Heading, LabelText, BodyText } from "@/components/ui/Typography";
 import { SUPPORT_EMAIL } from "@/lib/email-config";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,23 +18,16 @@ export default function TermsPage() {
   return (
     <>
       {/* ── Page hero ── */}
-      <section className="pt-40 pb-16 bg-vynl-black">
-        <Container>
-          <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-4">
-              <Rule />
-              <LabelText light>Legal</LabelText>
-            </div>
-            <h1 className="font-display font-medium text-vynl-white text-4xl md:text-6xl leading-tight tracking-tight max-w-2xl">
-              Terms &amp;{" "}
-              <span className="italic text-vynl-champagne-light">Conditions.</span>
-            </h1>
-            <p className="text-sm font-sans font-light text-vynl-gray-400">
-              Last updated: {LAST_UPDATED}
-            </p>
-          </div>
-        </Container>
-      </section>
+      <HeroSection
+        data={{
+          eyebrow: "Legal",
+          title: "Terms &",
+          titleAccent: "Conditions.",
+          subtitle: `Last updated: ${LAST_UPDATED}`,
+          colorScheme: "dark",
+        }}
+        variant="compact"
+      />
 
       {/* ── Content ── */}
       <section className="py-20 md:py-28 bg-vynl-white">
@@ -46,7 +40,6 @@ export default function TermsPage() {
               {/* Introduction */}
               <div className="flex flex-col gap-5">
                 <LabelText>Overview</LabelText>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <BodyText className="text-vynl-gray-600 leading-relaxed">
                   These Terms and Conditions (&ldquo;Terms&rdquo;) govern your use of the Vynl Nail Studio
                   website and services. By booking an appointment or using our services, you agree to be
@@ -61,7 +54,6 @@ export default function TermsPage() {
               {/* Booking & Appointments */}
               <div className="flex flex-col gap-5">
                 <Heading as="h2" size="sm">1. Booking &amp; Appointments</Heading>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <ul className="flex flex-col gap-4">
                   {[
                     "All appointments must be booked online through our official booking page. Walk-in appointments are not available.",
@@ -72,7 +64,7 @@ export default function TermsPage() {
                     "Please arrive with bare nails or have a nail removal service booked. We may not be able to accommodate removal at your appointment if not pre-arranged.",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-vynl-champagne text-xs mt-1 shrink-0">—</span>
+                      <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-vynl-rose-deep" />
                       <BodyText size="sm" className="text-vynl-gray-600">{item}</BodyText>
                     </li>
                   ))}
@@ -82,7 +74,6 @@ export default function TermsPage() {
               {/* Cancellation & Rescheduling */}
               <div className="flex flex-col gap-5">
                 <Heading as="h2" size="sm">2. Cancellation &amp; Rescheduling Policy</Heading>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <ul className="flex flex-col gap-4">
                   {[
                     "You must provide at least 24 hours' notice to cancel or reschedule your appointment. Notice must be given via direct message on Instagram or by email.",
@@ -92,12 +83,12 @@ export default function TermsPage() {
                     "We reserve the right to cancel or reschedule your appointment due to unforeseen circumstances (illness, emergency, etc.). In such cases, you will be offered a full deposit refund or priority rebooking at your discretion.",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-vynl-champagne text-xs mt-1 shrink-0">—</span>
+                      <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-vynl-rose-deep" />
                       <BodyText size="sm" className="text-vynl-gray-600">{item}</BodyText>
                     </li>
                   ))}
                 </ul>
-                <div className="bg-vynl-smoke p-6 flex flex-col gap-3 mt-2">
+                <div className="rounded-3xl bg-vynl-smoke p-6 flex flex-col gap-3 mt-2">
                   <BodyText size="sm" className="text-vynl-gray-600 leading-relaxed">
                     <strong className="font-medium text-vynl-black">Reminder:</strong>{" "}
                     The 24-hour cancellation window is measured from your scheduled appointment start time.
@@ -110,7 +101,6 @@ export default function TermsPage() {
               {/* Deposit Terms */}
               <div className="flex flex-col gap-5">
                 <Heading as="h2" size="sm">3. Deposit Terms</Heading>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <ul className="flex flex-col gap-4">
                   {[
                     "A non-refundable deposit is required to confirm all bookings. The deposit amount will be displayed at the time of booking.",
@@ -120,7 +110,7 @@ export default function TermsPage() {
                     "Deposits are not transferable to another person.",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-vynl-champagne text-xs mt-1 shrink-0">—</span>
+                      <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-vynl-rose-deep" />
                       <BodyText size="sm" className="text-vynl-gray-600">{item}</BodyText>
                     </li>
                   ))}
@@ -130,7 +120,6 @@ export default function TermsPage() {
               {/* Payment Terms */}
               <div className="flex flex-col gap-5">
                 <Heading as="h2" size="sm">4. Payment Terms</Heading>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <ul className="flex flex-col gap-4">
                   {[
                     "All prices are displayed and charged in Australian Dollars (AUD) and are inclusive of Goods and Services Tax (GST) where applicable.",
@@ -140,7 +129,7 @@ export default function TermsPage() {
                     "If additional services are requested or required during your appointment, the extra cost will be discussed and agreed upon before proceeding.",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-vynl-champagne text-xs mt-1 shrink-0">—</span>
+                      <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-vynl-rose-deep" />
                       <BodyText size="sm" className="text-vynl-gray-600">{item}</BodyText>
                     </li>
                   ))}
@@ -150,7 +139,6 @@ export default function TermsPage() {
               {/* Health & Safety */}
               <div className="flex flex-col gap-5">
                 <Heading as="h2" size="sm">5. Health &amp; Safety</Heading>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <ul className="flex flex-col gap-4">
                   {[
                     "You must disclose any known allergies, skin conditions, nail conditions, or sensitivities that may affect the safe delivery of nail services prior to your appointment.",
@@ -160,7 +148,7 @@ export default function TermsPage() {
                     "Children under 16 years of age must be accompanied by a parent or legal guardian. Services for minors are provided at our discretion.",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-vynl-champagne text-xs mt-1 shrink-0">—</span>
+                      <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-vynl-rose-deep" />
                       <BodyText size="sm" className="text-vynl-gray-600">{item}</BodyText>
                     </li>
                   ))}
@@ -170,7 +158,6 @@ export default function TermsPage() {
               {/* Intellectual Property */}
               <div className="flex flex-col gap-5">
                 <Heading as="h2" size="sm">6. Intellectual Property</Heading>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <ul className="flex flex-col gap-4">
                   {[
                     "All content on this website — including but not limited to text, images, photographs, nail art designs, logos, graphics, and videos — is the intellectual property of Vynl Nail Studio and is protected by Australian copyright law.",
@@ -178,7 +165,7 @@ export default function TermsPage() {
                     "You may not reproduce, copy, distribute, or use any content from this website for commercial purposes without our prior written consent.",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-vynl-champagne text-xs mt-1 shrink-0">—</span>
+                      <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-vynl-rose-deep" />
                       <BodyText size="sm" className="text-vynl-gray-600">{item}</BodyText>
                     </li>
                   ))}
@@ -188,7 +175,6 @@ export default function TermsPage() {
               {/* Limitation of Liability */}
               <div className="flex flex-col gap-5">
                 <Heading as="h2" size="sm">7. Limitation of Liability</Heading>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <BodyText className="text-vynl-gray-600 leading-relaxed">
                   To the fullest extent permitted by law in New South Wales, Australia:
                 </BodyText>
@@ -200,7 +186,7 @@ export default function TermsPage() {
                     "Nothing in these Terms excludes, restricts, or modifies any consumer guarantee or right under the Australian Consumer Law (Schedule 2 of the Competition and Consumer Act 2010 (Cth)) that cannot be lawfully excluded.",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-vynl-champagne text-xs mt-1 shrink-0">—</span>
+                      <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-vynl-rose-deep" />
                       <BodyText size="sm" className="text-vynl-gray-600">{item}</BodyText>
                     </li>
                   ))}
@@ -210,7 +196,6 @@ export default function TermsPage() {
               {/* Governing Law */}
               <div className="flex flex-col gap-5">
                 <Heading as="h2" size="sm">8. Governing Law</Heading>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <BodyText className="text-vynl-gray-600 leading-relaxed">
                   These Terms and Conditions are governed by and construed in accordance with the laws
                   of New South Wales, Australia. Any disputes arising under or in connection with these
@@ -221,7 +206,6 @@ export default function TermsPage() {
               {/* Changes to Terms */}
               <div className="flex flex-col gap-5">
                 <Heading as="h2" size="sm">9. Changes to These Terms</Heading>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <BodyText className="text-vynl-gray-600 leading-relaxed">
                   We reserve the right to update or modify these Terms at any time. The revised Terms
                   will be posted on this page with an updated &ldquo;Last updated&rdquo; date. Your continued use
@@ -235,7 +219,6 @@ export default function TermsPage() {
             <div className="flex flex-col gap-10 lg:pt-2">
               <div className="flex flex-col gap-5">
                 <LabelText>Quick Reference</LabelText>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <ul className="flex flex-col gap-4">
                   {[
                     { label: "Cancellation notice", value: "24 hours" },
@@ -245,10 +228,10 @@ export default function TermsPage() {
                     { label: "Bookings", value: "Online only — no walk-ins" },
                   ].map((item) => (
                     <li key={item.label} className="flex flex-col gap-1">
-                      <p className="text-2xs font-sans font-medium tracking-ultra-wide uppercase text-vynl-gray-600">
+                      <p className="text-xs font-sans font-semibold tracking-label uppercase text-vynl-gray-600">
                         {item.label}
                       </p>
-                      <p className="text-xs font-sans font-light text-vynl-gray-500 leading-relaxed">
+                      <p className="text-xs font-sans text-vynl-gray-500 leading-relaxed">
                         {item.value}
                       </p>
                     </li>
@@ -258,29 +241,28 @@ export default function TermsPage() {
 
               <div className="flex flex-col gap-5 pt-6 border-t border-vynl-gray-100">
                 <LabelText>Questions?</LabelText>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <BodyText size="sm" className="text-vynl-gray-600 leading-relaxed">
                   If you have any questions about these Terms, please get in touch before booking.
                 </BodyText>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="flex items-center gap-3 text-sm font-sans font-light text-vynl-gray-700 hover:text-vynl-black transition-colors"
+                  className="flex items-center gap-3 text-sm font-sans text-vynl-gray-700 hover:text-vynl-black transition-colors"
                 >
-                  <span className="text-vynl-champagne text-xs">→</span>
+                  <span className="text-vynl-rose-deep text-xs">→</span>
                   {CONTACT_EMAIL}
                 </a>
                 <a
                   href="https://instagram.com/au.vynl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-sm font-sans font-light text-vynl-gray-700 hover:text-vynl-black transition-colors"
+                  className="flex items-center gap-3 text-sm font-sans text-vynl-gray-700 hover:text-vynl-black transition-colors"
                 >
-                  <span className="text-vynl-champagne text-xs">→</span>
+                  <span className="text-vynl-rose-deep text-xs">→</span>
                   @au.vynl
                 </a>
               </div>
 
-              <div className="bg-vynl-smoke p-6 flex flex-col gap-3">
+              <div className="rounded-3xl bg-vynl-smoke p-6 flex flex-col gap-3">
                 <Heading as="h3" size="xs">Australian Consumer Law</Heading>
                 <BodyText size="sm" muted>
                   Nothing in these Terms limits your rights under the Australian Consumer Law.
@@ -290,12 +272,11 @@ export default function TermsPage() {
 
               <div className="flex flex-col gap-5 pt-6 border-t border-vynl-gray-100">
                 <LabelText>Also See</LabelText>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <a
                   href="/privacy-policy"
-                  className="flex items-center gap-3 text-sm font-sans font-light text-vynl-gray-700 hover:text-vynl-black transition-colors"
+                  className="flex items-center gap-3 text-sm font-sans text-vynl-gray-700 hover:text-vynl-black transition-colors"
                 >
-                  <span className="text-vynl-champagne text-xs">→</span>
+                  <span className="text-vynl-rose-deep text-xs">→</span>
                   Privacy Policy
                 </a>
               </div>

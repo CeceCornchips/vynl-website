@@ -1,18 +1,18 @@
 import Image from "next/image";
-import Link from "next/link";
 import { FAQSection } from "@/components/sections/FAQSection";
+import { Heading, Subheading, BodyText, LabelText } from "@/components/ui/Typography";
+import { PrimaryButton, GhostButton, PetalButton } from "@/components/ui/Buttons";
 import { Container } from "@/components/layout/Container";
 import { WaitlistForm } from "@/components/forms/Forms";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, courseSchema, faqSchema, pageMetadata } from "@/lib/seo";
 import { academyWaitlistConfig, academyFAQs, sitePhotos } from "@/data";
 import { getSitePhotos } from "@/lib/site-photos";
-import { cn } from "@/lib/utils";
 
 /**
  * The Vynl Academy page. Styled to match the owner's Academia site
  * (vynlacademy.com), her ask on 16 Dec 2026: the studio photo hero with a
- * champagne italic, the VYNL ACADEMY banner, then alternating stone, white and
+ * pink, the VYNL ACADEMY banner, then alternating blush, white and
  * black sections. Until doors open it collects waitlist sign-ups instead of
  * linking to the courses. The owner asked on 16 Dec 2026 to keep the launch
  * date off the site for now, so don't add one back until she announces it.
@@ -24,35 +24,6 @@ const DESCRIPTION =
   "Online nail course for Australian nail artists. Gel-X application, advanced nail art, pricing and brand building from Vynl Academy. Doors open soon. Join the waitlist for founding member pricing.";
 
 export const metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
-
-// The Academia site's colours: a warm stone, white and near-black sections,
-// with champagne in place of pink.
-const STONE = "bg-[#F4F2EF]";
-const INK = "bg-[#0A0A0B]";
-
-const buttonBase =
-  "inline-flex items-center justify-center h-12 px-8 text-xs font-sans font-medium uppercase tracking-[0.2em] transition-colors duration-300";
-const champagneLight = cn(buttonBase, "bg-vynl-champagne-light text-[#111113] hover:bg-white");
-const champagne = cn(buttonBase, "bg-vynl-champagne text-[#111113] hover:bg-vynl-champagne-light");
-const ghostLight = cn(buttonBase, "bg-white/10 border border-white/30 text-white hover:bg-white/20");
-
-const headingClass = "font-display font-normal text-4xl md:text-5xl leading-[1.08] tracking-tight";
-
-function Eyebrow({ children, dark, center }: { children: React.ReactNode; dark?: boolean; center?: boolean }) {
-  return (
-    <div className={cn("flex items-center gap-4", center && "justify-center")}>
-      <span aria-hidden className={cn("h-px w-8", dark ? "bg-vynl-champagne/70" : "bg-vynl-gray-300")} />
-      <p
-        className={cn(
-          "text-[11px] font-sans font-medium uppercase tracking-[0.24em]",
-          dark ? "text-vynl-champagne-light" : "text-vynl-gray-600"
-        )}
-      >
-        {children}
-      </p>
-    </div>
-  );
-}
 
 const COURSES = [
   {
@@ -154,7 +125,7 @@ export default async function AcademyPage() {
       />
 
       {/* ── Hero: the studio photo, darkened, with the banner below ── */}
-      <section className={cn("relative overflow-hidden", INK)}>
+      <section className="relative overflow-hidden bg-vynl-black">
         <Image
           src="/images/academy/academia-hero.jpg"
           alt=""
@@ -164,38 +135,33 @@ export default async function AcademyPage() {
           className="object-cover"
         />
         <div aria-hidden className="absolute inset-0 bg-black/55" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-[#0A0A0B]" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-vynl-black" />
 
         <Container className="relative pt-36 md:pt-44">
           <div className="flex flex-col gap-7 max-w-3xl">
-            <div className="flex items-center gap-4">
-              <span aria-hidden className="h-px w-8 bg-white/60" />
-              <p className="text-[11px] font-sans font-medium uppercase tracking-[0.24em] text-white/85">
-                Online · Self-paced · All levels
-              </p>
-            </div>
-            <h1 className="font-display font-medium text-white text-[2.5rem] sm:text-6xl md:text-7xl lg:text-8xl leading-[1.02] tracking-tight">
+            <LabelText light>Online · Self-paced · All levels</LabelText>
+            <h1 className="font-display font-medium text-vynl-white text-[2.5rem] sm:text-6xl md:text-7xl lg:text-8xl leading-[1.05] tracking-tight">
               Gel-X education,
               <br />
-              <span className="italic text-vynl-champagne-light">refined.</span>
+              <span className="text-vynl-petal">refined.</span>
             </h1>
-            <p className="text-base md:text-lg font-sans font-light text-white/85 leading-relaxed max-w-2xl">
+            <p className="text-base md:text-lg font-sans text-vynl-gray-100 max-w-xl leading-relaxed">
               Professional nail education from a specialist Gel-X studio. Learn the technique, the art and the
               business behind a fully booked chair, at your own pace. Doors open soon.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 pt-1">
-              <Link href="#waitlist" className={champagneLight}>
+            <div className="flex flex-col sm:flex-row gap-4 pt-2">
+              <PetalButton href="#waitlist" size="lg" className="btn-shimmer">
                 Join the waitlist
-              </Link>
-              <Link href="#courses" className={ghostLight}>
+              </PetalButton>
+              <GhostButton href="#courses" size="lg" className="text-vynl-white border-white/30 hover:border-white/60">
                 See the courses
-              </Link>
+              </GhostButton>
             </div>
           </div>
         </Container>
 
         <Container className="relative pt-14 md:pt-20 pb-16 md:pb-24">
-          <div className="relative mx-auto max-w-5xl aspect-[16/9] overflow-hidden">
+          <div className="relative mx-auto max-w-5xl aspect-[16/9] overflow-hidden rounded-3xl">
             <Image
               src="/images/academy/academy-banner.jpg"
               alt="Vynl Academy: three Gel-X sets"
@@ -211,31 +177,28 @@ export default async function AcademyPage() {
       <section className="py-20 md:py-28 bg-white">
         <Container>
           <div className="mx-auto max-w-3xl flex flex-col items-center text-center gap-7">
-            <span aria-hidden className="h-px w-10 bg-vynl-champagne" />
-            <p className="font-display italic text-2xl md:text-4xl leading-snug text-vynl-black">
+            <p className="font-display text-2xl md:text-3xl lg:text-4xl leading-snug text-vynl-black">
               “Not a weekend workshop. Not a playlist of scattered tutorials. Specialist Gel-X education, where detail
               is the only standard.”
             </p>
-            <p className="text-[11px] font-sans font-medium uppercase tracking-[0.24em] text-vynl-gray-600">
-              Vynl Academy
-            </p>
+            <LabelText>Vynl Academy</LabelText>
           </div>
         </Container>
       </section>
 
       {/* ── The courses ── */}
-      <section id="courses" className={cn("scroll-mt-20 py-20 md:py-28", STONE)}>
+      <section id="courses" className="scroll-mt-20 py-20 md:py-28 bg-vynl-smoke">
         <Container>
-          <div className="flex flex-col gap-5 mb-12">
-            <Eyebrow>The courses</Eyebrow>
-            <h2 className={cn(headingClass, "text-vynl-black")}>Start where you are.</h2>
-            <p className="text-[15px] font-sans font-light text-vynl-gray-600">
+          <div className="flex flex-col gap-5 mb-12 md:mb-14">
+            <LabelText>The courses</LabelText>
+            <Heading as="h2" size="section">Start where you are.</Heading>
+            <Subheading>
               From your very first set to advanced nail art, each course builds on the last.
-            </p>
+            </Subheading>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
             {COURSES.map((course) => (
-              <article key={course.title} className="bg-white border border-black/5 flex flex-col">
+              <article key={course.title} className="overflow-hidden rounded-3xl bg-white border border-vynl-petal flex flex-col">
                 <div className="relative aspect-[16/9] overflow-hidden">
                   <Image
                     src={course.image}
@@ -245,12 +208,10 @@ export default async function AcademyPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="p-6 flex flex-col gap-2.5 flex-1">
-                  <h3 className="font-display text-xl text-vynl-black">{course.title}</h3>
-                  <p className="text-sm font-sans font-light leading-relaxed text-vynl-gray-600 flex-1">{course.body}</p>
-                  <p className="pt-2 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-vynl-champagne-muted">
-                    {course.level}
-                  </p>
+                <div className="p-6 md:p-7 flex flex-col gap-3 flex-1">
+                  <Heading as="h3" size="xs">{course.title}</Heading>
+                  <BodyText size="sm" className="flex-1">{course.body}</BodyText>
+                  <LabelText className="pt-1">{course.level}</LabelText>
                 </div>
               </article>
             ))}
@@ -262,7 +223,7 @@ export default async function AcademyPage() {
       <section className="py-20 md:py-28 bg-white">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden">
+            <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-3xl">
               <Image
                 src="/images/academy/studio-room.jpg"
                 alt="Inside the Vynl studio: an arched mirror, an olive tree and a cream sofa"
@@ -272,20 +233,20 @@ export default async function AcademyPage() {
               />
             </div>
             <div className="flex flex-col gap-6">
-              <Eyebrow>Why Vynl</Eyebrow>
-              <h2 className={cn(headingClass, "text-vynl-black")}>Taught from the chair, not a classroom.</h2>
-              <p className="text-[15px] font-sans font-light leading-relaxed text-vynl-gray-600">
+              <LabelText>Why Vynl</LabelText>
+              <Heading as="h2" size="section">Taught from the chair, not a classroom.</Heading>
+              <Subheading>
                 Vynl is a Gel-X specialist studio in Cranebrook, a few minutes from Penrith in Western Sydney. No
                 acrylic, no gel polish only, no compromises.
-              </p>
-              <p className="text-[15px] font-sans font-light leading-relaxed text-vynl-gray-600">
+              </Subheading>
+              <Subheading>
                 Every lesson in the academy comes from that chair: the same products, prep, application and finishing
                 standards used on every client set, broken down so you can repeat them on your own clients.
-              </p>
+              </Subheading>
               <div className="pt-2">
-                <Link href="/" className={champagne}>
+                <PrimaryButton href="/" size="lg">
                   Visit the studio
-                </Link>
+                </PrimaryButton>
               </div>
             </div>
           </div>
@@ -293,16 +254,16 @@ export default async function AcademyPage() {
       </section>
 
       {/* ── The work ── */}
-      <section className={cn("pt-20 md:pt-28 pb-16 md:pb-20", INK)}>
+      <section className="pt-20 md:pt-28 pb-16 md:pb-20 bg-vynl-black">
         <Container>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-end mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-end mb-12 md:mb-14">
             <div className="flex flex-col gap-5">
-              <Eyebrow dark>The work</Eyebrow>
-              <h2 className={cn(headingClass, "text-white")}>Sets that speak for themselves.</h2>
+              <LabelText light>The work</LabelText>
+              <Heading as="h2" size="section" className="text-vynl-white">Sets that speak for themselves.</Heading>
             </div>
-            <p className="text-[15px] font-sans font-light leading-relaxed text-vynl-gray-400 md:max-w-sm">
+            <Subheading className="text-vynl-gray-300 md:max-w-sm">
               Every technique in the courses is one we use on real clients, every week, in the studio.
-            </p>
+            </Subheading>
           </div>
         </Container>
         {/* The same 12 photos as the Academia gallery, in the same order, sliding
@@ -318,7 +279,7 @@ export default async function AcademyPage() {
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-3 pr-3">
                 {photos.map((photo) => (
-                  <li key={photo.src} className="group relative h-72 w-56 sm:h-96 sm:w-72 shrink-0 overflow-hidden bg-white/5">
+                  <li key={photo.src} className="group relative h-72 w-56 sm:h-96 sm:w-72 shrink-0 overflow-hidden rounded-3xl bg-white/5">
                     <Image
                       src={photo.src}
                       alt={copy === 0 ? photo.alt : ""}
@@ -335,18 +296,18 @@ export default async function AcademyPage() {
       </section>
 
       {/* ── The curriculum (the menu's "What You'll Learn" links here) ── */}
-      <section id="curriculum" className={cn("scroll-mt-20 py-20 md:py-28", STONE)}>
+      <section id="curriculum" className="scroll-mt-20 py-20 md:py-28 bg-vynl-smoke">
         <Container>
-          <div className="flex flex-col gap-5 mb-12">
-            <Eyebrow>The curriculum</Eyebrow>
-            <h2 className={cn(headingClass, "text-vynl-black")}>Everything a working nail artist needs.</h2>
+          <div className="flex flex-col gap-5 mb-12 md:mb-14">
+            <LabelText>The curriculum</LabelText>
+            <Heading as="h2" size="section">Everything a working nail artist needs.</Heading>
           </div>
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {CURRICULUM.map((module, i) => (
-              <li key={module.title} className="border-t border-black/10 pt-6 flex flex-col gap-3">
-                <span className="text-xs font-sans tracking-[0.2em] text-vynl-gray-500">0{i + 1}</span>
-                <h3 className="font-display text-lg text-vynl-black">{module.title}</h3>
-                <p className="text-sm font-sans font-light leading-relaxed text-vynl-gray-600">{module.body}</p>
+              <li key={module.title} className="rounded-3xl bg-white p-6 md:p-7 flex flex-col gap-3">
+                <span className="font-display text-3xl text-vynl-rose-deep">0{i + 1}</span>
+                <Heading as="h3" size="xs">{module.title}</Heading>
+                <BodyText size="sm">{module.body}</BodyText>
               </li>
             ))}
           </ol>
@@ -358,9 +319,9 @@ export default async function AcademyPage() {
         <Container>
           <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
             {STATS.map((stat) => (
-              <div key={stat.big} className="border-t border-black/10 pt-5 flex flex-col items-center text-center gap-2">
-                <dt className="font-display text-3xl md:text-4xl text-vynl-black">{stat.big}</dt>
-                <dd className="text-[10px] font-sans font-medium uppercase tracking-[0.18em] text-vynl-gray-500">
+              <div key={stat.big} className="flex flex-col items-center text-center gap-2">
+                <dt className="font-display text-3xl md:text-5xl text-vynl-rose-deep">{stat.big}</dt>
+                <dd className="text-sm font-sans text-vynl-gray-600">
                   {stat.small}
                 </dd>
               </div>
@@ -370,17 +331,17 @@ export default async function AcademyPage() {
       </section>
 
       {/* ── Who it's for ── */}
-      <section className={cn("py-20 md:py-28", INK)}>
+      <section className="py-20 md:py-28 bg-vynl-black">
         <Container>
-          <div className="flex flex-col gap-5 mb-12">
-            <Eyebrow dark>Who it’s for</Eyebrow>
-            <h2 className={cn(headingClass, "text-white")}>The academy is for you if…</h2>
+          <div className="flex flex-col gap-5 mb-12 md:mb-14">
+            <LabelText light>Who it’s for</LabelText>
+            <Heading as="h2" size="section" className="text-vynl-white">The academy is for you if…</Heading>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
             {AUDIENCE.map((item) => (
-              <div key={item.title} className="bg-white/[0.06] border border-white/10 p-6 md:p-7 flex flex-col gap-3">
-                <h3 className="font-display text-xl text-white">{item.title}</h3>
-                <p className="text-sm font-sans font-light leading-relaxed text-vynl-gray-400">{item.body}</p>
+              <div key={item.title} className="rounded-3xl bg-vynl-gray-900 p-6 md:p-7 flex flex-col gap-3">
+                <Heading as="h3" size="xs" className="text-vynl-white">{item.title}</Heading>
+                <BodyText size="sm" className="text-vynl-gray-300">{item.body}</BodyText>
               </div>
             ))}
           </div>
@@ -388,31 +349,34 @@ export default async function AcademyPage() {
       </section>
 
       {/* ── The outcome ── */}
-      <section className={cn("py-20 md:py-28", STONE)}>
+      <section className="py-20 md:py-28 bg-vynl-smoke">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div className="flex flex-col gap-6">
-              <Eyebrow>The outcome</Eyebrow>
-              <h2 className={cn(headingClass, "text-vynl-black")}>
+              <LabelText>The outcome</LabelText>
+              <Heading as="h2" size="section">
                 From learning
                 <br />
                 to fully booked.
-              </h2>
-              <p className="text-[15px] font-sans font-light leading-relaxed text-vynl-gray-600">
+              </Heading>
+              <Subheading>
                 Vynl Academy takes you from wherever you are now to work you can charge your worth for.
-              </p>
-              <ul className="flex flex-col gap-1.5 text-[15px] font-sans font-light text-vynl-black">
+              </Subheading>
+              <ul className="flex flex-col gap-3">
                 {OUTCOMES.map((line) => (
-                  <li key={line}>{line}</li>
+                  <li key={line} className="flex items-start gap-3">
+                    <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-vynl-rose-deep" />
+                    <BodyText size="sm">{line}</BodyText>
+                  </li>
                 ))}
               </ul>
               <div className="pt-2">
-                <Link href="#waitlist" className={champagne}>
+                <PrimaryButton href="#waitlist" size="lg">
                   Join the waitlist
-                </Link>
+                </PrimaryButton>
               </div>
             </div>
-            <div className="relative aspect-[4/5] overflow-hidden">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
               <Image
                 src={sitePhotos.academyOutcome.src}
                 alt={sitePhotos.academyOutcome.alt}
@@ -436,17 +400,17 @@ export default async function AcademyPage() {
       />
 
       {/* ── Ready? The waitlist ── */}
-      <section id="waitlist" className={cn("scroll-mt-20 py-20 md:py-28", INK)}>
+      <section id="waitlist" className="scroll-mt-20 py-20 md:py-28 bg-vynl-black">
         <Container>
           <div className="mx-auto max-w-xl flex flex-col items-center text-center gap-5 mb-10">
-            <Eyebrow dark center>Ready?</Eyebrow>
-            <h2 className={cn(headingClass, "text-white")}>
-              Your nail brand starts <span className="italic text-vynl-champagne-light">here.</span>
-            </h2>
-            <p className="text-[15px] font-sans font-light leading-relaxed text-vynl-gray-400">
+            <LabelText light>Ready?</LabelText>
+            <Heading as="h2" size="section" className="text-vynl-white">
+              Your nail brand starts <span className="text-vynl-petal">here.</span>
+            </Heading>
+            <Subheading className="text-vynl-gray-300">
               Doors open soon. Join the waitlist to hear the date first, plus a free course, early access and
               founding member pricing.
-            </p>
+            </Subheading>
           </div>
           <div className="max-w-lg mx-auto">
             <WaitlistForm {...academyWaitlistConfig} colorScheme="dark" />

@@ -1,6 +1,6 @@
 // ── Shared Primitive Types ──────────────────────────────────────────────
 
-export type ColorScheme = "light" | "dark" | "smoke" | "champagne";
+export type ColorScheme = "light" | "dark" | "smoke";
 export type SizeVariant = "xs" | "sm" | "md" | "lg" | "xl";
 export type AlignVariant = "left" | "center" | "right";
 
@@ -9,7 +9,7 @@ export type AlignVariant = "left" | "center" | "right";
 export interface CTALink {
   label: string;
   href: string;
-  variant?: "primary" | "secondary" | "ghost" | "champagne";
+  variant?: "primary" | "secondary" | "ghost" | "petal";
   external?: boolean;
 }
 
@@ -41,7 +41,7 @@ export interface GalleryGridItem {
   href?: string;
 }
 
-export type PlaceholderMood = "dark" | "nude" | "smoke" | "champagne";
+export type PlaceholderMood = "dark" | "petal" | "smoke";
 
 // ── Cards ───────────────────────────────────────────────────────────────
 
@@ -98,7 +98,7 @@ export interface SectionMeta {
 export interface HeroSectionData {
   eyebrow?: string;
   title: string;
-  titleItalic?: string;
+  titleAccent?: string;
   subtitle?: string;
   primaryCTA?: CTALink;
   secondaryCTA?: CTALink;

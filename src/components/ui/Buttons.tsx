@@ -17,9 +17,9 @@ interface ButtonBaseProps {
 }
 
 const sizeMap: Record<ButtonSize, string> = {
-  sm: "px-6 py-2.5 text-xs tracking-widest",
-  md: "px-8 py-3.5 text-xs tracking-widest",
-  lg: "px-10 py-4 text-sm tracking-widest",
+  sm: "min-h-[2.75rem] px-6 py-2 text-xs tracking-widest",
+  md: "min-h-[3rem] px-8 py-2 text-xs tracking-widest",
+  lg: "min-h-[3.5rem] px-10 py-2 text-sm tracking-widest",
 };
 
 const base =
@@ -106,7 +106,7 @@ export function GhostButton({
   );
 }
 
-export function ChampagneButton({
+export function PetalButton({
   children, className, size = "md", fullWidth, ...props
 }: ButtonBaseProps) {
   return (

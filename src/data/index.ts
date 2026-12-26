@@ -55,7 +55,7 @@ export const navCTA: CTALink = {
 export const heroData: HeroSectionData = {
   eyebrow: "Gel-X Nails · Penrith & Cranebrook",
   title: "Gel-X artistry,",
-  titleItalic: "refined.",
+  titleAccent: "refined.",
   subtitle:
     "Advanced Gel-X extensions and intricate nail art for those who demand detail. Not a salon. A specialist.",
   primaryCTA: { label: "Book an Appointment", href: "https://vynl.square.site/s/appointments", variant: "primary", external: true },

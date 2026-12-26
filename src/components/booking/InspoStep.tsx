@@ -136,8 +136,8 @@ export function InspoStep({
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h2 className="font-display text-2xl text-vynl-black mb-2">Share your inspo</h2>
-        <p className="text-sm font-sans text-vynl-gray-500 font-light leading-relaxed">
+        <h2 className="font-display font-medium tracking-tight text-2xl text-vynl-black mb-2">Share your inspo</h2>
+        <p className="text-sm font-sans text-vynl-gray-500 leading-relaxed">
           Upload 1–4 photos of nail styles you love. At least one is required before you can pay your
           deposit. This helps us prepare before your appointment.
         </p>
@@ -182,7 +182,7 @@ export function InspoStep({
           <rect x="3" y="3" width="18" height="18" rx="2" />
         </svg>
         <div>
-          <p className="text-sm font-sans text-vynl-black font-light">
+          <p className="text-sm font-sans text-vynl-black">
             Drag and drop images here
           </p>
           <p className="text-xs font-sans text-vynl-gray-400 mt-1">JPG, PNG, or WEBP · up to 10MB each · max 4</p>

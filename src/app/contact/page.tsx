@@ -1,5 +1,6 @@
+import { HeroSection } from "@/components/sections/HeroSection";
 import { Container } from "@/components/layout/Container";
-import { Heading, LabelText, BodyText, Rule } from "@/components/ui/Typography";
+import { Heading, LabelText, BodyText } from "@/components/ui/Typography";
 import { PrimaryButton } from "@/components/ui/Buttons";
 import { SUPPORT_EMAIL } from "@/lib/email-config";
 import { pageMetadata } from "@/lib/seo";
@@ -19,24 +20,17 @@ export default function ContactPage() {
   return (
     <>
       {/* ── Page hero ── */}
-      <section className="pt-40 pb-16 bg-vynl-black">
-        <Container>
-          <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-4">
-              <Rule />
-              <LabelText light>Book · Contact</LabelText>
-            </div>
-            <h1 className="font-display font-medium text-vynl-white text-4xl md:text-6xl leading-tight tracking-tight max-w-2xl">
-              Book an{" "}
-              <span className="italic text-vynl-champagne-light">appointment.</span>
-            </h1>
-            <p className="text-base font-sans font-light text-vynl-gray-400 max-w-lg leading-relaxed">
-              Select your service and preferred time below — all powered by
-              Square so your booking is confirmed instantly.
-            </p>
-          </div>
-        </Container>
-      </section>
+      <HeroSection
+        data={{
+          eyebrow: "Book · Contact",
+          title: "Book an",
+          titleAccent: "appointment.",
+          subtitle: 
+            "Select your service and preferred time below — all powered by Square so your booking is confirmed instantly.",
+          colorScheme: "dark",
+        }}
+        variant="compact"
+      />
 
       {/* ── Content ── */}
       <section className="py-20 md:py-28 bg-vynl-white">
@@ -61,7 +55,7 @@ export default function ContactPage() {
                   >
                     Open Booking Page
                   </PrimaryButton>
-                  <p className="text-xs font-sans font-light text-vynl-gray-400 text-center">
+                  <p className="text-xs font-sans text-vynl-gray-500 text-center">
                     You&apos;ll be taken to Square to complete your booking securely.
                   </p>
                 </div>
@@ -69,8 +63,8 @@ export default function ContactPage() {
 
               {/* Recent sets */}
               <div className="flex flex-col gap-6">
-                <p className="font-display italic text-2xl text-vynl-rose-deep">
-                  <span aria-hidden className="not-italic text-vynl-rose mr-2">✿</span>
+                <p className="font-display text-2xl text-vynl-rose-deep">
+                  <span aria-hidden className="text-vynl-rose mr-2">✿</span>
                   Recent sets
                 </p>
                 <PolaroidCollage photos={sitePhotos.contact} layout="row" sizes="(max-width: 1024px) 30vw, 220px" />
@@ -82,7 +76,6 @@ export default function ContactPage() {
               {/* Booking info */}
               <div className="flex flex-col gap-5">
                 <LabelText>Before You Book</LabelText>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <ul className="flex flex-col gap-4">
                   {[
                     "All appointments are online bookings only — no walk-ins.",
@@ -92,7 +85,7 @@ export default function ContactPage() {
                     "We'll always advise on what works best for your nails before we start.",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-vynl-champagne text-xs mt-1 shrink-0">—</span>
+                      <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-vynl-rose-deep" />
                       <BodyText size="sm" className="text-vynl-gray-600">{item}</BodyText>
                     </li>
                   ))}
@@ -102,40 +95,39 @@ export default function ContactPage() {
               {/* Social */}
               <div className="flex flex-col gap-5 pt-6 border-t border-vynl-gray-100">
                 <LabelText>Find Us</LabelText>
-                <div className="w-8 h-px bg-vynl-gray-200" />
                 <div className="flex flex-col gap-3">
                   <a
                     href="https://instagram.com/au.vynl"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm font-sans font-light text-vynl-gray-700 hover:text-vynl-black transition-colors"
+                    className="flex items-center gap-3 text-sm font-sans text-vynl-gray-700 hover:text-vynl-black transition-colors"
                   >
-                    <span className="text-vynl-champagne text-xs">→</span>
+                    <span className="text-vynl-rose-deep text-xs">→</span>
                     @au.vynl
                   </a>
                   <a
                     href="https://instagram.com/vynlacademy"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm font-sans font-light text-vynl-gray-700 hover:text-vynl-black transition-colors"
+                    className="flex items-center gap-3 text-sm font-sans text-vynl-gray-700 hover:text-vynl-black transition-colors"
                   >
-                    <span className="text-vynl-champagne text-xs">→</span>
+                    <span className="text-vynl-rose-deep text-xs">→</span>
                     @vynlacademy
                   </a>
                   <a
                     href="https://tiktok.com/@vynlacademy"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm font-sans font-light text-vynl-gray-700 hover:text-vynl-black transition-colors"
+                    className="flex items-center gap-3 text-sm font-sans text-vynl-gray-700 hover:text-vynl-black transition-colors"
                   >
-                    <span className="text-vynl-champagne text-xs">→</span>
+                    <span className="text-vynl-rose-deep text-xs">→</span>
                     TikTok · @vynlacademy
                   </a>
                   <a
                     href={`mailto:${SUPPORT_EMAIL}`}
-                    className="flex items-center gap-3 text-sm font-sans font-light text-vynl-gray-700 hover:text-vynl-black transition-colors"
+                    className="flex items-center gap-3 text-sm font-sans text-vynl-gray-700 hover:text-vynl-black transition-colors"
                   >
-                    <span className="text-vynl-champagne text-xs">→</span>
+                    <span className="text-vynl-rose-deep text-xs">→</span>
                     {SUPPORT_EMAIL}
                   </a>
                 </div>
@@ -144,17 +136,16 @@ export default function ContactPage() {
               {/* Location */}
               <div className="flex flex-col gap-3 pt-6 border-t border-vynl-gray-100">
                 <LabelText>Location</LabelText>
-                <div className="w-8 h-px bg-vynl-gray-200" />
-                <p className="text-sm font-sans font-light text-vynl-gray-600 leading-relaxed">
+                <p className="text-sm font-sans text-vynl-gray-600 leading-relaxed">
                   Cranebrook, NSW
                 </p>
-                <p className="text-2xs font-sans text-vynl-gray-400 tracking-widest uppercase">
+                <p className="text-2xs font-sans text-vynl-gray-500 tracking-widest uppercase">
                   By appointment only
                 </p>
               </div>
 
               {/* Post-booking instructions */}
-              <div className="bg-vynl-smoke p-6 flex flex-col gap-3">
+              <div className="rounded-3xl bg-vynl-smoke p-6 flex flex-col gap-3">
                 <Heading as="h3" size="xs">After you book</Heading>
                 <BodyText size="sm" muted>
                   Once your booking is confirmed, send your inspo photos via
@@ -163,7 +154,7 @@ export default function ContactPage() {
                     href="https://instagram.com/au.vynl"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-vynl-champagne hover:underline"
+                    className="text-vynl-rose-deep hover:underline"
                   >
                     @au.vynl
                   </a>

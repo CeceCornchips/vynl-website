@@ -2,50 +2,36 @@ import { cn } from "@/lib/utils";
 
 type HeadingLevel = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
-type HeadingSize =
-  | "xs"
-  | "sm"
-  | "md"
-  | "lg"
-  | "xl"
-  | "2xl"
-  | "3xl"
-  | "display"
-  | "hero";
+type HeadingSize = "xs" | "sm" | "md" | "lg" | "section";
 
 interface HeadingProps {
   children: React.ReactNode;
   as?: HeadingLevel;
   size?: HeadingSize;
-  italic?: boolean;
   className?: string;
 }
 
+// One scale for the whole site: every section title is "section", every card
+// title is "xs", and they all share the same weight.
 const sizeMap: Record<HeadingSize, string> = {
-  xs: "text-lg md:text-xl font-semibold leading-snug tracking-tight",
-  sm: "text-xl md:text-2xl font-semibold leading-snug tracking-tight",
-  md: "text-2xl md:text-3xl font-semibold leading-snug tracking-tight",
-  lg: "text-3xl md:text-4xl font-semibold leading-tight tracking-tight",
-  xl: "text-4xl md:text-5xl font-semibold leading-tight tracking-tight",
-  "2xl": "text-5xl md:text-6xl font-medium leading-tight tracking-tight",
-  "3xl": "text-6xl md:text-7xl font-medium leading-[1.05] tracking-tight",
-  display: "text-6xl md:text-8xl font-medium leading-[1.0] tracking-tighter",
-  hero: "text-7xl sm:text-8xl md:text-9xl font-medium leading-[0.95] tracking-tighter",
+  xs: "text-xl leading-snug",
+  sm: "text-2xl leading-snug",
+  md: "text-2xl md:text-3xl leading-snug",
+  lg: "text-3xl md:text-4xl leading-tight",
+  section: "text-4xl md:text-[3.25rem] md:leading-[1.12] leading-tight",
 };
 
 export function Heading({
   children,
   as: Tag = "h2",
   size = "lg",
-  italic = false,
   className,
 }: HeadingProps) {
   return (
     <Tag
       className={cn(
-        "font-display text-balance",
+        "font-display font-medium tracking-tight text-balance",
         sizeMap[size],
-        italic && "italic",
         className
       )}
     >
@@ -77,8 +63,8 @@ export function Subheading({
     <p
       className={cn(
         subSizeMap[size],
-        "font-sans font-light leading-relaxed text-balance",
-        muted ? "text-vynl-gray-500" : "text-current",
+        "font-sans leading-relaxed text-pretty",
+        muted ? "text-vynl-gray-600" : "text-current",
         className
       )}
     >
@@ -108,8 +94,8 @@ export function BodyText({
         size === "sm" && "text-sm",
         size === "base" && "text-base",
         size === "lg" && "text-lg",
-        "font-sans font-light leading-relaxed",
-        muted ? "text-vynl-gray-400" : "text-vynl-gray-600",
+        "font-sans leading-relaxed",
+        muted ? "text-vynl-gray-500" : "text-vynl-gray-600",
         className
       )}
     >
@@ -134,17 +120,12 @@ export function LabelText({
   return (
     <Tag
       className={cn(
-        "text-2xs font-sans font-medium tracking-ultra-wide uppercase",
-        light ? "text-vynl-gray-300" : "text-vynl-champagne",
+        "text-xs font-sans font-semibold tracking-label uppercase",
+        light ? "text-vynl-petal" : "text-vynl-rose-deep",
         className
       )}
     >
       {children}
     </Tag>
   );
-}
-
-// A thin horizontal rule — used between label and heading
-export function Rule({ className }: { className?: string }) {
-  return <div className={cn("w-12 h-px bg-vynl-champagne", className)} />;
 }

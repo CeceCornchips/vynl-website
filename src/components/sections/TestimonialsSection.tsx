@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { TestimonialCardData, SectionMeta } from "@/types";
 import { Container } from "../layout/Container";
-import { Heading, Subheading, LabelText, Rule } from "../ui/Typography";
+import { Heading, Subheading, LabelText } from "../ui/Typography";
 import { TestimonialCard } from "../cards/Cards";
 import { VIEWPORT, staggerContainer, fadeUpVariants } from "@/lib/animations";
 
@@ -20,7 +20,7 @@ export function TestimonialsSection({ meta, testimonials, className }: Testimoni
   return (
     <section
       className={cn(
-        "py-24 md:py-32",
+        "py-20 md:py-28",
         isDark ? "bg-vynl-black" : "bg-vynl-smoke",
         className
       )}
@@ -28,7 +28,7 @@ export function TestimonialsSection({ meta, testimonials, className }: Testimoni
       <Container>
         {/* Header */}
         <motion.div
-          className="mb-16 flex flex-col gap-5 items-center text-center"
+          className="mb-12 md:mb-14 flex flex-col gap-5 items-center text-center"
           variants={staggerContainer(0.1)}
           initial="hidden"
           whileInView="show"
@@ -36,15 +36,13 @@ export function TestimonialsSection({ meta, testimonials, className }: Testimoni
         >
           {meta.label && (
             <motion.div className="flex items-center gap-4 justify-center" variants={fadeUpVariants}>
-              <Rule />
               <LabelText light={isDark}>{meta.label}</LabelText>
-              <Rule />
             </motion.div>
           )}
           <motion.div variants={fadeUpVariants}>
             <Heading
               as="h2"
-              size="xl"
+              size="section"
               className={cn("max-w-xl", isDark && "text-vynl-white")}
             >
               {meta.title}
@@ -53,7 +51,7 @@ export function TestimonialsSection({ meta, testimonials, className }: Testimoni
           {meta.subtitle && (
             <motion.div variants={fadeUpVariants}>
               <Subheading
-                className={cn("max-w-lg", isDark && "text-vynl-gray-400")}
+                className={cn("max-w-lg", isDark && "text-vynl-gray-300")}
               >
                 {meta.subtitle}
               </Subheading>

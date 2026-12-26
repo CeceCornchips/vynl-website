@@ -91,14 +91,14 @@ function PromptCard({ prompt, unlocked }: { prompt: AIPackPrompt; unlocked: bool
       <div className="flex flex-col gap-1">
         <div className="flex items-baseline gap-3">
           <span className="font-display text-3xl text-vynl-rose-deep">{prompt.number}</span>
-          <h4 className="font-display text-2xl text-vynl-black leading-tight">{prompt.title}</h4>
+          <h4 className="font-display font-medium tracking-tight text-2xl text-vynl-black leading-tight">{prompt.title}</h4>
         </div>
         <p className="text-sm text-vynl-gray-500">Use it: {prompt.useIt}</p>
       </div>
 
       <div className="relative rounded-2xl bg-vynl-smoke p-4 md:p-5">
         <div className="flex items-center justify-between gap-3 mb-2">
-          <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Copy and paste</p>
+          <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose-deep">Copy and paste</p>
           {unlocked && (
             <button
               type="button"
@@ -150,7 +150,7 @@ function PromptCard({ prompt, unlocked }: { prompt: AIPackPrompt; unlocked: bool
       </div>
 
       <p className="flex gap-3 text-sm leading-relaxed text-vynl-gray-600">
-        <span className="pt-0.5 text-2xs font-medium tracking-widest uppercase text-vynl-champagne shrink-0">Tip</span>
+        <span className="pt-0.5 text-2xs font-medium tracking-widest uppercase text-vynl-rose-deep shrink-0">Tip</span>
         <span>
           {prompt.tip}
           {prompt.tipLink && (
@@ -234,9 +234,9 @@ export function AIStarterPack() {
       <div className="flex flex-col gap-12 md:gap-14 order-2 lg:order-1">
         <div id="start" className="scroll-mt-28 bg-white rounded-3xl border border-vynl-petal p-5 md:p-7 flex flex-col gap-5">
           <div className="flex flex-col gap-1">
-            <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Before you begin</p>
-            <h3 className="font-display text-3xl text-vynl-black">
-              Start <span className="italic text-vynl-rose-deep">here.</span>
+            <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose-deep">Before you begin</p>
+            <h3 className="font-display font-medium tracking-tight text-3xl text-vynl-black">
+              Start <span className="text-vynl-rose-deep">here.</span>
             </h3>
             <p className="text-sm md:text-base text-vynl-gray-600">Five minutes of set-up, then every prompt sounds like you.</p>
           </div>
@@ -261,9 +261,9 @@ export function AIStarterPack() {
           {AI_PACK_PARTS.map((part) => (
             <li key={part.id} className="flex flex-col gap-5">
               <div className="flex flex-col gap-2 px-1">
-                <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">{part.label}</p>
-                <h3 className="font-display text-3xl md:text-4xl text-vynl-black leading-tight">
-                  {part.title} <span className="italic text-vynl-rose-deep">{part.titleItalic}</span>
+                <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose-deep">{part.label}</p>
+                <h3 className="font-display font-medium tracking-tight text-3xl md:text-4xl text-vynl-black leading-tight">
+                  {part.title} <span className="text-vynl-rose-deep">{part.titleAccent}</span>
                 </h3>
                 <p className="text-sm md:text-base text-vynl-gray-600">{part.intro}</p>
               </div>
@@ -285,10 +285,10 @@ export function AIStarterPack() {
         {unlocked ? (
           <>
             <div className="flex flex-col gap-3">
-              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">
+              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose">
                 {status === "done" ? "You’re in" : "Welcome back"}
               </p>
-              <h3 className="font-display text-3xl leading-tight">
+              <h3 className="font-display font-medium tracking-tight text-3xl leading-tight">
                 {status === "done" ? `Enjoy the pack, ${firstName.trim()}.` : "Your prompts are ready."}
               </h3>
               <p className="text-sm leading-relaxed text-vynl-gray-300">
@@ -303,7 +303,7 @@ export function AIStarterPack() {
               <a
                 href={`${PDF_URL}?download=1`}
                 onClick={() => track("ai_pack_download")}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-vynl-champagne-light px-6 py-3.5 text-sm font-medium text-vynl-black hover:bg-vynl-nude transition-colors"
+                className="inline-flex items-center justify-center gap-2 min-h-[3rem] bg-vynl-petal px-8 py-2 text-xs font-medium uppercase tracking-widest text-vynl-black hover:bg-vynl-rose transition-colors"
               >
                 <Download className="h-4 w-4" aria-hidden /> Download the PDF
               </a>
@@ -311,7 +311,7 @@ export function AIStarterPack() {
                 href="https://claude.ai"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-medium text-vynl-white hover:bg-white/10 transition-colors"
+                className="inline-flex items-center justify-center gap-2 min-h-[3rem] border border-white/30 px-8 py-2 text-xs font-medium uppercase tracking-widest text-vynl-white hover:bg-white/10 transition-colors"
               >
                 Open Claude <ExternalLink className="h-3.5 w-3.5" aria-hidden />
               </a>
@@ -322,10 +322,10 @@ export function AIStarterPack() {
                 onClick={() => track("training_box_click", { from: "ai-pack" })}
                 className="rounded-2xl bg-white/5 border border-white/10 p-5 flex flex-col gap-2 hover:bg-white/10 transition-colors"
               >
-                <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Free live training</p>
+                <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose">Free live training</p>
                 <p className="font-display text-xl">Your first $10K month in 2027</p>
                 <p className="text-sm text-vynl-gray-300">{LIVE_TRAINING.dayLabel}, {LIVE_TRAINING.timeLabel}.</p>
-                <p className="text-sm text-vynl-champagne-light underline underline-offset-4">Save your free seat →</p>
+                <p className="text-sm text-vynl-petal underline underline-offset-4">Save your free seat →</p>
               </Link>
             )}
             <Link
@@ -338,8 +338,8 @@ export function AIStarterPack() {
         ) : (
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
             <div className="flex flex-col gap-2">
-              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Free download</p>
-              <h3 className="font-display text-3xl leading-tight">Get all 10 prompts free</h3>
+              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose">Free download</p>
+              <h3 className="font-display font-medium tracking-tight text-3xl leading-tight">Get all 10 prompts free</h3>
               <p className="text-sm leading-relaxed text-vynl-gray-300">
                 Pop in your name and email and the prompts unlock straight away, with copy buttons and the PDF to keep.
                 We’ll email it to you too.
@@ -393,11 +393,11 @@ export function AIStarterPack() {
               type="submit"
               fullWidth
               disabled={status === "loading"}
-              className="bg-vynl-champagne-light text-vynl-black hover:bg-vynl-nude border-none"
+              className="bg-vynl-petal text-vynl-black hover:bg-vynl-rose border-none"
             >
               {status === "loading" ? "Unlocking…" : "Unlock the free pack"}
             </PrimaryButton>
-            <p className="text-xs leading-relaxed text-vynl-gray-400">
+            <p className="text-xs leading-relaxed text-vynl-gray-300">
               You’ll also join the Vynl Academy waitlist and be the first to hear when doors open. Unsubscribe any time.
               See our{" "}
               <a href="/privacy-policy" className="underline underline-offset-2">privacy policy</a>.

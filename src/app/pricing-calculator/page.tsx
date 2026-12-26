@@ -3,7 +3,7 @@ import { FAQSection } from "@/components/sections/FAQSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { PricingCalculator } from "@/components/calculator/PricingCalculator";
 import { Container } from "@/components/layout/Container";
-import { Heading, LabelText, BodyText, Rule } from "@/components/ui/Typography";
+import { Heading, LabelText, BodyText, Subheading } from "@/components/ui/Typography";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
 import { pricingCalculatorFAQs } from "@/data";
@@ -52,7 +52,7 @@ export default function PricingCalculatorPage() {
         data={{
           eyebrow: "Free tool for nail techs",
           title: "What should you",
-          titleItalic: "really charge?",
+          titleAccent: "really charge?",
           subtitle:
             "Work out your price for a Gel-X set from your real costs, your time and the pay you deserve. Made for Australian nail techs by Vynl Academy.",
           primaryCTA: { label: "Start calculating", href: "#calculator" },
@@ -63,20 +63,19 @@ export default function PricingCalculatorPage() {
       />
 
       {/* ── Calculator ── */}
-      <section id="calculator" className="py-16 md:py-24 bg-vynl-smoke scroll-mt-20">
-        <Container size="xl">
-          <div className="flex flex-col gap-4 mb-10 md:mb-12 max-w-2xl">
+      <section id="calculator" className="py-20 md:py-28 bg-vynl-smoke scroll-mt-20">
+        <Container>
+          <div className="flex flex-col gap-5 mb-12 md:mb-14 max-w-2xl">
             <div className="flex items-center gap-4">
-              <Rule />
               <LabelText>Pricing calculator</LabelText>
             </div>
-            <Heading as="h2" size="xl">
-              Your numbers, <span className="italic text-vynl-rose-deep">your price.</span>
+            <Heading as="h2" size="section">
+              Your numbers, <span className="text-vynl-rose-deep">your price.</span>
             </Heading>
-            <BodyText className="text-vynl-gray-600">
+            <Subheading>
               The example numbers are a starting point. Change each one to match your business and your price
               updates as you type.
-            </BodyText>
+            </Subheading>
           </div>
           <PricingCalculator />
         </Container>
@@ -84,20 +83,18 @@ export default function PricingCalculatorPage() {
 
       {/* ── How it works ── */}
       <section id="how-it-works" className="py-20 md:py-28 bg-vynl-white scroll-mt-20">
-        <Container size="xl">
-          <div className="flex flex-col items-center text-center gap-5 mb-14">
+        <Container>
+          <div className="flex flex-col items-center text-center gap-5 mb-12 md:mb-14">
             <div className="flex items-center gap-4 justify-center">
-              <Rule />
               <LabelText>How it works</LabelText>
-              <Rule />
             </div>
-            <Heading as="h2" size="xl" className="max-w-2xl">
+            <Heading as="h2" size="section" className="max-w-2xl">
               A price built from the bottom up
             </Heading>
-            <BodyText className="max-w-xl text-vynl-gray-600">
+            <Subheading className="max-w-xl">
               Most new techs copy the salon down the road. This works the other way: it starts with what a set
               costs you, then adds the pay you need.
-            </BodyText>
+            </Subheading>
           </div>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
             {STEPS.map((step, i) => (
@@ -127,7 +124,7 @@ export default function PricingCalculatorPage() {
       <CTASection
         label="Vynl Academy"
         title="Learn the whole system,"
-        titleItalic="not just the price."
+        titleAccent="not just the price."
         subtitle="Pricing, content, booking and the AI tools that run a fully booked Gel-X studio. Vynl Academy opens in the New Year."
         primaryCTA={{ label: "Explore the Academy", href: "/academy" }}
         secondaryCTA={{ label: "Join the waitlist", href: "/academy#waitlist" }}

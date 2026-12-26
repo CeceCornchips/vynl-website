@@ -14,7 +14,7 @@ interface SectionProps {
 const spacingMap = {
   sm: "py-12 md:py-16",
   md: "py-16 md:py-24",
-  lg: "py-24 md:py-32",
+  lg: "py-20 md:py-28",
   xl: "py-32 md:py-40",
 };
 
