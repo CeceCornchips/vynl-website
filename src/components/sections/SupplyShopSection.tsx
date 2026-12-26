@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import type { ProductCardData, SectionMeta, WaitlistFormConfig } from "@/types";
 import { Container } from "../layout/Container";
 import { Grid } from "../layout/Grid";
-import { Heading, Subheading, LabelText, BodyText, Rule } from "../ui/Typography";
+import { Heading, Subheading, LabelText, BodyText } from "../ui/Typography";
 import { ProductCard } from "../cards/Cards";
 import { WaitlistForm } from "../forms/Forms";
 
@@ -17,17 +17,15 @@ export function SupplyShopSection({
   meta, products, waitlistConfig, className,
 }: SupplyShopSectionProps) {
   return (
-    <section className={cn("py-24 md:py-32 bg-vynl-smoke", className)}>
+    <section className={cn("py-20 md:py-28 bg-vynl-smoke", className)}>
       <Container>
         <div className="mb-16 flex flex-col gap-5 items-center text-center">
           {meta.label && (
             <div className="flex items-center gap-4 justify-center">
-              <Rule />
               <LabelText>{meta.label}</LabelText>
-              <Rule />
             </div>
           )}
-          <Heading as="h2" size="2xl" className="max-w-3xl">
+          <Heading as="h2" size="section" className="max-w-3xl">
             {meta.title}
           </Heading>
           {meta.subtitle && (

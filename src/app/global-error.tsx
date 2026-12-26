@@ -28,15 +28,15 @@ export default function GlobalError({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0A0A0A",
-          color: "#FAFAF8",
+          background: "#0A0A0B",
+          color: "#FFFFFF",
           fontFamily: "Georgia, serif",
           textAlign: "center",
           padding: 24,
         }}
       >
         <div>
-          <p style={{ letterSpacing: "0.3em", fontSize: 12, color: "#C9A96E" }}>VYNL</p>
+          <p style={{ letterSpacing: "0.3em", fontSize: 12, color: "#F2A9BD" }}>VYNL</p>
           <h1 style={{ fontWeight: 400, fontSize: 32, margin: "16px 0" }}>Something went wrong.</h1>
           <p style={{ color: "#999", fontFamily: "system-ui, sans-serif", fontSize: 14 }}>
             We&rsquo;ve been notified and are looking into it.
@@ -47,7 +47,7 @@ export default function GlobalError({
               marginTop: 24,
               padding: "12px 28px",
               background: "transparent",
-              color: "#FAFAF8",
+              color: "#FFFFFF",
               border: "1px solid #444",
               cursor: "pointer",
               letterSpacing: "0.2em",

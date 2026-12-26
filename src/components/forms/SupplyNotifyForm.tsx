@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { EASE } from "@/lib/animations";
 import { getVisitSource } from "@/lib/visit-source";
+import { cn } from "@/lib/utils";
+import { PetalButton } from "../ui/Buttons";
+import { inputBoxClass } from "./Forms";
 import { isEmail } from "@/lib/spam-guard";
 
 const GENERIC_ERROR = "Something went wrong. Please try again.";
@@ -70,7 +73,7 @@ export function SupplyNotifyForm() {
               height="28"
               viewBox="0 0 28 28"
               fill="none"
-              className="text-vynl-champagne"
+              className="text-vynl-rose"
             >
               <circle cx="14" cy="14" r="13" stroke="currentColor" strokeWidth="1" />
               <path
@@ -80,7 +83,7 @@ export function SupplyNotifyForm() {
                 strokeLinecap="square"
               />
             </svg>
-            <p className="text-sm font-sans font-light text-vynl-gray-300">
+            <p className="text-sm font-sans text-vynl-gray-300">
               You&apos;re on the list! We&apos;ll be in touch.
             </p>
           </motion.div>
@@ -96,7 +99,7 @@ export function SupplyNotifyForm() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="flex flex-col sm:flex-row gap-0 w-full"
+              className="flex flex-col sm:flex-row gap-3 w-full"
             >
               <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
                 <label htmlFor="supply-hp">Leave this empty</label>
@@ -113,26 +116,9 @@ export function SupplyNotifyForm() {
                 onChange={(e) => { setEmail(e.target.value); if (status === "invalid") setStatus("idle"); }}
                 placeholder="your@email.com"
                 disabled={status === "loading"}
-                className={`
-                  flex-1 bg-transparent border px-5 py-4
-                  text-sm font-sans font-light text-vynl-white placeholder:text-vynl-gray-600
-                  focus:outline-none transition-colors duration-300
-                  sm:border-r-0 disabled:opacity-50
-                  ${status === "invalid" ? "border-red-400/60" : "border-white/20 focus:border-vynl-champagne/60"}
-                `}
+                className={cn(inputBoxClass, "flex-1", status === "invalid" && "border-red-400")}
               />
-              <button
-                type="submit"
-                disabled={status === "loading"}
-                className="
-                  shrink-0 px-8 py-4 bg-vynl-champagne-light text-vynl-black
-                  text-xs font-sans font-medium tracking-widest uppercase
-                  hover:bg-vynl-nude transition-colors duration-300
-                  disabled:opacity-60 disabled:cursor-not-allowed
-                  active:scale-[0.97] active:duration-75
-                  border border-vynl-champagne-light
-                "
-              >
+              <PetalButton type="submit" disabled={status === "loading"} className="shrink-0">
                 {status === "loading" ? (
                   <span className="inline-flex items-center gap-2">
                     <svg className="animate-spin h-3 w-3" viewBox="0 0 24 24" fill="none">
@@ -144,7 +130,7 @@ export function SupplyNotifyForm() {
                 ) : (
                   "Notify Me"
                 )}
-              </button>
+              </PetalButton>
             </form>
 
             {status === "invalid" && (
@@ -153,7 +139,7 @@ export function SupplyNotifyForm() {
               </p>
             )}
             {status === "duplicate" && (
-              <p className="text-xs font-sans text-vynl-champagne text-center sm:text-left">
+              <p className="text-xs font-sans text-vynl-rose text-center sm:text-left">
                 You&apos;re already on the list!
               </p>
             )}

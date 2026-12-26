@@ -23,7 +23,7 @@ const MAX_PHOTOS = 40;
 const MAX_SIDE = 1800;
 
 const button =
-  "inline-flex h-11 items-center justify-center gap-2 px-5 text-2xs font-medium uppercase tracking-[0.16em] transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex h-11 items-center justify-center gap-2 px-5 text-2xs font-medium uppercase tracking-label transition-colors disabled:cursor-not-allowed disabled:opacity-40";
 const darkButton = cn(button, "bg-vynl-black text-white hover:bg-vynl-gray-800");
 const lightButton = cn(button, "border border-vynl-black/15 bg-white text-vynl-black hover:border-vynl-black/40");
 const iconButton =
@@ -139,7 +139,7 @@ function SignIn({ expired, onSignedIn }: { expired: boolean; onSignedIn: () => v
 
   return (
     <div className="mx-auto max-w-md space-y-5 bg-white p-8 shadow-sm">
-      <h2 className="font-display text-2xl text-vynl-black">Sign in to edit your photos</h2>
+      <h2 className="font-display font-medium tracking-tight text-2xl text-vynl-black">Sign in to edit your photos</h2>
       {expired && <p className="text-sm text-red-700">That sign-in link has expired. Send a new one.</p>}
       {sentTo ? (
         <p className="text-sm text-vynl-gray-600">
@@ -332,7 +332,7 @@ function Editor({ onSignedOut }: { onSignedOut: () => void }) {
           {dirty && (
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 text-2xs uppercase tracking-[0.16em] text-vynl-gray-500 hover:text-vynl-black"
+              className="inline-flex items-center gap-1.5 text-2xs uppercase tracking-label text-vynl-gray-500 hover:text-vynl-black"
               onClick={() => {
                 setPhotos(saved);
                 setMessage(null);
@@ -375,7 +375,7 @@ function Editor({ onSignedOut }: { onSignedOut: () => void }) {
                 <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover" />
                 <span className="absolute left-2 top-2 rounded-full bg-vynl-black/75 px-2.5 py-0.5 text-2xs text-white">{i + 1}</span>
                 {isMain && (
-                  <span className="absolute right-2 top-2 rounded-full bg-vynl-champagne px-2.5 py-0.5 text-2xs text-vynl-black">
+                  <span className="absolute right-2 top-2 rounded-full bg-vynl-rose px-2.5 py-0.5 text-2xs text-vynl-black">
                     Big photo
                   </span>
                 )}
@@ -391,7 +391,7 @@ function Editor({ onSignedOut }: { onSignedOut: () => void }) {
                   <div className="flex gap-1">
                     <button
                       type="button"
-                      className={cn(iconButton, isMain && "bg-vynl-champagne hover:bg-vynl-champagne")}
+                      className={cn(iconButton, isMain && "bg-vynl-rose hover:bg-vynl-rose")}
                       onClick={() => makeMain(i)}
                       aria-pressed={isMain}
                       aria-label={`Use photo ${i + 1} as the big photo on the Nails page`}
@@ -462,9 +462,9 @@ function EditPhotos() {
         />
         <div className="relative mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4">
           <div className="max-w-2xl">
-            <p className="text-2xs uppercase tracking-[0.24em] text-vynl-champagne">Your website</p>
+            <p className="text-2xs uppercase tracking-label text-vynl-rose">Your website</p>
             <h1 className="mt-2 font-display text-4xl text-white sm:text-5xl">
-              Edit your <span className="italic text-vynl-champagne-light">photos</span>
+              Edit your <span className="text-vynl-petal">photos</span>
             </h1>
             {signedIn && (
               <p className="mt-3 text-sm text-white/70">
@@ -477,7 +477,7 @@ function EditPhotos() {
             )}
           </div>
           {signedIn && (
-            <button type="button" onClick={signOut} className="text-2xs uppercase tracking-[0.16em] text-white/60 hover:text-white">
+            <button type="button" onClick={signOut} className="text-2xs uppercase tracking-label text-white/60 hover:text-white">
               Sign out
             </button>
           )}

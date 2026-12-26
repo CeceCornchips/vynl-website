@@ -6,7 +6,7 @@ import { track } from "@vercel/analytics";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PrimaryButton } from "../ui/Buttons";
-import { LabelText, Rule } from "../ui/Typography";
+import { LabelText } from "../ui/Typography";
 import { getVisitSource } from "@/lib/visit-source";
 
 /**
@@ -14,8 +14,8 @@ import { getVisitSource } from "@/lib/visit-source";
  * three freebies, so a visitor makes one decision instead of three.
  *
  * Styled exactly like the pricing calculator (her pick, 15 Dec 2026): its
- * black top section with the blush glow (serif heading, petal italic, gold
- * rule), then its blush section with a white petal-bordered card, the
+ * black top section with the blush glow (serif heading, petal
+ * accent), then its blush section with a white petal-bordered card, the
  * calculator's fields and the petal "Start calculating" button.
  *
  * Visitors sign up with their first name, last name and email (saved as a lead
@@ -55,7 +55,7 @@ const TOOLS = [
 /** The calculator's field label and box. */
 const fieldLabel = "text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-600";
 const inputClass =
-  "w-full rounded-xl border bg-white px-4 py-3 text-base font-sans text-vynl-black placeholder:text-vynl-gray-300 focus:outline-none focus:border-vynl-black transition-colors";
+  "w-full rounded-xl border bg-white px-4 py-3 text-base font-sans text-vynl-black placeholder:text-vynl-gray-400 focus:outline-none focus:border-vynl-black transition-colors";
 
 /** The calculator's petal "Start calculating" button. */
 const petalButton = "bg-vynl-petal text-vynl-black hover:bg-vynl-rose border-none btn-shimmer";
@@ -144,27 +144,26 @@ export function StarterKit() {
           </p>
           <div className="flex flex-col gap-6 pt-14">
             <div className="flex items-center gap-4">
-              <Rule className="w-8" />
               <LabelText light>{unlocked ? (done ? "You’re in" : "Welcome back") : "Free for nail techs"}</LabelText>
             </div>
-            <h1 className="font-display font-medium text-vynl-white text-balance leading-[1.0] tracking-tighter text-4xl md:text-5xl">
+            <h1 className="font-display font-medium text-vynl-white text-balance leading-[1.05] tracking-tight text-[2.5rem] md:text-5xl lg:text-6xl">
               {unlocked ? (
                 done ? (
                   <>
-                    Start here, <span className="italic text-vynl-petal">{firstName.trim()}.</span>
+                    Start here, <span className="text-vynl-petal">{firstName.trim()}.</span>
                   </>
                 ) : (
                   <>
-                    Your kit is <span className="italic text-vynl-petal">ready.</span>
+                    Your kit is <span className="text-vynl-petal">ready.</span>
                   </>
                 )
               ) : (
                 <>
-                  Your free <span className="italic text-vynl-petal">starter kit.</span>
+                  Your free <span className="text-vynl-petal">starter kit.</span>
                 </>
               )}
             </h1>
-            <p className="text-base md:text-lg font-sans font-light text-vynl-gray-300 leading-relaxed">
+            <p className="text-base md:text-lg font-sans text-vynl-gray-100 leading-relaxed">
               {!unlocked
                 ? "Three tools from my Gel-X studio to yours. One sign-up, all three."
                 : done

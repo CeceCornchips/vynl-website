@@ -5,7 +5,7 @@ import { cn, schemeClasses } from "@/lib/utils";
 import type { FeatureCardData, SectionMeta } from "@/types";
 import { Container } from "../layout/Container";
 import { Grid } from "../layout/Grid";
-import { Heading, Subheading, LabelText, Rule } from "../ui/Typography";
+import { Heading, Subheading, LabelText } from "../ui/Typography";
 import { FeatureCard } from "../cards/Cards";
 import { EASE, VIEWPORT, staggerContainer, fadeUpVariants } from "@/lib/animations";
 
@@ -24,13 +24,13 @@ export function FeatureSection({
 
   return (
     <section
-      className={cn(schemeClasses(meta.colorScheme ?? "light"), "py-24 md:py-32", className)}
+      className={cn(schemeClasses(meta.colorScheme ?? "light"), "py-20 md:py-28", className)}
     >
       <Container>
         {/* Section header — staggered reveal */}
         <motion.div
           className={cn(
-            "mb-16 flex flex-col gap-5",
+            "mb-12 md:mb-14 flex flex-col gap-5",
             meta.align === "center" && "items-center text-center",
             meta.align === "right" && "items-end text-right"
           )}
@@ -41,14 +41,13 @@ export function FeatureSection({
         >
           {meta.label && (
             <motion.div className="flex items-center gap-4" variants={fadeUpVariants}>
-              <Rule />
               <LabelText light={isDark}>{meta.label}</LabelText>
             </motion.div>
           )}
           <motion.div variants={fadeUpVariants}>
             <Heading
               as="h2"
-              size="2xl"
+              size="section"
               className={cn("max-w-2xl", isDark && "text-vynl-white")}
             >
               {meta.title}
@@ -57,7 +56,7 @@ export function FeatureSection({
           {meta.subtitle && (
             <motion.div variants={fadeUpVariants}>
               <Subheading
-                className={cn("max-w-xl", isDark && "text-vynl-gray-400")}
+                className={cn("max-w-xl", isDark && "text-vynl-gray-300")}
               >
                 {meta.subtitle}
               </Subheading>

@@ -20,7 +20,7 @@ export default function SupplyPage() {
         <div
           className="supply-blob-1 absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full opacity-[0.12]"
           style={{
-            background: "radial-gradient(circle, rgba(201,169,110,1) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(248,220,227,1) 0%, transparent 70%)",
             filter: "blur(72px)",
           }}
         />
@@ -36,7 +36,7 @@ export default function SupplyPage() {
         <div
           className="supply-blob-3 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-[0.04]"
           style={{
-            background: "radial-gradient(circle, rgba(255,240,200,1) 0%, transparent 65%)",
+            background: "radial-gradient(circle, rgba(255,235,241,1) 0%, transparent 65%)",
             filter: "blur(60px)",
           }}
         />
@@ -56,9 +56,9 @@ export default function SupplyPage() {
 
         {/* Badge */}
         <AnimatedSection delay={0.05}>
-          <div className="inline-flex items-center gap-2.5 border border-vynl-champagne/25 bg-vynl-champagne/5 px-5 py-2 mb-10">
-            <span className="w-1.5 h-1.5 rounded-full bg-vynl-champagne animate-pulse" />
-            <span className="text-2xs font-sans text-vynl-champagne tracking-ultra-wide uppercase">
+          <div className="inline-flex items-center gap-2.5 border border-vynl-rose/25 bg-vynl-rose/5 px-5 py-2 mb-10">
+            <span className="w-1.5 h-1.5 rounded-full bg-vynl-rose animate-pulse" />
+            <span className="text-xs font-sans font-semibold text-vynl-petal tracking-label uppercase">
               Coming Soon
             </span>
           </div>
@@ -66,35 +66,30 @@ export default function SupplyPage() {
 
         {/* Main headline */}
         <AnimatedSection delay={0.1}>
-          <h1 className="font-display font-medium text-vynl-white tracking-tighter leading-[0.92] text-balance mb-0">
-            <span className="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl">
+          <h1 className="font-display font-medium text-vynl-white tracking-tight leading-[1.05] text-balance text-[2.5rem] sm:text-6xl md:text-7xl lg:text-8xl">
+            <span className="block">
               Supply
             </span>
-            <span className="block text-5xl sm:text-6xl md:text-7xl lg:text-8xl italic text-vynl-champagne-light mt-1">
+            <span className="block text-vynl-petal">
               Drop.
             </span>
           </h1>
         </AnimatedSection>
 
-        {/* Divider rule */}
-        <AnimatedSection delay={0.18}>
-          <div className="w-12 h-px bg-vynl-champagne/40 my-10" />
-        </AnimatedSection>
-
         {/* Subtext */}
         <AnimatedSection delay={0.22}>
-          <p className="text-base md:text-lg font-sans font-light text-vynl-gray-400 max-w-sm leading-relaxed mb-12">
+          <p className="text-base md:text-lg font-sans text-vynl-gray-100 max-w-sm leading-relaxed mt-7 mb-10">
             Carefully curated nail supplies and tools,
             built by a working nail artist.{" "}
-            <span className="text-vynl-gray-300">Coming soon to Vynl.</span>
+            Coming soon to Vynl.
           </p>
         </AnimatedSection>
 
         {/* Email capture */}
         <AnimatedSection delay={0.3} className="w-full max-w-md">
-          <div className="flex flex-col gap-3">
+          <div id="waitlist" className="flex scroll-mt-28 flex-col gap-3">
             <SupplyNotifyForm />
-            <p className="text-2xs font-sans text-vynl-gray-700 tracking-widest">
+            <p className="text-xs font-sans text-vynl-gray-300">
               No spam. Just an alert when the drop happens.
             </p>
           </div>
@@ -105,7 +100,7 @@ export default function SupplyPage() {
       {/* ── Bottom tag ───────────────────────────────────────────────────── */}
       <AnimatedSection delay={0.4}>
         <footer className="relative z-10 py-8 border-t border-white/5">
-          <p className="text-center text-2xs font-sans text-vynl-gray-700 tracking-ultra-wide uppercase">
+          <p className="text-center text-xs font-sans text-vynl-gray-300">
             Vynl Supply · Tools built for artists who give a damn
           </p>
         </footer>

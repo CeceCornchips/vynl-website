@@ -541,7 +541,7 @@ function HelpTip({ id, field, title, children }: { id: string; field: string; ti
           setPinned((p) => !p);
         }}
         className={cn(
-          "-m-1.5 rounded-full p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vynl-champagne",
+          "-m-1.5 rounded-full p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vynl-rose",
           open ? "text-vynl-black" : "text-vynl-gray-500 hover:text-vynl-black"
         )}
       >
@@ -569,7 +569,7 @@ function HelpTip({ id, field, title, children }: { id: string; field: string; ti
             type="button"
             onClick={close}
             aria-label="Close"
-            className="-m-1.5 shrink-0 rounded-full p-1.5 text-vynl-gray-500 hover:text-vynl-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vynl-champagne"
+            className="-m-1.5 shrink-0 rounded-full p-1.5 text-vynl-gray-500 hover:text-vynl-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vynl-rose"
           >
             <svg aria-hidden width="14" height="14" viewBox="0 0 14 14" fill="none">
               <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -627,12 +627,12 @@ function NumberField({
 // ── Breakdown bar ────────────────────────────────────────────────────────────
 
 const SEGMENTS = [
-  { key: "pay", label: "Your pay", color: "bg-vynl-champagne" },
-  { key: "profit", label: "Business profit", color: "bg-vynl-rose" },
-  { key: "overhead", label: "Rent and monthly costs", color: "bg-vynl-gray-300" },
-  { key: "product", label: "Product", color: "bg-vynl-petal" },
-  { key: "fees", label: "Card fees", color: "bg-vynl-gray-500" },
-  { key: "gst", label: "GST", color: "bg-vynl-nude" },
+  { key: "pay", label: "Your pay", color: "bg-vynl-rose" },
+  { key: "profit", label: "Business profit", color: "bg-vynl-petal" },
+  { key: "overhead", label: "Rent and monthly costs", color: "bg-vynl-gray-400" },
+  { key: "product", label: "Product", color: "bg-vynl-white" },
+  { key: "fees", label: "Card fees", color: "bg-vynl-gray-300" },
+  { key: "gst", label: "GST", color: "bg-vynl-rose-deep" },
 ] as const;
 
 // ── Main component ───────────────────────────────────────────────────────────
@@ -683,7 +683,7 @@ export function PricingCalculator() {
             <legend className="sr-only">{group.title}</legend>
             <div className="flex items-baseline gap-3 mb-1">
               <span className="font-display text-2xl text-vynl-rose-deep">0{gi + 1}</span>
-              <h3 className="font-display text-2xl text-vynl-black">{group.title}</h3>
+              <h3 className="font-display font-medium tracking-tight text-2xl text-vynl-black">{group.title}</h3>
             </div>
             <p className="text-sm text-vynl-gray-500 mb-6">{group.intro}</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
@@ -723,7 +723,7 @@ export function PricingCalculator() {
                       aria-hidden
                       className={cn(
                         "relative h-6 w-11 rounded-full transition-colors",
-                        gst ? "bg-vynl-champagne" : "bg-vynl-gray-200"
+                        gst ? "bg-vynl-rose" : "bg-vynl-gray-200"
                       )}
                     >
                       <span
@@ -750,9 +750,9 @@ export function PricingCalculator() {
         ref={resultsRef}
         className="flex flex-col gap-6 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-28 scroll-mt-28"
       >
-        <div className="bg-vynl-black text-vynl-white rounded-3xl p-6 md:p-8 lg:p-7 flex flex-col gap-7 lg:gap-5 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#4C4945_transparent]">
+        <div className="bg-vynl-black text-vynl-white rounded-3xl p-6 md:p-8 lg:p-7 flex flex-col gap-7 lg:gap-5 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#4B4849_transparent]">
           <div className="flex flex-col gap-2">
-            <LabelText>Charge at least</LabelText>
+            <LabelText light>Charge at least</LabelText>
             <p className="font-display text-7xl md:text-8xl lg:text-7xl leading-none" aria-live="polite">
               {formatAUD(result.price)}
             </p>
@@ -882,7 +882,7 @@ export function PricingCalculator() {
         aria-hidden={!showBar}
         tabIndex={showBar ? 0 : -1}
       >
-        <span className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Your price</span>
+        <span className="text-2xs font-medium tracking-widest uppercase text-vynl-rose">Your price</span>
         <span className="flex items-center gap-3">
           <span className="font-display text-2xl">{formatAUD(result.price)}</span>
           <span className="text-xs text-vynl-gray-300">See breakdown ↓</span>
@@ -934,7 +934,7 @@ function EmailNumbersForm({ inputs, price }: { inputs: PricingInputs; price: num
   if (status === "success") {
     return (
       <div className="bg-white rounded-3xl border border-vynl-petal p-6 md:p-8 flex flex-col gap-2">
-        <h3 className="font-display text-2xl text-vynl-black">
+        <h3 className="font-display font-medium tracking-tight text-2xl text-vynl-black">
           {emailed ? "Sent" : "You’re on the list"}{name.trim() ? `, ${name.trim()}` : ""}.
         </h3>
         <p className="text-sm leading-relaxed text-vynl-gray-600">
@@ -953,7 +953,7 @@ function EmailNumbersForm({ inputs, price }: { inputs: PricingInputs; price: num
       className="relative bg-white rounded-3xl border border-vynl-petal p-6 md:p-8 grid grid-cols-1 xl:grid-cols-2 gap-6 xl:gap-10 items-center"
     >
       <div className="flex flex-col gap-2">
-        <h3 className="font-display text-2xl md:text-3xl text-vynl-black">Email me my numbers</h3>
+        <h3 className="font-display font-medium tracking-tight text-2xl md:text-3xl text-vynl-black">Email me my numbers</h3>
         <p className="text-sm md:text-base leading-relaxed text-vynl-gray-600">
           Get your price and breakdown in your inbox to keep, plus a few pricing tips from Vynl Academy.
         </p>

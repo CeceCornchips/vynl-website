@@ -97,20 +97,20 @@ const STEP_LABELS = ["Service", "Details", "Inspo", "Payment", "Confirmation"] a
 
 function StepIndicator({ current }: { current: number }) {
   return (
-    <div className="flex items-center gap-0 mb-10">
+    <div className="mb-10 flex items-center">
       {STEP_LABELS.map((label, i) => {
         const step = i + 1;
         const done = step < current;
         const active = step === current;
         return (
-          <div key={label} className="flex items-center">
+          <div key={label} className={cn("flex items-center", i < STEP_LABELS.length - 1 && "flex-1 sm:flex-none")}>
             <div className="flex flex-col items-center gap-1.5">
               <div
                 className={cn(
                   "w-7 h-7 rounded-full flex items-center justify-center text-2xs font-sans font-medium transition-all",
                   done && "bg-vynl-black text-vynl-white",
-                  active && "bg-vynl-champagne-light text-vynl-black ring-2 ring-vynl-champagne ring-offset-2",
-                  !done && !active && "bg-vynl-gray-100 text-vynl-gray-400"
+                  active && "bg-vynl-petal text-vynl-black ring-2 ring-vynl-rose ring-offset-2",
+                  !done && !active && "bg-vynl-gray-100 text-vynl-gray-500"
                 )}
               >
                 {done ? (
@@ -124,7 +124,7 @@ function StepIndicator({ current }: { current: number }) {
               <span
                 className={cn(
                   "text-2xs font-sans tracking-widest uppercase hidden sm:block",
-                  active ? "text-vynl-black font-medium" : "text-vynl-gray-400"
+                  active ? "text-vynl-black font-medium" : "text-vynl-gray-500"
                 )}
               >
                 {label}
@@ -133,7 +133,7 @@ function StepIndicator({ current }: { current: number }) {
             {i < STEP_LABELS.length - 1 && (
               <div
                 className={cn(
-                  "h-px w-12 sm:w-16 mx-2 mb-5 transition-colors",
+                  "mx-2 h-px flex-1 transition-colors sm:mb-5 sm:w-16 sm:flex-none",
                   done ? "bg-vynl-black" : "bg-vynl-gray-200"
                 )}
               />
@@ -182,7 +182,7 @@ function TextInput({
       placeholder={placeholder}
       required={required}
       className={cn(
-        "w-full px-4 py-3 text-sm font-sans font-light text-vynl-black bg-vynl-white",
+        "w-full px-4 py-3 text-sm font-sans text-vynl-black bg-vynl-white",
         "border border-vynl-gray-200 rounded-none outline-none",
         "placeholder:text-vynl-gray-400",
         "focus:border-vynl-black transition-colors"
@@ -247,7 +247,7 @@ function CalendarPicker({
     <div className="border border-vynl-gray-200 bg-vynl-white select-none relative overflow-hidden">
       {loadingAvailability && (
         <div className="absolute inset-0 bg-vynl-white/80 flex items-center justify-center z-10 pointer-events-none">
-          <svg className="animate-spin w-5 h-5 text-vynl-gray-400" viewBox="0 0 24 24" fill="none">
+          <svg className="animate-spin w-5 h-5 text-vynl-gray-500" viewBox="0 0 24 24" fill="none">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
           </svg>
@@ -292,7 +292,7 @@ function CalendarPicker({
         {DAY_LABELS.map((d) => (
           <div
             key={d}
-            className="text-center text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-400 py-1"
+            className="text-center text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-500 py-1"
           >
             {d}
           </div>
@@ -323,7 +323,7 @@ function CalendarPicker({
                 isUnavailable && "text-vynl-gray-300 cursor-not-allowed line-through",
                 isSelected && "bg-vynl-black text-vynl-white font-medium",
                 !isDisabled && !isSelected && "text-vynl-black hover:bg-vynl-smoke",
-                isToday && !isSelected && !isDisabled && "text-vynl-champagne font-medium underline underline-offset-2"
+                isToday && !isSelected && !isDisabled && "text-vynl-rose-deep font-medium underline underline-offset-2"
               )}
             >
               {day}
@@ -338,7 +338,7 @@ function CalendarPicker({
           <button
             type="button"
             onClick={() => onChange("")}
-            className="text-2xs font-sans text-vynl-gray-400 hover:text-vynl-black transition-colors"
+            className="text-2xs font-sans text-vynl-gray-500 hover:text-vynl-black transition-colors"
           >
             Clear
           </button>
@@ -399,10 +399,10 @@ function ServiceStep({
                 "mt-0.5 shrink-0 transition-all",
                 isAddon
                   ? cn("w-4 h-4 border-2 flex items-center justify-center",
-                      isSelected ? "border-vynl-champagne bg-vynl-champagne" : "border-vynl-gray-300"
+                      isSelected ? "border-vynl-rose bg-vynl-rose" : "border-vynl-gray-300"
                     )
                   : cn("w-4 h-4 rounded-full border-2 flex items-center justify-center",
-                      isSelected ? "border-vynl-champagne" : "border-vynl-gray-300"
+                      isSelected ? "border-vynl-rose" : "border-vynl-gray-300"
                     )
               )}
             >
@@ -412,7 +412,7 @@ function ServiceStep({
                 </svg>
               )}
               {!isAddon && isSelected && (
-                <div className="w-2 h-2 rounded-full bg-vynl-champagne" />
+                <div className="w-2 h-2 rounded-full bg-vynl-rose" />
               )}
             </div>
             <div className="flex flex-col gap-0.5">
@@ -420,22 +420,22 @@ function ServiceStep({
                 {service.name}
               </span>
               {service.description && (
-                <span className={cn("text-xs font-sans font-light leading-relaxed", isSelected ? "text-vynl-gray-300" : "text-vynl-gray-500")}>
+                <span className={cn("text-xs font-sans leading-relaxed", isSelected ? "text-vynl-gray-300" : "text-vynl-gray-500")}>
                   {service.description}
                 </span>
               )}
               <div className="flex items-center gap-3 mt-0.5">
                 {service.price_cents > 0 && (
-                  <span className={cn("text-xs font-sans font-medium", isSelected ? "text-vynl-champagne-light" : "text-vynl-black")}>
+                  <span className={cn("text-xs font-sans font-medium", isSelected ? "text-vynl-petal" : "text-vynl-black")}>
                     {formatCents(service.price_cents)}
                   </span>
                 )}
                 {service.price_cents === 0 && (
-                  <span className={cn("text-xs font-sans font-light italic", isSelected ? "text-vynl-gray-300" : "text-vynl-gray-400")}>
+                  <span className={cn("text-xs font-sans", isSelected ? "text-vynl-gray-300" : "text-vynl-gray-500")}>
                     Price on consultation
                   </span>
                 )}
-                <span className="text-2xs font-sans tracking-widest uppercase text-vynl-gray-400">
+                <span className="text-2xs font-sans tracking-widest uppercase text-vynl-gray-500">
                   {minutesToDuration(service.duration_minutes)}
                 </span>
               </div>
@@ -449,8 +449,8 @@ function ServiceStep({
   return (
     <div className="flex flex-col gap-10">
       <div>
-        <h2 className="font-display text-2xl text-vynl-black mb-2">Select your service</h2>
-        <p className="text-sm font-sans text-vynl-gray-500 font-light leading-relaxed">
+        <h2 className="font-display font-medium tracking-tight text-2xl text-vynl-black mb-2">Select your service</h2>
+        <p className="text-sm font-sans text-vynl-gray-500 leading-relaxed">
           Choose a nail service, then add any optional extras below.
         </p>
       </div>
@@ -464,7 +464,7 @@ function ServiceStep({
       )}
 
       {servicesError && (
-        <p className="text-sm font-sans text-red-500 bg-red-50 px-4 py-3 border border-red-100">
+        <p className="text-sm font-sans text-red-700 bg-red-50 px-4 py-3 border border-red-100">
           {servicesError}
         </p>
       )}
@@ -473,12 +473,12 @@ function ServiceStep({
         <div className="flex flex-col gap-6">
           {/* Nail Services */}
           <div>
-            <p className="text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-400 mb-3">
+            <p className="text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-500 mb-3">
               Nail Services
             </p>
             <div className="flex flex-col gap-2.5">
               {nailServices.length === 0 && (
-                <p className="text-sm text-vynl-gray-400">No services available.</p>
+                <p className="text-sm text-vynl-gray-500">No services available.</p>
               )}
               {nailServices.map((service) => (
                 <ServiceCard
@@ -493,10 +493,10 @@ function ServiceStep({
           {/* Add Ons */}
           {addons.length > 0 && (
             <div>
-              <p className="text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-400 mb-1">
+              <p className="text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-500 mb-1">
                 Add Ons
               </p>
-              <p className="text-xs font-sans text-vynl-gray-400 mb-3">
+              <p className="text-xs font-sans text-vynl-gray-500 mb-3">
                 Optional extras — select as many as you like.
               </p>
               <div className="flex flex-col gap-2">
@@ -516,7 +516,7 @@ function ServiceStep({
 
       {selectedAddons.length > 0 && (
         <div className="bg-vynl-smoke border border-vynl-gray-100 p-4 flex flex-wrap gap-2">
-          <span className="text-2xs font-sans tracking-widest uppercase text-vynl-gray-400 w-full mb-1">
+          <span className="text-2xs font-sans tracking-widest uppercase text-vynl-gray-500 w-full mb-1">
             Selected add-ons
           </span>
           {selectedAddons.map((a) => (
@@ -525,7 +525,7 @@ function ServiceStep({
               <button
                 type="button"
                 onClick={() => onToggleAddon(a)}
-                className="hover:text-vynl-champagne-light transition-colors"
+                className="hover:text-vynl-petal transition-colors"
                 aria-label={`Remove ${a.name}`}
               >
                 ×
@@ -543,7 +543,7 @@ function ServiceStep({
           "w-full py-4 text-sm font-sans font-medium tracking-widest uppercase transition-all",
           selectedService
             ? "bg-vynl-black text-vynl-white hover:bg-vynl-gray-900"
-            : "bg-vynl-gray-100 text-vynl-gray-400 cursor-not-allowed"
+            : "bg-vynl-gray-100 text-vynl-gray-500 cursor-not-allowed"
         )}
       >
         Continue
@@ -701,8 +701,8 @@ function DetailsStep({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-8">
       <div>
-        <h2 className="font-display text-2xl text-vynl-black mb-2">Your details</h2>
-        <p className="text-sm font-sans text-vynl-gray-500 font-light leading-relaxed">
+        <h2 className="font-display font-medium tracking-tight text-2xl text-vynl-black mb-2">Your details</h2>
+        <p className="text-sm font-sans text-vynl-gray-500 leading-relaxed">
           Enter your contact info and choose an available appointment slot.
         </p>
       </div>
@@ -739,7 +739,7 @@ function DetailsStep({
                 disabled={nextAvailLoading}
                 className={cn(
                   "flex items-center gap-1.5 text-2xs font-sans font-medium tracking-widest uppercase transition-colors",
-                  nextAvailLoading ? "text-vynl-gray-300 cursor-not-allowed" : "text-vynl-champagne hover:text-vynl-black"
+                  nextAvailLoading ? "text-vynl-gray-300 cursor-not-allowed" : "text-vynl-rose-deep hover:text-vynl-black"
                 )}
               >
                 {nextAvailLoading ? (
@@ -774,7 +774,7 @@ function DetailsStep({
         <div>
           <FieldLabel>Available times</FieldLabel>
           {!values.preferredDate && (
-            <p className="text-xs font-sans text-vynl-gray-400">Select a date to see availability</p>
+            <p className="text-xs font-sans text-vynl-gray-500">Select a date to see availability</p>
           )}
           {loadingSlots && (
             <div className="flex flex-wrap gap-2">
@@ -784,7 +784,7 @@ function DetailsStep({
             </div>
           )}
           {slotsError && (
-            <p className="text-sm font-sans text-red-500 bg-red-50 px-4 py-3 border border-red-100">{slotsError}</p>
+            <p className="text-sm font-sans text-red-700 bg-red-50 px-4 py-3 border border-red-100">{slotsError}</p>
           )}
           {noSlots && (
             <div className="flex items-center gap-3 px-4 py-4 bg-vynl-smoke border border-vynl-gray-100">
@@ -821,7 +821,7 @@ function DetailsStep({
             placeholder="Any allergies, length preferences, or special requests..."
             rows={3}
             className={cn(
-              "w-full px-4 py-3 text-sm font-sans font-light text-vynl-black bg-vynl-white",
+              "w-full px-4 py-3 text-sm font-sans text-vynl-black bg-vynl-white",
               "border border-vynl-gray-200 rounded-none outline-none resize-none",
               "placeholder:text-vynl-gray-400",
               "focus:border-vynl-black transition-colors"
@@ -845,7 +845,7 @@ function DetailsStep({
             "flex-1 py-4 text-sm font-sans font-medium tracking-widest uppercase transition-all",
             values.preferredDate && values.preferredTime
               ? "bg-vynl-black text-vynl-white hover:bg-vynl-gray-900"
-              : "bg-vynl-gray-100 text-vynl-gray-400 cursor-not-allowed"
+              : "bg-vynl-gray-100 text-vynl-gray-500 cursor-not-allowed"
           )}
         >
           Continue
@@ -962,14 +962,14 @@ function StripePaymentForm({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-8">
       <div>
-        <h2 className="font-display text-2xl text-vynl-black mb-2">Pay deposit</h2>
-        <p className="text-sm font-sans text-vynl-gray-500 font-light leading-relaxed">
+        <h2 className="font-display font-medium tracking-tight text-2xl text-vynl-black mb-2">Pay deposit</h2>
+        <p className="text-sm font-sans text-vynl-gray-500 leading-relaxed">
           A deposit of <strong>{formatCents(depositCents)}</strong> is required to secure your booking.
         </p>
       </div>
 
       <div className="bg-vynl-smoke p-5 flex flex-col gap-3 border border-vynl-gray-100">
-        <p className="text-2xs font-sans tracking-widest uppercase text-vynl-gray-400">Booking Summary</p>
+        <p className="text-2xs font-sans tracking-widest uppercase text-vynl-gray-500">Booking Summary</p>
         <div className="flex flex-col gap-2 pt-1">
           <div className="flex justify-between items-start gap-4">
             <span className="text-sm font-sans text-vynl-gray-700">{selectedService.name}</span>
@@ -981,12 +981,12 @@ function StripePaymentForm({
             <div key={addon.id} className="flex justify-between items-start gap-4">
               <span className="text-sm font-sans text-vynl-gray-600">+ {addon.name}</span>
               {addon.price_cents > 0 && (
-                <span className="text-sm font-sans text-vynl-gray-400 shrink-0">{formatCents(addon.price_cents)}</span>
+                <span className="text-sm font-sans text-vynl-gray-500 shrink-0">{formatCents(addon.price_cents)}</span>
               )}
             </div>
           ))}
           <div className="flex items-center gap-2 mt-1">
-            <span className="text-xs font-sans text-vynl-gray-400">
+            <span className="text-xs font-sans text-vynl-gray-500">
               {fmtDate(details.preferredDate)} · {fmtTime(details.preferredTime)}
             </span>
           </div>
@@ -995,7 +995,7 @@ function StripePaymentForm({
           <span className="text-sm font-sans font-medium text-vynl-black">Deposit due today</span>
           <span className="font-display text-xl text-vynl-black">{formatCents(depositCents)}</span>
         </div>
-        <p className="text-xs font-sans text-vynl-gray-400">{depositLabel} · remaining balance due on the day</p>
+        <p className="text-xs font-sans text-vynl-gray-500">{depositLabel} · remaining balance due on the day</p>
       </div>
 
       <div className="flex flex-col gap-3">
@@ -1005,12 +1005,12 @@ function StripePaymentForm({
         </div>
 
         {paymentError && (
-          <p className="text-sm font-sans text-red-500 bg-red-50 px-4 py-3 border border-red-100">
+          <p className="text-sm font-sans text-red-700 bg-red-50 px-4 py-3 border border-red-100">
             {paymentError}
           </p>
         )}
 
-        <p className="text-xs font-sans text-vynl-gray-400 leading-relaxed flex items-center gap-2">
+        <p className="text-xs font-sans text-vynl-gray-500 leading-relaxed flex items-center gap-2">
           <svg width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" strokeWidth="1.2" className="shrink-0 text-vynl-gray-300">
             <rect x="1" y="5" width="10" height="8" rx="1" />
             <path d="M3.5 5V3.5a2.5 2.5 0 015 0V5" strokeLinecap="round" />
@@ -1035,7 +1035,7 @@ function StripePaymentForm({
             "flex-1 py-4 text-sm font-sans font-medium tracking-widest uppercase transition-all",
             stripe && !isProcessing
               ? "bg-vynl-black text-vynl-white hover:bg-vynl-gray-900"
-              : "bg-vynl-gray-100 text-vynl-gray-400 cursor-not-allowed"
+              : "bg-vynl-gray-100 text-vynl-gray-500 cursor-not-allowed"
           )}
         >
           {isProcessing ? "Processing…" : `Pay ${formatCents(depositCents)} Deposit`}
@@ -1154,7 +1154,7 @@ function PaymentStep({
   if (state.phase === "creating") {
     return (
       <div className="flex flex-col items-center gap-4 py-16">
-        <svg className="animate-spin w-8 h-8 text-vynl-gray-400" viewBox="0 0 24 24" fill="none">
+        <svg className="animate-spin w-8 h-8 text-vynl-gray-500" viewBox="0 0 24 24" fill="none">
           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
         </svg>
@@ -1167,8 +1167,8 @@ function PaymentStep({
     return (
       <div className="flex flex-col gap-6">
         <div>
-          <h2 className="font-display text-2xl text-vynl-black mb-2">Something went wrong</h2>
-          <p className="text-sm font-sans text-red-500 bg-red-50 px-4 py-3 border border-red-100">
+          <h2 className="font-display font-medium tracking-tight text-2xl text-vynl-black mb-2">Something went wrong</h2>
+          <p className="text-sm font-sans text-red-700 bg-red-50 px-4 py-3 border border-red-100">
             {state.message}
           </p>
         </div>
@@ -1187,7 +1187,7 @@ function PaymentStep({
     return (
       <div className="flex flex-col items-center justify-center gap-4 min-h-[480px] border border-dashed border-vynl-gray-200 bg-vynl-smoke p-10 text-center">
         <p className="font-sans font-medium text-vynl-black text-sm">Stripe payments not connected yet</p>
-        <p className="text-xs font-sans text-vynl-gray-400 max-w-sm leading-relaxed">
+        <p className="text-xs font-sans text-vynl-gray-500 max-w-sm leading-relaxed">
           Fill in <code className="bg-vynl-gray-100 px-1.5 py-0.5 rounded text-vynl-black">NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY</code> in{" "}
           <code className="bg-vynl-gray-100 px-1.5 py-0.5 rounded text-vynl-black">.env.local</code>
         </p>
@@ -1250,21 +1250,21 @@ function ConfirmationStep({
           </svg>
         </div>
         <div>
-          <h2 className="font-display text-2xl text-vynl-black mb-2">You&apos;re booked in.</h2>
-          <p className="text-sm font-sans text-vynl-gray-500 font-light leading-relaxed max-w-sm mx-auto">
+          <h2 className="font-display font-medium tracking-tight text-2xl text-vynl-black mb-2">You&apos;re booked in.</h2>
+          <p className="text-sm font-sans text-vynl-gray-500 leading-relaxed max-w-sm mx-auto">
             Your deposit has been received. A confirmation email is on its way.
           </p>
         </div>
       </div>
 
       <div className="bg-vynl-smoke border border-vynl-gray-100 p-6 flex flex-col gap-4">
-        <p className="text-2xs font-sans tracking-widest uppercase text-vynl-gray-400">Appointment Confirmation</p>
+        <p className="text-2xs font-sans tracking-widest uppercase text-vynl-gray-500">Appointment Confirmation</p>
         <div className="flex flex-col gap-2.5">
           {selectedService && (
             <div className="flex items-start gap-3">
-              <span className="text-2xs font-sans tracking-widest uppercase text-vynl-gray-400 w-20 shrink-0 pt-0.5">Service</span>
+              <span className="text-2xs font-sans tracking-widest uppercase text-vynl-gray-500 w-20 shrink-0 pt-0.5">Service</span>
               <div className="flex flex-col gap-1">
-                <span className="text-sm font-sans text-vynl-black font-light">{selectedService.name}</span>
+                <span className="text-sm font-sans text-vynl-black">{selectedService.name}</span>
                 {selectedAddons.map((a) => (
                   <span key={a.id} className="text-xs font-sans text-vynl-gray-500">+ {a.name}</span>
                 ))}
@@ -1281,8 +1281,8 @@ function ConfirmationStep({
           ].map(({ label, value }) =>
             value ? (
               <div key={label} className="flex items-start gap-3">
-                <span className="text-2xs font-sans tracking-widest uppercase text-vynl-gray-400 w-20 shrink-0 pt-0.5">{label}</span>
-                <span className={cn("text-sm font-sans text-vynl-black font-light break-all", label === "Ref" && "text-xs text-vynl-gray-500 font-mono")}>
+                <span className="text-2xs font-sans tracking-widest uppercase text-vynl-gray-500 w-20 shrink-0 pt-0.5">{label}</span>
+                <span className={cn("text-sm font-sans text-vynl-black break-all", label === "Ref" && "text-xs text-vynl-gray-500 font-mono")}>
                   {value}
                 </span>
               </div>
@@ -1291,12 +1291,12 @@ function ConfirmationStep({
         </div>
       </div>
 
-      <div className="border border-vynl-champagne/40 bg-vynl-champagne/5 p-6 flex flex-col gap-4">
-        <p className="text-2xs font-sans tracking-widest uppercase text-vynl-champagne">What&apos;s Next</p>
+      <div className="border border-vynl-rose/40 bg-vynl-rose/5 p-6 flex flex-col gap-4">
+        <p className="text-2xs font-sans tracking-widest uppercase text-vynl-rose-deep">What&apos;s Next</p>
         <p className="font-display text-lg text-vynl-black leading-snug">
           We&apos;ll review your inspo and be in touch before your appointment.
         </p>
-        <p className="text-sm font-sans text-vynl-gray-600 font-light leading-relaxed">
+        <p className="text-sm font-sans text-vynl-gray-600 leading-relaxed">
           If you have more inspo photos to share, feel free to send them via Instagram DM.
           The remaining balance is due on the day.
         </p>
@@ -1304,9 +1304,9 @@ function ConfirmationStep({
           href="https://instagram.com/au.vynl"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 text-sm font-sans font-medium text-vynl-black hover:text-vynl-champagne transition-colors"
+          className="inline-flex items-center gap-3 text-sm font-sans font-medium text-vynl-black hover:text-vynl-rose-deep transition-colors"
         >
-          <span className="text-vynl-champagne">→</span>
+          <span className="text-vynl-rose-deep">→</span>
           DM @au.vynl on Instagram
         </a>
       </div>
@@ -1470,7 +1470,7 @@ export function BookingFlow() {
           {uploadingInspo && (
             <div className="fixed inset-0 bg-white/80 flex items-center justify-center z-50">
               <div className="flex flex-col items-center gap-3">
-                <svg className="animate-spin w-8 h-8 text-vynl-gray-400" viewBox="0 0 24 24" fill="none">
+                <svg className="animate-spin w-8 h-8 text-vynl-gray-500" viewBox="0 0 24 24" fill="none">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>

@@ -154,9 +154,9 @@ export function GelXCourse() {
             <div className="flex flex-col gap-2 px-1 md:px-2 pb-1">
               <div className="flex items-baseline gap-3">
                 <span className="font-display text-2xl text-vynl-rose-deep">{lesson.number}</span>
-                <h3 className="font-display text-2xl text-vynl-black">{lesson.title}</h3>
+                <h3 className="font-display font-medium tracking-tight text-2xl text-vynl-black">{lesson.title}</h3>
               </div>
-              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">
+              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose-deep">
                 {unlocked ? (
                   <span className="inline-flex items-center gap-1.5">
                     <Play className="h-3 w-3" aria-hidden /> {lesson.length}
@@ -184,10 +184,10 @@ export function GelXCourse() {
         {unlocked ? (
           <>
             <div className="flex flex-col gap-3">
-              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">
+              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose">
                 {status === "done" ? "You’re in" : "Welcome back"}
               </p>
-              <h3 className="font-display text-3xl leading-tight">
+              <h3 className="font-display font-medium tracking-tight text-3xl leading-tight">
                 {status === "done" ? `Enjoy the course, ${firstName.trim()}.` : "Your videos are ready."}
               </h3>
               <p className="text-sm leading-relaxed text-vynl-gray-300">
@@ -204,15 +204,15 @@ export function GelXCourse() {
                 onClick={() => track("training_box_click", { from: "gelx" })}
                 className="rounded-2xl bg-white/5 border border-white/10 p-5 flex flex-col gap-2 hover:bg-white/10 transition-colors"
               >
-                <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Free live training</p>
+                <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose">Free live training</p>
                 <p className="font-display text-xl">Your first $10K month in 2027</p>
                 <p className="text-sm text-vynl-gray-300">{LIVE_TRAINING.dayLabel}, {LIVE_TRAINING.timeLabel}.</p>
-                <p className="text-sm text-vynl-champagne-light underline underline-offset-4">Save your free seat →</p>
+                <p className="text-sm text-vynl-petal underline underline-offset-4">Save your free seat →</p>
               </Link>
             )}
             {/* The videos mention the Academy's weekly live calls, which only start once the doors open. */}
             <div className="rounded-2xl bg-white/5 border border-white/10 p-5 flex flex-col gap-2">
-              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Weekly live calls</p>
+              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose">Weekly live calls</p>
               <p className="text-sm leading-relaxed text-vynl-gray-300">
                 I mention our weekly live calls in the videos. They start when Vynl Academy opens, and you’re on the
                 waitlist, so you’ll be the first to know.
@@ -220,7 +220,7 @@ export function GelXCourse() {
             </div>
             <Link
               href="/academy"
-              className="inline-flex items-center justify-center rounded-full bg-vynl-champagne-light px-6 py-3.5 text-sm font-medium text-vynl-black hover:bg-vynl-nude transition-colors"
+              className="inline-flex items-center justify-center min-h-[3rem] bg-vynl-petal px-8 py-2 text-xs font-medium uppercase tracking-widest text-vynl-black hover:bg-vynl-rose transition-colors"
             >
               See what’s inside Vynl Academy
             </Link>
@@ -228,8 +228,8 @@ export function GelXCourse() {
         ) : (
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
             <div className="flex flex-col gap-2">
-              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Free access</p>
-              <h3 className="font-display text-3xl leading-tight">Watch both videos free</h3>
+              <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose">Free access</p>
+              <h3 className="font-display font-medium tracking-tight text-3xl leading-tight">Watch both videos free</h3>
               <p className="text-sm leading-relaxed text-vynl-gray-300">
                 Pop in your name and email and the videos unlock straight away. We’ll email you a link so you can come
                 back to them any time.
@@ -283,11 +283,11 @@ export function GelXCourse() {
               type="submit"
               fullWidth
               disabled={status === "loading"}
-              className="bg-vynl-champagne-light text-vynl-black hover:bg-vynl-nude border-none"
+              className="bg-vynl-petal text-vynl-black hover:bg-vynl-rose border-none"
             >
               {status === "loading" ? "Unlocking…" : "Unlock the free course"}
             </PrimaryButton>
-            <p className="text-xs leading-relaxed text-vynl-gray-400">
+            <p className="text-xs leading-relaxed text-vynl-gray-300">
               You’ll also join the Vynl Academy waitlist and be the first to hear when doors open. Unsubscribe any time.
               See our{" "}
               <a href="/privacy-policy" className="underline underline-offset-2">privacy policy</a>.

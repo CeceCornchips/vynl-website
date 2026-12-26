@@ -64,31 +64,20 @@ const config: Config = {
         vynl: {
           black: "#0A0A0B",
           white: "#FFFFFF",
-          offwhite: "#FAFAF8",
-          // Soft blush pink for alternating section backgrounds (was a warm grey).
-          smoke: "#FCF1F3",
-          // Girly accents: petal for fills and tints, rose for decorative marks,
-          // rose-deep for pink text on light backgrounds (large/italic type only).
-          petal: "#F8DCE3",
-          rose: "#E8A2B4",
-          "rose-deep": "#B9677F",
-          champagne: "#C9A96E",
-          "champagne-light": "#E8D5B0",
-          "champagne-muted": "#A8873F",
-          nude: "#E6D3BC",
-          blush: "#F2E8E0",
-          "gray-50": "#F8F7F5",
-          "gray-100": "#EDEBE7",
-          "gray-200": "#D8D5CF",
-          "gray-300": "#B5B1A9",
-          // Darkened from #8E8A82 so small grey text reads on white (4.1:1) while
-          // keeping 4.8:1 on the black sections.
-          "gray-400": "#807C75",
-          "gray-500": "#6A6660",
-          "gray-600": "#4C4945",
-          "gray-700": "#343230",
-          "gray-800": "#1E1D1B",
-          "gray-900": "#121110",
+          smoke: "#FFF3F6",
+          petal: "#FBD6E0",
+          rose: "#F0A0B8",
+          "rose-deep": "#A4365A",
+          "gray-50": "#F8F7F8",
+          "gray-100": "#EDEBEC",
+          "gray-200": "#D8D5D6",
+          "gray-300": "#CBC7C9",
+          "gray-400": "#737072",
+          "gray-500": "#5F5B5D",
+          "gray-600": "#4B4849",
+          "gray-700": "#333132",
+          "gray-800": "#262022",
+          "gray-900": "#181416",
         },
       },
       fontFamily: {
@@ -98,9 +87,9 @@ const config: Config = {
       },
       fontSize: {
         // Small sizes are bumped up from Tailwind's defaults for legibility:
-        // 2xs 12px (labels, nav, captions), xs 13px, sm 15px (card / list copy).
-        "2xs": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.08em" }],
-        xs: ["0.8125rem", { lineHeight: "1.25rem" }],
+        // 2xs 13px (nav, captions), xs 14px (labels, buttons), sm 15px (card / list copy).
+        "2xs": ["0.8125rem", { lineHeight: "1.25rem" }],
+        xs: ["0.875rem", { lineHeight: "1.375rem" }],
         sm: ["0.9375rem", { lineHeight: "1.5rem" }],
         base: ["1rem", { lineHeight: "1.75rem" }],
         lg: ["1.125rem", { lineHeight: "1.875rem" }],
@@ -124,7 +113,8 @@ const config: Config = {
         "30": "7.5rem",
       },
       letterSpacing: {
-        widest: "0.2em",
+        widest: "0.08em",
+        label: "0.12em",
         "ultra-wide": "0.35em",
       },
       borderRadius: {

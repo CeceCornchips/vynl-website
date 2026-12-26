@@ -3,7 +3,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { LiveTrainingSignup } from "@/components/academy/LiveTrainingSignup";
 import { Container } from "@/components/layout/Container";
-import { Heading, LabelText, BodyText, Rule } from "@/components/ui/Typography";
+import { Heading, LabelText, BodyText, Subheading } from "@/components/ui/Typography";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BUSINESS, SITE_URL, breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { LIVE_TRAINING, LIVE_TRAINING_LESSONS, LIVE_TRAINING_URL } from "@/data/live-training";
@@ -78,7 +78,7 @@ export default function LiveTrainingPage() {
         data={{
           eyebrow: "Free live training for nail techs",
           title: "Your first $10K",
-          titleItalic: "month in 2027.",
+          titleAccent: "month in 2027.",
           subtitle: `A free, hour-long live class on ${LIVE_TRAINING.dayLabel} at ${LIVE_TRAINING.timeLabel}. Pricing, Gel-X that lasts, and getting booked out, from my studio to yours.`,
           primaryCTA: { label: "Save my free seat", href: "#register" },
           secondaryCTA: { label: "What you’ll learn", href: "#learn" },
@@ -88,22 +88,21 @@ export default function LiveTrainingPage() {
       />
 
       {/* ── What you'll learn + sign-up ── */}
-      <section id="learn" className="py-16 md:py-24 bg-vynl-smoke scroll-mt-20">
-        <Container size="xl">
+      <section id="learn" className="py-20 md:py-28 bg-vynl-smoke scroll-mt-20">
+        <Container>
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 lg:gap-14 items-start">
             <div className="order-2 lg:order-1 flex flex-col gap-10">
               <div className="flex flex-col gap-4 max-w-2xl">
                 <div className="flex items-center gap-4">
-                  <Rule />
                   <LabelText>Free live training</LabelText>
                 </div>
-                <Heading as="h2" size="xl">
-                  Three things, <span className="italic text-vynl-rose-deep">one hour.</span>
+                <Heading as="h2" size="section">
+                  Three things, <span className="text-vynl-rose-deep">one hour.</span>
                 </Heading>
-                <BodyText className="text-vynl-gray-600">
+                <Subheading>
                   This is what I wish someone had shown me when I started: how to price so the numbers work, how to
                   make sets last, and how to stay booked without living on your phone.
-                </BodyText>
+                </Subheading>
               </div>
               <ol className="flex flex-col gap-5">
                 {LIVE_TRAINING_LESSONS.map((lesson, i) => (
@@ -132,19 +131,17 @@ export default function LiveTrainingPage() {
 
       {/* ── On the night ── */}
       <section id="join" className="py-20 md:py-28 bg-vynl-white scroll-mt-20">
-        <Container size="xl">
-          <div className="flex flex-col items-center text-center gap-5 mb-14">
+        <Container>
+          <div className="flex flex-col items-center text-center gap-5 mb-12 md:mb-14">
             <div className="flex items-center gap-4 justify-center">
-              <Rule />
               <LabelText>On the night</LabelText>
-              <Rule />
             </div>
-            <Heading as="h2" size="xl" className="max-w-2xl">
-              How to <span className="italic text-vynl-rose-deep">join.</span>
+            <Heading as="h2" size="section" className="max-w-2xl">
+              How to <span className="text-vynl-rose-deep">join.</span>
             </Heading>
-            <BodyText className="max-w-xl text-vynl-gray-600">
+            <Subheading className="max-w-xl">
               Can’t find your link? Reply to any of our emails and we’ll send it straight to you.
-            </BodyText>
+            </Subheading>
           </div>
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
             {ON_THE_NIGHT.map((step, i) => (
@@ -161,7 +158,7 @@ export default function LiveTrainingPage() {
       <CTASection
         label="Vynl Academy"
         title="Doors open"
-        titleItalic="soon."
+        titleAccent="soon."
         subtitle="The training is the start. Inside Vynl Academy I show you, step by step, how I run my Gel-X studio, plus feedback on your own sets."
         primaryCTA={{ label: "Explore the Academy", href: "/academy" }}
         secondaryCTA={{ label: "Free Gel-X mini-course", href: "/gel-x-retention" }}

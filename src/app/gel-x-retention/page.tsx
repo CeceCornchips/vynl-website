@@ -2,7 +2,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { GelXCourse } from "@/components/academy/GelXCourse";
 import { Container } from "@/components/layout/Container";
-import { Heading, LabelText, BodyText, Rule } from "@/components/ui/Typography";
+import { Heading, LabelText, BodyText, Subheading } from "@/components/ui/Typography";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
@@ -49,7 +49,7 @@ export default function GelXRetentionPage() {
         data={{
           eyebrow: "Free mini-course for nail techs",
           title: "Stop your Gel-X",
-          titleItalic: "lifting.",
+          titleAccent: "lifting.",
           subtitle:
             "Two short videos from a working Gel-X studio: why sets lift, then a full set from start to finish. How I get my retention to last 4 to 8 weeks.",
           primaryCTA: { label: "Watch it free", href: "#course" },
@@ -60,19 +60,18 @@ export default function GelXRetentionPage() {
       />
 
       {/* ── The course ── */}
-      <section id="course" className="py-16 md:py-24 bg-vynl-smoke scroll-mt-20">
-        <Container size="xl">
-          <div className="flex flex-col gap-4 mb-10 md:mb-12 max-w-2xl">
+      <section id="course" className="py-20 md:py-28 bg-vynl-smoke scroll-mt-20">
+        <Container>
+          <div className="flex flex-col gap-5 mb-12 md:mb-14 max-w-2xl">
             <div className="flex items-center gap-4">
-              <Rule />
               <LabelText>Gel-X Retention Mini-Course</LabelText>
             </div>
-            <Heading as="h2" size="xl">
-              Two videos, <span className="italic text-vynl-rose-deep">better retention.</span>
+            <Heading as="h2" size="section">
+              Two videos, <span className="text-vynl-rose-deep">better retention.</span>
             </Heading>
-            <BodyText className="text-vynl-gray-600">
+            <Subheading>
               About 15 minutes in total. Watch video 1 first: it’ll probably explain exactly why your last set lifted.
-            </BodyText>
+            </Subheading>
           </div>
           <GelXCourse />
         </Container>
@@ -80,20 +79,18 @@ export default function GelXRetentionPage() {
 
       {/* ── What you'll learn ── */}
       <section id="learn" className="py-20 md:py-28 bg-vynl-white scroll-mt-20">
-        <Container size="xl">
-          <div className="flex flex-col items-center text-center gap-5 mb-14">
+        <Container>
+          <div className="flex flex-col items-center text-center gap-5 mb-12 md:mb-14">
             <div className="flex items-center gap-4 justify-center">
-              <Rule />
               <LabelText>What you’ll learn</LabelText>
-              <Rule />
             </div>
-            <Heading as="h2" size="xl" className="max-w-2xl">
+            <Heading as="h2" size="section" className="max-w-2xl">
               It’s almost never the product
             </Heading>
-            <BodyText className="max-w-xl text-vynl-gray-600">
+            <Subheading className="max-w-xl">
               If your sets lift after a week, it’s usually a couple of small things in your prep. These are the ones
               I see most.
-            </BodyText>
+            </Subheading>
           </div>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
             {LEARN.map((item, i) => (
@@ -110,7 +107,7 @@ export default function GelXRetentionPage() {
       <CTASection
         label="Vynl Academy"
         title="Ready for the"
-        titleItalic="full Masterclass?"
+        titleAccent="full Masterclass?"
         subtitle="Every step broken down properly: sizing, prep, how much gel, curing and fixing lifting, plus feedback on your own sets. Doors open soon."
         primaryCTA={{ label: "Explore the Academy", href: "/academy" }}
         secondaryCTA={{ label: "Free pricing calculator", href: "/pricing-calculator" }}

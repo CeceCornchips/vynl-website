@@ -29,14 +29,14 @@ function CalendarButtons() {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => track("training_calendar", { kind: "google" })}
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-vynl-champagne-light px-6 py-3.5 text-sm font-medium text-vynl-black hover:bg-vynl-nude transition-colors"
+        className="inline-flex items-center justify-center gap-2 min-h-[3rem] bg-vynl-petal px-8 py-2 text-xs font-medium uppercase tracking-widest text-vynl-black hover:bg-vynl-rose transition-colors"
       >
         <CalendarPlus className="h-4 w-4" aria-hidden /> Add to Google Calendar
       </a>
       <a
         href={LIVE_TRAINING.calendarPath}
         onClick={() => track("training_calendar", { kind: "ics" })}
-        className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-medium text-vynl-white hover:bg-white/10 transition-colors"
+        className="inline-flex items-center justify-center gap-2 min-h-[3rem] border border-white/30 px-8 py-2 text-xs font-medium uppercase tracking-widest text-vynl-white hover:bg-white/10 transition-colors"
       >
         Apple or Outlook calendar
       </a>
@@ -120,14 +120,14 @@ export function LiveTrainingSignup({ className }: { className?: string }) {
     >
       {finished ? (
         <div className="flex flex-col gap-3">
-          <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Free live training</p>
-          <h3 className="font-display text-3xl leading-tight">This training has finished.</h3>
+          <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose">Free live training</p>
+          <h3 className="font-display font-medium tracking-tight text-3xl leading-tight">This training has finished.</h3>
           <p className="text-sm leading-relaxed text-vynl-gray-300">
             Thank you to everyone who came. Vynl Academy is where we keep going, step by step.
           </p>
           <Link
             href="/academy"
-            className="mt-2 inline-flex items-center justify-center rounded-full bg-vynl-champagne-light px-6 py-3.5 text-sm font-medium text-vynl-black hover:bg-vynl-nude transition-colors"
+            className="mt-2 inline-flex items-center justify-center min-h-[3rem] bg-vynl-petal px-8 py-2 text-xs font-medium uppercase tracking-widest text-vynl-black hover:bg-vynl-rose transition-colors"
           >
             See Vynl Academy
           </Link>
@@ -135,10 +135,10 @@ export function LiveTrainingSignup({ className }: { className?: string }) {
       ) : registered ? (
         <>
           <div className="flex flex-col gap-3">
-            <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">
+            <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose">
               {status === "done" ? "You’re in" : "Welcome back"}
             </p>
-            <h3 className="font-display text-3xl leading-tight">
+            <h3 className="font-display font-medium tracking-tight text-3xl leading-tight">
               {status === "done" ? `Your seat is saved, ${firstName.trim()}.` : "Your seat is saved."}
             </h3>
             <p className="text-sm leading-relaxed text-vynl-gray-300">
@@ -160,8 +160,8 @@ export function LiveTrainingSignup({ className }: { className?: string }) {
       ) : (
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <p className="text-2xs font-medium tracking-widest uppercase text-vynl-champagne">Free live training</p>
-            <h3 className="font-display text-3xl leading-tight">Save your free seat</h3>
+            <p className="text-2xs font-medium tracking-widest uppercase text-vynl-rose">Free live training</p>
+            <h3 className="font-display font-medium tracking-tight text-3xl leading-tight">Save your free seat</h3>
             <p className="text-sm leading-relaxed text-vynl-gray-300">
               {LIVE_TRAINING.dayLabel}, {LIVE_TRAINING.timeLabel}. We’ll email your join link and remind you before we
               start.
@@ -208,7 +208,7 @@ export function LiveTrainingSignup({ className }: { className?: string }) {
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor="lt-struggle" className="text-sm text-vynl-gray-300">
-              What’s your biggest struggle right now? <span className="text-vynl-gray-400">(optional)</span>
+              What’s your biggest struggle right now? <span className="text-vynl-gray-500">(optional)</span>
             </label>
             <textarea
               id="lt-struggle"
@@ -229,11 +229,11 @@ export function LiveTrainingSignup({ className }: { className?: string }) {
             type="submit"
             fullWidth
             disabled={status === "loading"}
-            className="bg-vynl-champagne-light text-vynl-black hover:bg-vynl-nude border-none"
+            className="bg-vynl-petal text-vynl-black hover:bg-vynl-rose border-none"
           >
             {status === "loading" ? "Saving your seat…" : "Save my free seat"}
           </PrimaryButton>
-          <p className="text-xs leading-relaxed text-vynl-gray-400">
+          <p className="text-xs leading-relaxed text-vynl-gray-300">
             You’ll also join the Vynl Academy waitlist and be the first to hear when doors open. Unsubscribe any time.
             See our{" "}
             <a href="/privacy-policy" className="underline underline-offset-2">privacy policy</a>.

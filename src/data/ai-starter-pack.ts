@@ -21,7 +21,7 @@ export interface AIPackPart {
   number: string;
   label: string;
   title: string;
-  titleItalic: string;
+  titleAccent: string;
   intro: string;
   prompts: AIPackPrompt[];
 }
@@ -46,7 +46,7 @@ export const AI_PACK_PARTS: AIPackPart[] = [
     number: "01",
     label: "Part one · Set up",
     title: "Your business",
-    titleItalic: "assistant.",
+    titleAccent: "assistant.",
     intro: "Do this once. It teaches Claude your prices, your policies and how you talk.",
     prompts: [
       {
@@ -64,7 +64,7 @@ export const AI_PACK_PARTS: AIPackPart[] = [
     number: "02",
     label: "Part two · Content",
     title: "Captions and",
-    titleItalic: "Reel ideas.",
+    titleAccent: "Reel ideas.",
     intro: "A month of content ideas in about ten minutes.",
     prompts: [
       {
@@ -90,7 +90,7 @@ export const AI_PACK_PARTS: AIPackPart[] = [
     number: "03",
     label: "Part three · Clients",
     title: "DMs, quotes and",
-    titleItalic: "policies.",
+    titleAccent: "policies.",
     intro: "Replies that sound like you, written in seconds.",
     prompts: [
       {
@@ -132,7 +132,7 @@ export const AI_PACK_PARTS: AIPackPart[] = [
     number: "04",
     label: "Part four · Your business",
     title: "Slow weeks, prices and",
-    titleItalic: "numbers.",
+    titleAccent: "numbers.",
     intro: "Fill your book, charge what you’re worth and know where you stand.",
     prompts: [
       {

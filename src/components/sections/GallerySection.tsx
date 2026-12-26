@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { GalleryGridItem, SectionMeta } from "@/types";
 import { Container } from "../layout/Container";
-import { Heading, LabelText, Rule } from "../ui/Typography";
+import { Heading, LabelText } from "../ui/Typography";
 import { GalleryGrid } from "../ui/Media";
 import { EASE, VIEWPORT, staggerContainer, fadeUpVariants } from "@/lib/animations";
 
@@ -53,7 +53,7 @@ export function GallerySection({
       {/* ── Header — staggered reveal ── */}
       <Container>
         <motion.div
-          className="pt-24 md:pt-32 pb-10 md:pb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-16"
+          className="pt-20 md:pt-28 pb-10 md:pb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-16"
           variants={staggerContainer(0.1)}
           initial="hidden"
           whileInView="show"
@@ -63,13 +63,12 @@ export function GallerySection({
           <motion.div className="flex flex-col gap-4 min-w-0" variants={fadeUpVariants}>
             {meta.label && (
               <div className="flex items-center gap-3">
-                <Rule />
                 <LabelText light={isDark}>{meta.label}</LabelText>
               </div>
             )}
             <Heading
               as="h2"
-              size="3xl"
+              size="section"
               className={cn("max-w-xl", isDark && "text-vynl-white")}
             >
               {meta.title}
@@ -85,8 +84,8 @@ export function GallerySection({
             {meta.subtitle && (
               <p
                 className={cn(
-                  "text-sm font-sans font-light leading-relaxed md:text-right max-w-xs",
-                  isDark ? "text-vynl-gray-500" : "text-vynl-gray-500"
+                  "text-base md:text-lg font-sans leading-relaxed md:text-right max-w-sm",
+                  isDark ? "text-vynl-gray-300" : "text-vynl-gray-600"
                 )}
               >
                 {meta.subtitle}
@@ -96,19 +95,19 @@ export function GallerySection({
               <a
                 href={cta.href}
                 className={cn(
-                  "group inline-flex items-center gap-3 text-2xs font-sans font-medium tracking-ultra-wide uppercase transition-opacity duration-300 hover:opacity-70",
-                  isDark ? "text-vynl-champagne" : "text-vynl-black"
+                  "group inline-flex items-center gap-3 text-xs font-sans font-semibold tracking-label uppercase transition-opacity duration-300 hover:opacity-70",
+                  isDark ? "text-vynl-rose" : "text-vynl-black"
                 )}
               >
                 {cta.label}
-                <span className="block w-8 h-px bg-current transition-all duration-500 group-hover:w-16" />
+                <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </a>
             )}
             {/* Image count */}
             <span
               className={cn(
                 "text-2xs font-sans tracking-widest tabular-nums",
-                isDark ? "text-vynl-gray-700" : "text-vynl-gray-300"
+                isDark ? "text-vynl-gray-300" : "text-vynl-gray-600"
               )}
             >
               {String(items.length).padStart(2, "0")} images
@@ -116,8 +115,6 @@ export function GallerySection({
           </motion.div>
         </motion.div>
 
-        {/* Divider */}
-        <div className={cn("h-px w-full mb-1", isDark ? "bg-vynl-gray-800" : "bg-vynl-gray-100")} />
       </Container>
 
       {/* ── Full-bleed grid ── */}
@@ -130,9 +127,9 @@ export function GallerySection({
               type="button"
               onClick={() => setVisibleCount((n) => n + (pageSize ?? items.length))}
               className={cn(
-                "group inline-flex items-center gap-3 px-8 py-4 border text-2xs font-sans font-medium tracking-ultra-wide uppercase transition-colors duration-300",
+                "group inline-flex items-center gap-3 px-8 py-4 border text-xs font-sans font-semibold tracking-label uppercase transition-colors duration-300",
                 isDark
-                  ? "border-vynl-gray-700 text-vynl-white hover:border-vynl-champagne hover:text-vynl-champagne"
+                  ? "border-vynl-gray-700 text-vynl-white hover:border-vynl-rose hover:text-vynl-rose"
                   : "border-vynl-gray-200 text-vynl-black hover:border-vynl-black"
               )}
             >
@@ -156,8 +153,8 @@ export function GallerySection({
           >
             <span
               className={cn(
-                "text-2xs font-sans tracking-ultra-wide uppercase",
-                isDark ? "text-vynl-gray-600" : "text-vynl-gray-400"
+                "text-xs font-sans",
+                isDark ? "text-vynl-gray-300" : "text-vynl-gray-600"
               )}
             >
               Vynl Studio · Gel-X Specialist
@@ -165,12 +162,12 @@ export function GallerySection({
             <a
               href={cta.href}
               className={cn(
-                "group inline-flex items-center gap-3 text-2xs font-sans font-medium tracking-ultra-wide uppercase transition-opacity duration-300 hover:opacity-70",
+                "group inline-flex items-center gap-3 text-xs font-sans font-semibold tracking-label uppercase transition-opacity duration-300 hover:opacity-70",
                 isDark ? "text-vynl-white" : "text-vynl-black"
               )}
             >
-              <span className="block w-6 h-px bg-current transition-all duration-500 group-hover:w-10" />
               {cta.label}
+              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </a>
           </div>
         </Container>

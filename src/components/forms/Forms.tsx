@@ -8,6 +8,10 @@ import { Heading, Subheading, BodyText, LabelText } from "../ui/Typography";
 import { getVisitSource } from "@/lib/visit-source";
 import { isEmail } from "@/lib/spam-guard";
 
+/** The one text box used by every sign-up form on the site. */
+export const inputBoxClass =
+  "w-full rounded-xl border border-vynl-gray-200 bg-white px-4 py-3 text-base font-sans text-vynl-black placeholder:text-vynl-gray-400 focus:outline-none focus:border-vynl-black transition-colors disabled:opacity-40";
+
 // ── InputField ────────────────────────────────────────────────────────────
 
 interface InputFieldProps {
@@ -32,7 +36,7 @@ export function InputField({
     <div className={cn("flex flex-col gap-2", className)}>
       {label && (
         <label htmlFor={id} className="text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-500">
-          {label}{required && <span className="text-vynl-champagne ml-1">*</span>}
+          {label}{required && <span className="text-vynl-rose-deep ml-1">*</span>}
         </label>
       )}
       <input
@@ -45,10 +49,7 @@ export function InputField({
         required={required}
         disabled={disabled}
         className={cn(
-          "w-full border-b border-vynl-gray-200 bg-transparent px-0 py-3",
-          "text-sm font-sans font-light text-vynl-black placeholder:text-vynl-gray-400",
-          "focus:outline-none focus:border-vynl-black transition-colors duration-200",
-          "disabled:opacity-40 disabled:cursor-not-allowed",
+          inputBoxClass,
           error && "border-red-400"
         )}
       />
@@ -66,11 +67,10 @@ interface EmailInputProps {
   disabled?: boolean;
   className?: string;
   error?: string;
-  dark?: boolean;
 }
 
 export function EmailInput({
-  placeholder = "Email address", value, onChange, disabled, className, error, dark,
+  placeholder = "Email address", value, onChange, disabled, className, error,
 }: EmailInputProps) {
   return (
     <input
@@ -81,13 +81,7 @@ export function EmailInput({
       disabled={disabled}
       required
       className={cn(
-        "w-full border-b bg-transparent px-0 py-3",
-        "text-sm font-sans font-light placeholder:text-current/40",
-        "focus:outline-none transition-colors duration-200",
-        dark
-          ? "border-white/20 text-vynl-white focus:border-vynl-champagne"
-          : "border-vynl-gray-300 text-vynl-black focus:border-vynl-black",
-        "disabled:opacity-40",
+        inputBoxClass,
         error && "border-red-400",
         className
       )}
@@ -184,30 +178,17 @@ export function WaitlistForm({
     }
   }
 
-  const inputBase = cn(
-    "w-full border-b bg-transparent px-0 py-3",
-    "text-sm font-sans font-light placeholder:text-current/40",
-    "focus:outline-none transition-colors duration-200",
-    "disabled:opacity-40",
-    isDark
-      ? "border-white/20 text-vynl-white focus:border-vynl-champagne"
-      : "border-vynl-gray-200 text-vynl-black focus:border-vynl-black"
-  );
-
   return (
     <div
       className={cn(
-        "relative overflow-hidden p-8 md:p-12",
+        "relative overflow-hidden rounded-3xl p-6 md:p-8",
         isDark && "bg-vynl-gray-900 text-vynl-white",
         isSmoke && "bg-vynl-smoke text-vynl-black",
-        !isDark && !isSmoke && "bg-vynl-white border border-vynl-gray-100 text-vynl-black",
+        !isDark && !isSmoke && "bg-vynl-white border border-vynl-petal text-vynl-black",
         className
       )}
     >
-      {/* Subtle decorative line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-vynl-champagne/40 to-transparent" />
-
-      <div className="flex flex-col gap-7 max-w-md">
+      <div className="flex flex-col gap-6">
         {title && (
           <Heading
             as="h3"
@@ -220,7 +201,7 @@ export function WaitlistForm({
         {subtitle && (
           <Subheading
             size="sm"
-            className={isDark ? "text-vynl-gray-400" : "text-vynl-gray-500"}
+            className={isDark ? "text-vynl-gray-300" : "text-vynl-gray-600"}
             muted={false}
           >
             {subtitle}
@@ -228,10 +209,10 @@ export function WaitlistForm({
         )}
 
         {status === "success" ? (
-          <div className="flex items-center gap-3 py-4 border-l-2 border-vynl-champagne pl-5">
+          <div className="flex items-center gap-3 py-4 border-l-2 border-vynl-rose pl-5">
             <BodyText
               size="sm"
-              className={cn("font-light", isDark ? "text-vynl-gray-300" : "text-vynl-gray-600")}
+              className={cn(isDark ? "text-vynl-gray-300" : "text-vynl-gray-600")}
             >
               {successMessage}
             </BodyText>
@@ -246,7 +227,7 @@ export function WaitlistForm({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   disabled={status === "loading"}
-                  className={cn(inputBase, fieldErrors.name && "border-red-400")}
+                  className={cn(inputBoxClass, fieldErrors.name && "border-red-400")}
                 />
                 {fieldErrors.name && (
                   <p className="text-xs text-red-400 font-sans">{fieldErrors.name}</p>
@@ -260,7 +241,6 @@ export function WaitlistForm({
                 onChange={setEmail}
                 disabled={status === "loading"}
                 error={fieldErrors.email}
-                dark={isDark}
               />
               {fieldErrors.email && (
                 <p className="text-xs text-red-400 font-sans -mt-1">{fieldErrors.email}</p>
@@ -272,7 +252,7 @@ export function WaitlistForm({
             </div>
 
             {status === "duplicate" && (
-              <p className="text-xs font-sans px-4 py-2.5 border border-vynl-champagne/40 bg-vynl-champagne/5 text-vynl-champagne">
+              <p className="text-xs font-sans px-4 py-2.5 border border-vynl-rose/40 bg-vynl-rose/5 text-vynl-rose-deep">
                 You&apos;re already on the waitlist!
               </p>
             )}
@@ -288,7 +268,7 @@ export function WaitlistForm({
               fullWidth
               className={cn(
                 isDark
-                  ? "bg-vynl-champagne-light text-vynl-black hover:bg-vynl-nude border-none mt-2"
+                  ? "bg-vynl-petal text-vynl-black hover:bg-vynl-rose border-none mt-2"
                   : "bg-vynl-black text-vynl-white hover:bg-vynl-gray-800 mt-2"
               )}
             >
@@ -336,14 +316,13 @@ export function ContactForm({ className }: { className?: string }) {
   if (status === "success") {
     return (
       <div className={cn("py-12 flex flex-col gap-4", className)}>
-        <div className="w-8 h-px bg-vynl-champagne" />
         <Heading as="h3" size="sm">Thank you.</Heading>
         <BodyText muted>We&apos;ve received your message and will be in touch shortly to confirm your booking.</BodyText>
       </div>
     );
   }
 
-  const fieldClass = "w-full border-b border-vynl-gray-200 bg-transparent px-0 py-3 text-sm font-sans font-light text-vynl-black placeholder:text-vynl-gray-400 focus:outline-none focus:border-vynl-black transition-colors duration-200";
+  const fieldClass = "w-full border-b border-vynl-gray-200 bg-transparent px-0 py-3 text-sm font-sans text-vynl-black placeholder:text-vynl-gray-400 focus:outline-none focus:border-vynl-black transition-colors duration-200";
 
   return (
     <form onSubmit={handleSubmit} noValidate className={cn("flex flex-col gap-8", className)}>
@@ -392,7 +371,7 @@ export function ContactForm({ className }: { className?: string }) {
 
       <div className="flex flex-col gap-2">
         <label className="text-2xs font-sans font-medium tracking-widest uppercase text-vynl-gray-500">
-          Tell us about your vision <span className="text-vynl-champagne">*</span>
+          Tell us about your vision <span className="text-vynl-rose-deep">*</span>
         </label>
         <textarea
           rows={4}

@@ -11,7 +11,6 @@ export function schemeClasses(scheme: ColorScheme): string {
     light: "bg-vynl-white text-vynl-black",
     dark: "bg-vynl-black text-vynl-white",
     smoke: "bg-vynl-smoke text-vynl-black",
-    champagne: "bg-vynl-champagne-light text-vynl-black",
   };
   return map[scheme] ?? map.light;
 }

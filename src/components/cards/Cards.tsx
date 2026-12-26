@@ -7,7 +7,7 @@ import type {
   TestimonialCardData,
 } from "@/types";
 import { PrimaryButton, GhostButton, SecondaryButton } from "../ui/Buttons";
-import { LabelText, Heading, BodyText, Rule } from "../ui/Typography";
+import { LabelText, Heading, BodyText } from "../ui/Typography";
 import { MediaPlaceholder } from "../ui/Media";
 
 // ── FeatureCard ───────────────────────────────────────────────────────────
@@ -23,7 +23,7 @@ export function FeatureCard({ card, variant = "default", className }: FeatureCar
   return (
     <div
       className={cn(
-        "group flex flex-col gap-6 p-8",
+        "group flex flex-col gap-5 p-6 md:p-7",
         variant === "default" && "bg-vynl-smoke hover:bg-vynl-gray-100 transition-colors duration-300",
         variant === "minimal" && "bg-transparent",
         variant === "bordered" && "rounded-3xl bg-white/80 border border-vynl-petal hover:border-vynl-rose hover:shadow-[0_18px_40px_-20px_rgba(185,103,127,0.45)] transition-all duration-300",
@@ -46,7 +46,7 @@ export function FeatureCard({ card, variant = "default", className }: FeatureCar
       {card.icon && (
         <span className={cn(
           "font-display text-sm tracking-widest",
-          isDark ? "text-vynl-champagne" : "text-vynl-champagne"
+            isDark ? "text-vynl-rose" : "text-vynl-rose-deep"
         )}>
           {card.icon}
         </span>
@@ -54,13 +54,13 @@ export function FeatureCard({ card, variant = "default", className }: FeatureCar
 
       <div className="flex flex-col gap-3">
         {card.tag && (
-          <LabelText className={isDark ? "text-vynl-champagne/60" : undefined}>
+          <LabelText className={isDark ? "text-vynl-rose" : undefined}>
             {card.tag}
           </LabelText>
         )}
         <Heading
           as="h3"
-          size="sm"
+          size="xs"
           className={isDark ? "text-vynl-white" : "text-vynl-black"}
         >
           {card.title}
@@ -68,7 +68,7 @@ export function FeatureCard({ card, variant = "default", className }: FeatureCar
         {card.description && (
           <BodyText
             size="sm"
-            className={isDark ? "text-vynl-gray-400" : "text-vynl-gray-500"}
+            className={isDark ? "text-vynl-gray-300" : undefined}
           >
             {card.description}
           </BodyText>
@@ -82,7 +82,7 @@ export function FeatureCard({ card, variant = "default", className }: FeatureCar
             size="sm"
             className={cn(
               "text-xs",
-              isDark ? "text-vynl-champagne border-vynl-champagne/30 hover:border-vynl-champagne/60" : "text-vynl-black"
+              isDark ? "text-vynl-rose border-vynl-rose/30 hover:border-vynl-rose/60" : "text-vynl-black"
             )}
           >
             {card.cta.label} →
@@ -104,14 +104,14 @@ export function ServiceCard({ card, className }: ServiceCardProps) {
   return (
     <div
       className={cn(
-        "group flex flex-col border border-vynl-gray-100 hover:border-vynl-champagne/40 transition-colors duration-300",
+        "group flex flex-col border border-vynl-gray-100 hover:border-vynl-rose/40 transition-colors duration-300",
         className
       )}
     >
       {/* Level tag strip */}
       {card.level && (
-        <div className="px-7 py-3 border-b border-vynl-gray-100 group-hover:border-vynl-champagne/20 transition-colors">
-          <LabelText className="text-vynl-champagne/70">{card.level}</LabelText>
+        <div className="px-7 py-3 border-b border-vynl-gray-100 group-hover:border-vynl-rose/20 transition-colors">
+          <LabelText className="text-vynl-rose-deep">{card.level}</LabelText>
         </div>
       )}
 
@@ -121,7 +121,7 @@ export function ServiceCard({ card, className }: ServiceCardProps) {
             {card.title}
           </Heading>
           {card.price && (
-            <span className="shrink-0 font-display italic text-sm text-vynl-champagne">
+            <span className="shrink-0 font-display text-sm text-vynl-rose-deep">
               {card.price}
             </span>
           )}
@@ -135,8 +135,8 @@ export function ServiceCard({ card, className }: ServiceCardProps) {
           <ul className="flex flex-col gap-1.5">
             {card.includes.map((item, i) => (
               <li key={i} className="flex items-start gap-2.5">
-                <span className="text-vynl-champagne/60 text-xs mt-0.5">—</span>
-                <span className="text-xs font-sans font-light text-vynl-gray-500">{item}</span>
+                <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-vynl-rose-deep" />
+                <span className="text-xs font-sans text-vynl-gray-500">{item}</span>
               </li>
             ))}
           </ul>
@@ -144,7 +144,7 @@ export function ServiceCard({ card, className }: ServiceCardProps) {
 
         <div className="mt-auto pt-5 border-t border-vynl-gray-100 flex items-center justify-between">
           {card.duration && (
-            <span className="text-2xs font-sans text-vynl-gray-400 tracking-widest uppercase">
+            <span className="text-2xs font-sans text-vynl-gray-500 tracking-widest uppercase">
               {card.duration}
             </span>
           )}
@@ -187,11 +187,11 @@ export function ProductCard({ card, className }: ProductCardProps) {
             aspect="square"
             label={card.category}
             sublabel="Product Photography"
-            mood="champagne"
+            mood="petal"
           />
         )}
         {card.badge && (
-          <span className="absolute top-4 left-4 bg-vynl-black text-vynl-white text-2xs font-sans font-medium tracking-ultra-wide uppercase px-3 py-1.5">
+          <span className="absolute top-4 left-4 bg-vynl-black text-vynl-white text-xs font-sans font-semibold tracking-label uppercase px-3 py-1.5">
             {card.badge}
           </span>
         )}
@@ -200,19 +200,19 @@ export function ProductCard({ card, className }: ProductCardProps) {
       {/* Info */}
       <div className="flex flex-col gap-2 pt-5 pb-3">
         {card.category && (
-          <LabelText className="text-vynl-champagne/60 text-2xs">{card.category}</LabelText>
+          <LabelText className="text-vynl-rose-deep text-2xs">{card.category}</LabelText>
         )}
         <Heading as="h3" size="xs">{card.title}</Heading>
         {card.description && (
-          <BodyText size="sm" muted className="text-vynl-gray-400 line-clamp-2">
+          <BodyText size="sm" muted className="text-vynl-gray-500 line-clamp-2">
             {card.description}
           </BodyText>
         )}
         <div className="flex items-center justify-between pt-2">
           {card.price ? (
-            <span className="font-display italic text-sm text-vynl-black">{card.price}</span>
+            <span className="font-display text-sm text-vynl-black">{card.price}</span>
           ) : (
-            <span className="text-2xs font-sans text-vynl-gray-400 tracking-widest uppercase">Price TBA</span>
+            <span className="text-2xs font-sans text-vynl-gray-500 tracking-widest uppercase">Price TBA</span>
           )}
         </div>
       </div>
@@ -235,38 +235,38 @@ export function TestimonialCard({
   return (
     <div
       className={cn(
-        "flex flex-col gap-7 p-8 md:p-10",
-        isDark ? "bg-vynl-gray-900" : "bg-vynl-smoke",
+        "flex h-full flex-col gap-6 rounded-3xl p-6 md:p-8",
+        isDark ? "bg-vynl-gray-900" : "bg-white border border-vynl-petal",
         className
       )}
     >
       {card.rating && (
         <div className="flex gap-1.5">
           {Array.from({ length: card.rating }).map((_, i) => (
-            <span key={i} className="text-vynl-champagne text-xs">★</span>
+            <span key={i} className={cn("text-xs", isDark ? "text-vynl-rose" : "text-vynl-rose-deep")}>★</span>
           ))}
         </div>
       )}
 
       <blockquote
         className={cn(
-          "font-display italic text-lg md:text-xl leading-relaxed",
+          "font-display text-lg md:text-xl leading-relaxed",
           isDark ? "text-vynl-gray-200" : "text-vynl-gray-700"
         )}
       >
         &ldquo;{card.quote}&rdquo;
       </blockquote>
 
-      <div className="mt-auto flex items-center gap-4 pt-6 border-t border-white/8">
-        <div className="w-8 h-8 flex items-center justify-center bg-vynl-champagne/20">
-          <span className="text-vynl-champagne text-xs font-display">{card.author[0]}</span>
+      <div className="mt-auto flex items-center gap-4">
+        <div className="w-10 h-10 flex items-center justify-center rounded-full bg-vynl-rose/20">
+          <span className={cn("text-xs font-display", isDark ? "text-vynl-rose" : "text-vynl-rose-deep")}>{card.author[0]}</span>
         </div>
         <div>
-          <p className={cn("text-xs font-sans font-medium tracking-widest uppercase", isDark ? "text-vynl-white" : "text-vynl-black")}>
+          <p className={cn("text-sm font-sans font-medium", isDark ? "text-vynl-white" : "text-vynl-black")}>
             {card.author}
           </p>
           {card.role && (
-            <p className="text-2xs font-sans text-vynl-gray-500 tracking-widest mt-0.5">
+            <p className={cn("text-xs font-sans", isDark ? "text-vynl-gray-300" : "text-vynl-gray-500")}>
               {card.role}
             </p>
           )}

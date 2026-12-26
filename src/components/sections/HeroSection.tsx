@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { HeroSectionData } from "@/types";
 import { Container } from "../layout/Container";
-import { LabelText, Rule } from "../ui/Typography";
+import { LabelText } from "../ui/Typography";
 import { PrimaryButton, GhostButton } from "../ui/Buttons";
 import { HeroMedia } from "../ui/Media";
 import { PolaroidCollage } from "../ui/PolaroidCollage";
@@ -36,7 +36,7 @@ const textContainer = {
 };
 
 export function HeroSection({ data, className, variant = "full" }: HeroSectionProps) {
-  const { eyebrow, title, titleItalic, subtitle, primaryCTA, secondaryCTA, media, collage } = data;
+  const { eyebrow, title, titleAccent, subtitle, primaryCTA, secondaryCTA, media, collage } = data;
   const isFull = variant === "full";
 
   return (
@@ -84,7 +84,6 @@ export function HeroSection({ data, className, variant = "full" }: HeroSectionPr
         >
           {eyebrow && (
             <motion.div className="flex items-center gap-4" variants={textChild} custom={0}>
-              <Rule className="w-8" />
               <LabelText light>{eyebrow}</LabelText>
             </motion.div>
           )}
@@ -93,15 +92,16 @@ export function HeroSection({ data, className, variant = "full" }: HeroSectionPr
             variants={textChild}
             custom={0}
             className={cn(
-              "font-display font-medium text-vynl-white text-balance leading-[1.0] tracking-tighter",
+              "font-display font-medium text-vynl-white text-balance tracking-tight",
               isFull
-                ? "text-5xl sm:text-6xl md:text-7xl lg:text-8xl"
-                : "text-4xl md:text-5xl lg:text-6xl"
+                ? "text-[2.5rem] sm:text-6xl md:text-7xl lg:text-8xl"
+                : "text-[2.5rem] md:text-5xl lg:text-6xl",
+              "leading-[1.05] sm:leading-[1.05] md:leading-[1.05] lg:leading-[1.05]"
             )}
           >
             {title}{" "}
-            {titleItalic && (
-              <span className="italic text-vynl-petal">{titleItalic}</span>
+            {titleAccent && (
+              <span className="text-vynl-petal">{titleAccent}</span>
             )}
           </motion.h1>
 
@@ -109,7 +109,7 @@ export function HeroSection({ data, className, variant = "full" }: HeroSectionPr
             <motion.p
               variants={textChild}
               custom={0}
-              className="text-base md:text-lg font-sans font-light text-vynl-gray-300 max-w-xl leading-relaxed"
+              className="text-base md:text-lg font-sans text-vynl-gray-100 max-w-xl leading-relaxed"
             >
               {subtitle}
             </motion.p>
@@ -146,23 +146,6 @@ export function HeroSection({ data, className, variant = "full" }: HeroSectionPr
         </motion.div>
       </Container>
 
-      {/* Scroll hint — pulses gently */}
-      {isFull && (
-        <motion.div
-          className="absolute bottom-8 right-8 md:right-16 flex flex-col items-center gap-3"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.4, duration: 0.8, ease: EASE }}
-        >
-          <span className="text-2xs font-sans text-vynl-gray-600 tracking-ultra-wide uppercase rotate-90 origin-center">
-            Scroll
-          </span>
-          <div
-            className="w-px h-14 bg-gradient-to-b from-vynl-gray-600 to-transparent scroll-pulse-line"
-            style={{ animation: "scroll-pulse 2.2s ease-in-out infinite" }}
-          />
-        </motion.div>
-      )}
     </section>
   );
 }
