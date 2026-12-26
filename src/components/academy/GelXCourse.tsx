@@ -21,9 +21,9 @@ import { LIVE_TRAINING } from "@/data/live-training";
 
 const STORAGE_KEY = "vynl-gelx-access";
 
-// The course videos live in the same Cloudflare R2 bucket as the homepage video:
+// The course videos live in the "vynl-academy-videos" Cloudflare R2 bucket:
 // R2 doesn't charge for downloads, so views can't use up a hosting allowance.
-const VIDEO_BASE = "https://pub-151c05ae818f49db8ab6faa898e4aa67.r2.dev/academy/gelx";
+const VIDEO_BASE = "https://pub-d84d141f38ff486b87cca41d0db6296a.r2.dev";
 
 const LESSONS = [
   {
