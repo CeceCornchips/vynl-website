@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
@@ -55,6 +55,9 @@ export function GelXCourse() {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState(""); // honeypot: people never see it
+  // How long the form was open before it was sent (bots send it instantly).
+  const mountedAt = useRef(0);
+  useEffect(() => { mountedAt.current = Date.now(); }, []);
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [emailed, setEmailed] = useState(true);
   const [error, setError] = useState("");
@@ -84,11 +87,12 @@ export function GelXCourse() {
     }
     setError("");
     setStatus("loading");
+    const elapsedMs = mountedAt.current ? Date.now() - mountedAt.current : undefined;
     try {
       const res = await fetch("/api/gel-x-course", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ firstName, lastName, email, company, source: getVisitSource() }),
+        body: JSON.stringify({ firstName, lastName, email, company, elapsedMs, source: getVisitSource() }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string; emailed?: boolean };
       if (!res.ok) throw new Error(data.error ?? "Something went wrong. Please try again.");

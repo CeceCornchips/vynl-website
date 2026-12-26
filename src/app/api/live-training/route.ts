@@ -6,7 +6,8 @@ import { EMAIL_FROM, SUPPORT_EMAIL } from "@/lib/email-config";
 import { addWaitlistContact } from "@/lib/waitlist-contacts";
 import { countSignups, sendSignupAlert } from "@/lib/signup-alert";
 import { describeSource, ensureSourceColumns, sourceTally } from "@/lib/signup-source";
-import { botReason, rateLimited } from "@/lib/spam-guard";
+import { failsBotId, BOT_ID_MESSAGE } from "@/lib/bot-id";
+import { botReason, isEmail, rateLimited } from "@/lib/spam-guard";
 import { LIVE_TRAINING } from "@/data/live-training";
 import {
   LIVE_TRAINING_CONFIRM_SUBJECT,
@@ -97,7 +98,7 @@ export async function POST(req: NextRequest) {
   if (!first || !last) {
     return NextResponse.json({ error: "Please enter your first and last name." }, { status: 400 });
   }
-  if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+  if (!isEmail(email)) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
   const cleanEmail = email.trim().toLowerCase().slice(0, 320);
@@ -106,6 +107,10 @@ export async function POST(req: NextRequest) {
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
   if (rateLimited(`live-training:${ip}`)) {
     return NextResponse.json({ error: "Too many requests. Please try again in a few minutes." }, { status: 429 });
+  }
+
+  if (await failsBotId("/api/live-training")) {
+    return NextResponse.json({ error: BOT_ID_MESSAGE }, { status: 403 });
   }
 
   const resend = new Resend(apiKey);

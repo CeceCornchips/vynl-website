@@ -1,7 +1,7 @@
 /**
  * Cheap bot checks for the public sign-up forms. A caught bot gets a normal
  * "you're in" reply (so it doesn't learn to adapt) but nothing is saved and no
- * email is sent.
+ * email is sent. Smarter bots are caught by Vercel BotID (src/lib/bot-id.ts).
  *
  * Seen in the wild (Oct–Nov 2026): bots joining the Academy waitlist with
  * random-letter names and Gmail addresses stuffed with dots, e.g.
@@ -10,6 +10,11 @@
  */
 
 const GMAIL = /^(gmail|googlemail)\.com$/i;
+
+/** Something@domain.tld, with no spaces. */
+export function isEmail(value: unknown): value is string {
+  return typeof value === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+}
 
 /** A Gmail address with 4+ dots before the @. */
 export function looksLikeBotEmail(email: string): boolean {
