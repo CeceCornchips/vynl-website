@@ -6,6 +6,7 @@ import type { WaitlistFormConfig } from "@/types";
 import { PrimaryButton } from "../ui/Buttons";
 import { Heading, Subheading, BodyText, LabelText } from "../ui/Typography";
 import { getVisitSource } from "@/lib/visit-source";
+import { isEmail } from "@/lib/spam-guard";
 
 // ── InputField ────────────────────────────────────────────────────────────
 
@@ -112,6 +113,8 @@ export function FormWrapper({ children, onSubmit, className }: FormWrapperProps)
 
 // ── WaitlistForm ─────────────────────────────────────────────────────────────
 
+const GENERIC_ERROR = "Something went wrong. Please try again.";
+
 interface WaitlistFormProps extends WaitlistFormConfig {
   className?: string;
   colorScheme?: "light" | "dark" | "smoke";
@@ -127,6 +130,7 @@ export function WaitlistForm({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "duplicate" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState(GENERIC_ERROR);
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string }>({});
   // Bot checks: a hidden field people never fill, and how long the form was
   // open before it was sent (bots fill and send it instantly).
@@ -142,7 +146,7 @@ export function WaitlistForm({
     e.preventDefault();
     const errs: { name?: string; email?: string } = {};
     if (showName && !name.trim()) errs.name = "First name is required.";
-    if (!email || !email.includes("@")) errs.email = "Please enter a valid email address.";
+    if (!isEmail(email)) errs.email = "Please enter a valid email address.";
     if (Object.keys(errs).length) { setFieldErrors(errs); return; }
     setFieldErrors({});
     setStatus("loading");
@@ -166,6 +170,8 @@ export function WaitlistForm({
         return;
       }
       if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setErrorMessage(data.error ?? GENERIC_ERROR);
         setStatus("error");
         return;
       }
@@ -173,6 +179,7 @@ export function WaitlistForm({
       setName("");
       setEmail("");
     } catch {
+      setErrorMessage(GENERIC_ERROR);
       setStatus("error");
     }
   }
@@ -271,7 +278,7 @@ export function WaitlistForm({
             )}
             {status === "error" && (
               <p className="text-xs font-sans text-red-400">
-                Something went wrong. Please try again.
+                {errorMessage}
               </p>
             )}
 

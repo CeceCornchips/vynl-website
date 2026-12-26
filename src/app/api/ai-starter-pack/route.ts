@@ -6,7 +6,9 @@ import { EMAIL_FROM, SUPPORT_EMAIL } from "@/lib/email-config";
 import { addWaitlistContact } from "@/lib/waitlist-contacts";
 import { buildAIPackEmail, AI_PACK_EMAIL_SUBJECT } from "@/lib/ai-pack-email";
 import { countSignups, sendSignupAlert } from "@/lib/signup-alert";
+import { failsBotId, BOT_ID_MESSAGE } from "@/lib/bot-id";
 import { describeSource, ensureSourceColumns, sourceTally } from "@/lib/signup-source";
+import { botReason, isEmail, rateLimited } from "@/lib/spam-guard";
 
 /**
  * Sign-up for the free AI Starter Pack (10 Claude prompts) on /ai-starter-pack.
@@ -22,20 +24,6 @@ import { describeSource, ensureSourceColumns, sourceTally } from "@/lib/signup-s
  */
 
 export const runtime = "nodejs";
-
-// A light brake on abuse (this endpoint sends email to whatever address it's
-// given). Per warm serverless instance only; Resend's own limits back it up.
-const recent = new Map<string, number[]>();
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
-
-function rateLimited(key: string): boolean {
-  const now = Date.now();
-  const hits = (recent.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  hits.push(now);
-  recent.set(key, hits);
-  return hits.length > MAX_PER_WINDOW;
-}
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -55,10 +43,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  const { firstName, lastName, email, company, source } = body as Record<string, unknown>;
+  const { firstName, lastName, email, company, elapsedMs, source } = body as Record<string, unknown>;
 
-  // Honeypot: bots fill every field. Pretend it worked and do nothing.
-  if (typeof company === "string" && company.trim()) {
+  // Bots get the normal reply so they don't adapt; nothing is saved or sent.
+  const bot = botReason({ company, elapsedMs, email: typeof email === "string" ? email : "" });
+  if (bot) {
+    console.info(`[ai-starter-pack] ignored a bot sign-up (${bot})`);
     return NextResponse.json({ ok: true, emailed: true }, { status: 201 });
   }
 
@@ -67,14 +57,18 @@ export async function POST(req: NextRequest) {
   if (!first || !last) {
     return NextResponse.json({ error: "Please enter your first and last name." }, { status: 400 });
   }
-  if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+  if (!isEmail(email)) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
   const cleanEmail = email.trim().toLowerCase().slice(0, 320);
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
-  if (rateLimited(ip)) {
+  if (rateLimited(`ai-starter-pack:${ip}`)) {
     return NextResponse.json({ error: "Too many requests. Please try again in a few minutes." }, { status: 429 });
+  }
+
+  if (await failsBotId("/api/ai-starter-pack")) {
+    return NextResponse.json({ error: BOT_ID_MESSAGE }, { status: 403 });
   }
 
   const resend = new Resend(apiKey);

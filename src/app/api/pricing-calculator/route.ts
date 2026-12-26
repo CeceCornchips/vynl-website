@@ -8,7 +8,8 @@ import { buildPricingEmail } from "@/lib/pricing-email";
 import { calculatePricing, formatAUD, sanitizeInputs } from "@/lib/pricing-calculator";
 import { countSignups, sendSignupAlert } from "@/lib/signup-alert";
 import { describeSource, ensureSourceColumns, sourceTally } from "@/lib/signup-source";
-import { looksLikeBotEmail } from "@/lib/spam-guard";
+import { failsBotId, BOT_ID_MESSAGE } from "@/lib/bot-id";
+import { botReason, isEmail, rateLimited } from "@/lib/spam-guard";
 
 /**
  * "Email me my numbers" on /pricing-calculator.
@@ -20,21 +21,6 @@ import { looksLikeBotEmail } from "@/lib/spam-guard";
  */
 
 export const runtime = "nodejs";
-
-// A light brake on abuse (this endpoint sends email to whatever address it's
-// given). Per warm serverless instance only, which is enough to stop a script
-// hammering one instance; Resend's own limits back it up.
-const recent = new Map<string, number[]>();
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
-
-function rateLimited(key: string): boolean {
-  const now = Date.now();
-  const hits = (recent.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  hits.push(now);
-  recent.set(key, hits);
-  return hits.length > MAX_PER_WINDOW;
-}
 
 export async function POST(req: NextRequest) {
   const apiKey = process.env.RESEND_API_KEY;
@@ -52,25 +38,26 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  const { name, email, company, inputs, source } = body as Record<string, unknown>;
+  const { name, email, company, elapsedMs, inputs, source } = body as Record<string, unknown>;
 
-  // Honeypot: bots fill every field. Pretend it worked and do nothing.
-  if (typeof company === "string" && company.trim()) {
-    return NextResponse.json({ ok: true }, { status: 201 });
-  }
-  // Gmail addresses stuffed with dots are a known bot pattern; same quiet reply.
-  if (typeof email === "string" && looksLikeBotEmail(email)) {
-    console.info("[pricing-calculator] ignored a bot sign-up (dotted-gmail)");
+  // Bots get the normal reply so they don't adapt; nothing is saved or sent.
+  const bot = botReason({ company, elapsedMs, email: typeof email === "string" ? email : "" });
+  if (bot) {
+    console.info(`[pricing-calculator] ignored a bot sign-up (${bot})`);
     return NextResponse.json({ ok: true }, { status: 201 });
   }
 
-  if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+  if (!isEmail(email)) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
-  if (rateLimited(ip)) {
+  if (rateLimited(`pricing-calculator:${ip}`)) {
     return NextResponse.json({ error: "Too many requests. Please try again in a few minutes." }, { status: 429 });
+  }
+
+  if (await failsBotId("/api/pricing-calculator")) {
+    return NextResponse.json({ error: BOT_ID_MESSAGE }, { status: 403 });
   }
 
   const cleanName = typeof name === "string" && name.trim() ? name.trim().slice(0, 100) : null;

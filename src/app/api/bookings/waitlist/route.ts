@@ -1,4 +1,5 @@
 import { sql } from '@/lib/db';
+import { failsBotId, BOT_ID_MESSAGE } from '@/lib/bot-id';
 import { ensureWaitlistTable } from '@/lib/waitlist-db';
 
 interface WaitlistBody {
@@ -9,8 +10,11 @@ interface WaitlistBody {
 }
 
 export async function POST(request: Request) {
+  if (await failsBotId('/api/bookings/waitlist')) {
+    return Response.json({ ok: false, error: BOT_ID_MESSAGE }, { status: 403 });
+  }
+
   try {
-    await ensureWaitlistTable();
     const body = (await request.json()) as WaitlistBody;
 
     const serviceId = body.serviceId?.trim();
@@ -39,6 +43,7 @@ export async function POST(request: Request) {
       return Response.json({ ok: false, error: 'Invalid service.' }, { status: 400 });
     }
 
+    await ensureWaitlistTable();
     await sql`
       INSERT INTO booking_waitlist (service_id, date, customer_name, customer_email)
       VALUES (${serviceId}, ${date}::date, ${customerName}, ${customerEmail})

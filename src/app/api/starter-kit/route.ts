@@ -6,7 +6,8 @@ import { EMAIL_FROM, SUPPORT_EMAIL } from "@/lib/email-config";
 import { addWaitlistContact } from "@/lib/waitlist-contacts";
 import { buildStarterKitEmail, STARTER_KIT_EMAIL_SUBJECT } from "@/lib/starter-kit-email";
 import { countSignups, sendSignupAlert } from "@/lib/signup-alert";
-import { botReason, rateLimited } from "@/lib/spam-guard";
+import { failsBotId, BOT_ID_MESSAGE } from "@/lib/bot-id";
+import { botReason, isEmail, rateLimited } from "@/lib/spam-guard";
 import { describeSource, ensureSourceColumns, sourceTally } from "@/lib/signup-source";
 
 /**
@@ -47,7 +48,7 @@ export async function POST(req: NextRequest) {
   if (!first || !last) {
     return NextResponse.json({ error: "Please enter your first and last name." }, { status: 400 });
   }
-  if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+  if (!isEmail(email)) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
   const cleanEmail = email.trim().toLowerCase().slice(0, 320);
@@ -60,8 +61,12 @@ export async function POST(req: NextRequest) {
   }
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
-  if (rateLimited(ip)) {
+  if (rateLimited(`starter-kit:${ip}`)) {
     return NextResponse.json({ error: "Too many requests. Please try again in a few minutes." }, { status: 429 });
+  }
+
+  if (await failsBotId("/api/starter-kit")) {
+    return NextResponse.json({ error: BOT_ID_MESSAGE }, { status: 403 });
   }
 
   const resend = new Resend(apiKey);

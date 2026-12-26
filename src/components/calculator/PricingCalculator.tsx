@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { track } from "@vercel/analytics";
+import { isEmail } from "@/lib/spam-guard";
 import { cn } from "@/lib/utils";
 import {
   DEFAULT_INPUTS,
@@ -897,23 +898,27 @@ function EmailNumbersForm({ inputs, price }: { inputs: PricingInputs; price: num
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState(""); // honeypot: people never see it
+  // How long the form was open before it was sent (bots send it instantly).
+  const mountedAt = useRef(0);
+  useEffect(() => { mountedAt.current = Date.now(); }, []);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [emailed, setEmailed] = useState(true);
   const [error, setError] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!email.includes("@")) {
+    if (!isEmail(email)) {
       setError("Please enter a valid email address.");
       return;
     }
     setError("");
     setStatus("loading");
+    const elapsedMs = mountedAt.current ? Date.now() - mountedAt.current : undefined;
     try {
       const res = await fetch("/api/pricing-calculator", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, company, inputs, source: getVisitSource() }),
+        body: JSON.stringify({ name, email, company, elapsedMs, inputs, source: getVisitSource() }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string; emailed?: boolean };
       if (!res.ok) throw new Error(data.error ?? "Something went wrong. Please try again.");

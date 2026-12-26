@@ -5,7 +5,8 @@ import { sql } from "@/lib/db";
 import { EMAIL_FROM, SUPPORT_EMAIL } from "@/lib/email-config";
 import { addWaitlistContact, type WaitlistType } from "@/lib/waitlist-contacts";
 import { describeSource, ensureSourceColumns } from "@/lib/signup-source";
-import { botReason, rateLimited } from "@/lib/spam-guard";
+import { failsBotId, BOT_ID_MESSAGE } from "@/lib/bot-id";
+import { botReason, isEmail, rateLimited } from "@/lib/spam-guard";
 
 export const runtime = "nodejs";
 
@@ -53,7 +54,7 @@ export async function POST(req: NextRequest) {
 
   const { name, email, type, source, company, elapsedMs } = body as Record<string, unknown>;
 
-  if (typeof email !== "string" || !email.includes("@")) {
+  if (!isEmail(email)) {
     return NextResponse.json({ error: "A valid email is required." }, { status: 400 });
   }
   if (!VALID_TYPES.includes(type as WaitlistType)) {
@@ -74,6 +75,10 @@ export async function POST(req: NextRequest) {
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
   if (rateLimited(`waitlist:${ip}`)) {
     return NextResponse.json({ error: "Too many requests. Please try again in a few minutes." }, { status: 429 });
+  }
+
+  if (await failsBotId("/api/waitlist")) {
+    return NextResponse.json({ error: BOT_ID_MESSAGE }, { status: 403 });
   }
 
   const cleanName = typeof name === "string" && name.trim() ? name.trim().slice(0, 200) : null;

@@ -4,12 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { EASE } from "@/lib/animations";
 import { getVisitSource } from "@/lib/visit-source";
+import { isEmail } from "@/lib/spam-guard";
+
+const GENERIC_ERROR = "Something went wrong. Please try again.";
 
 type Status = "idle" | "loading" | "success" | "duplicate" | "error" | "invalid";
 
 export function SupplyNotifyForm() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  const [errorMessage, setErrorMessage] = useState(GENERIC_ERROR);
   // Bot checks: a hidden field people never fill, and how long the form was
   // open before it was sent (bots fill and send it instantly).
   const [company, setCompany] = useState("");
@@ -18,7 +22,7 @@ export function SupplyNotifyForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!email || !email.includes("@")) {
+    if (!isEmail(email)) {
       setStatus("invalid");
       return;
     }
@@ -36,10 +40,16 @@ export function SupplyNotifyForm() {
         }),
       });
       if (res.status === 409) { setStatus("duplicate"); return; }
-      if (!res.ok) { setStatus("error"); return; }
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setErrorMessage(data.error ?? GENERIC_ERROR);
+        setStatus("error");
+        return;
+      }
       setStatus("success");
       setEmail("");
     } catch {
+      setErrorMessage(GENERIC_ERROR);
       setStatus("error");
     }
   }
@@ -149,7 +159,7 @@ export function SupplyNotifyForm() {
             )}
             {status === "error" && (
               <p className="text-xs font-sans text-red-400 text-center sm:text-left">
-                Something went wrong. Please try again.
+                {errorMessage}
               </p>
             )}
           </motion.div>
